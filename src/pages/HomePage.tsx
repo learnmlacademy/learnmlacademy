@@ -804,10 +804,11 @@ export function HomePage() {
         </section>
       )}
 
+      <div className="flex flex-col">
       {/* ========================================================================= */}
       {/* 4. CHOOSE YOUR LEARNING PATH: GOAL-BASED DISCOVERY */}
       {/* ========================================================================= */}
-      <section aria-labelledby="learning-paths-heading" className="border-b border-slate-200/90 bg-slate-50/60 py-12 sm:py-16">
+      <section aria-labelledby="learning-paths-heading" className="order-3 border-b border-slate-200/90 bg-slate-50/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">Goal-based learning</p>
@@ -935,7 +936,7 @@ export function HomePage() {
                   href="#browse-by-topic"
                   className="text-center text-[11px] font-bold text-slate-500 hover:text-violet-600"
                 >
-                  Browse all topic tracks ↓
+                  Browse all topic tracks ↑
                 </a>
               </div>
             </div>
@@ -1070,7 +1071,7 @@ export function HomePage() {
       {/* ========================================================================= */}
       {/* 5. PROJECT SHOWCASE: 12 REAL PROJECT HANDBOOKS (HIGH PROMINENCE SECTION) */}
       {/* ========================================================================= */}
-      <section id="project-showcase" className="border-b border-slate-200/90 bg-white py-12 sm:py-16">
+      <section id="project-showcase" className="order-2 border-b border-slate-200/90 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           
           {/* Section Header with Category Tabs */}
@@ -1265,7 +1266,7 @@ export function HomePage() {
       {/* ========================================================================= */}
       {/* 6. BROWSE BY TOPIC: CURRICULUM TOPICS & LESSON COUNTS */}
       {/* ========================================================================= */}
-      <section id="browse-by-topic" className="border-b border-slate-200/90 bg-slate-50/60 py-12 sm:py-16">
+      <section id="browse-by-topic" className="order-1 scroll-mt-4 border-b border-slate-200/90 bg-slate-50/60 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -1401,6 +1402,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* ========================================================================= */}
       {/* 7. RECOMMENDED FOR YOU: EDITORIAL & VISUAL LESSON SPOTLIGHTS */}
