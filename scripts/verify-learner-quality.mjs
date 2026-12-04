@@ -35,6 +35,10 @@ for (const id of ids) {
   assert(html.includes('data-project-data-guide="' + id + '"'), id + ': missing data dictionary');
   assert(html.includes('Trace the important functions'), id + ': missing implementation walkthrough');
   assert(html.includes('Inspect intermediate execution results'), id + ': missing execution checkpoints');
+  assert(html.includes('data-project-mastery="' + id + '"'), id + ': missing mastery extension');
+  assert(html.includes('Practical assignments with worked solutions'), id + ': missing assignments');
+  assert(html.includes('Interview questions and suggested answers'), id + ': missing interview guide');
+  assert(html.includes('href="#project-mastery"'), id + ': missing mastery navigation');
   assert(html.includes('My build checklist'), id + ': missing handbook quick navigation');
   assert(html.includes('Windows PowerShell'), id + ': missing Windows setup notes');
   assert(html.includes('macOS / Linux'), id + ': missing macOS/Linux setup notes');
