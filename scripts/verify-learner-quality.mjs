@@ -30,6 +30,8 @@ for (const id of ids) {
   assert(html.includes('Teach it back'), id + ': missing mastery questions');
   assert(html.includes('data-project-practice="' + id + '"'), id + ': missing runnable mini-lab');
   assert(html.includes('Expected output for the fixed example'), id + ': missing mini-lab expected output');
+  assert(html.includes('data-project-interactive="' + id + '"'), id + ': missing interactive mathematics lab');
+  assert(html.includes('Live calculation'), id + ': missing interactive calculation output');
   assert(html.includes('My build checklist'), id + ': missing handbook quick navigation');
   assert(html.includes('Windows PowerShell'), id + ': missing Windows setup notes');
   assert(html.includes('macOS / Linux'), id + ': missing macOS/Linux setup notes');
