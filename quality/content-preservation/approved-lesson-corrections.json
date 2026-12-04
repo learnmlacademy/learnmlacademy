@@ -4,7 +4,7 @@
   "shared": {
     "src/data/quizzes.ts": "eafdd3d27d049373da892d39fc512e491a6cc487",
     "src/data/legacyLessonSummaries.ts": "adb1d266c3d9bf511ff6a617fda5869c544b9f2b",
-    "src/utils/seoData.ts": "40bf31ab0056890a239afe1244be35005b9cc810"
+    "src/utils/seoData.ts": "b7fadf868fe80c2a08fc04fe01ba0f2e2aebc667"
   },
   "routes": {
     "/learn/bias-variance": {
