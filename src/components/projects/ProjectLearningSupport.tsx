@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ListChecks } from 'lucide-react';
 import { projectPortfolio } from '../../data/projectPortfolio';
 import { CorePrerequisitesCard } from '../navigation/CorePrerequisitesCard';
+import { ProjectConceptLab } from './ProjectConceptLab';
 
 type Experiment = { prediction: string; experiment: string; evidence: string; caution: string };
 
@@ -126,11 +127,13 @@ export function ProjectLearningSupport({ projectId, children }: { projectId: str
         <a href={'/project-starters/' + projectId + '.zip'} download={projectId + '-starter.zip'} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800">
           <Download className="h-4 w-4" aria-hidden="true" /> Download complete source
         </a>
+        <a href="#project-concept-lab" className="inline-flex min-h-11 items-center rounded-lg border border-indigo-200 bg-indigo-50 px-4 font-semibold text-indigo-900">Beginner concept lab — start here</a>
       </nav>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <CorePrerequisitesCard projectId={projectId} />
       </div>
       {children}
+      <ProjectConceptLab projectId={projectId} />
       <section id="project-build-checkpoints" aria-labelledby="project-build-heading" className="mx-auto my-10 max-w-6xl scroll-mt-8 px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm sm:p-7">
           <h2 id="project-build-heading" className="text-2xl font-extrabold text-slate-950">Your build checkpoints — {project.shortTitle}</h2>

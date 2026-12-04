@@ -66,6 +66,25 @@ export function ProjectsPage() {
           <strong>Project naming note:</strong> familiar product names such as Netflix, ChatGPT, Amazon or Perplexity are used only to make the learning goal immediately recognizable. LearnMLAcademy is not affiliated with those companies.
         </div>
 
+        <section aria-labelledby="project-learning-path" className="mb-6 rounded-2xl border border-indigo-200 bg-white p-5 sm:p-6">
+          <h2 id="project-learning-path" className="text-xl font-black text-slate-950">Your project learning journey</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">New to AI? Follow the suggested sequence. Start with each project's beginner concept lab, work through the calculations, then use the original handbook to build and test the application. You can also choose any project independently.</p>
+          <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ['Machine learning foundations',['titanic-survival','house-price','customer-segmentation']],
+              ['Applied machine learning',['credit-card-fraud','retail-forecasting','movie-recommender']],
+              ['NLP and deep learning',['disaster-tweets','digit-recognizer']],
+              ['Generative AI and RAG',['ai-content-creator','pdf-rag']],
+              ['Research workflows and MLOps',['ai-research-assistant','model-to-production']],
+            ].map(([stage,ids],index)=><li key={index} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <p className="text-sm font-bold text-indigo-900">{index+1}. {stage}</p>
+              <ul className="mt-2 space-y-2">{(ids as string[]).map(id=>{
+                const project=projectPortfolio.find(p=>p.id===id);
+                return project ? <li key={id}><a href={'/projects/'+id+'#project-concept-lab'} className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{project.title}</a></li> : null;
+              })}</ul>
+            </li>)}
+          </ol>
+        </section>
         <div className="grid gap-5 lg:grid-cols-2">
           {projectPortfolio.map((project, index) => (
             <article key={project.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">

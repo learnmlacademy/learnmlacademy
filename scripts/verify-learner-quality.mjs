@@ -22,6 +22,12 @@ for (const id of ids) {
   assert(app.includes('path="projects/' + id + '"'), id + ': no project route');
   const html = await read('dist/projects/' + id + '.html');
   assert(html.includes('Your build checkpoints'), id + ': missing accessible learner progress section');
+  assert(html.includes('data-project-concept-lab="' + id + '"'), id + ': missing project-specific concept lab');
+  assert(html.includes('href="#project-concept-lab"'), id + ': missing beginner lab navigation');
+  const expectedSteps = ['retail-forecasting','disaster-tweets','digit-recognizer'].includes(id) ? 10 : id === 'model-to-production' ? 7 : 6;
+  assert.equal((html.match(/id="project-concept-step-\d+"/g) || []).length, expectedSteps, id + ': guided lesson count mismatch');
+  assert(html.includes('Source file reading guide'), id + ': missing code walkthrough');
+  assert(html.includes('Teach it back'), id + ': missing mastery questions');
   assert(html.includes('My build checklist'), id + ': missing handbook quick navigation');
   assert(html.includes('Windows PowerShell'), id + ': missing Windows setup notes');
   assert(html.includes('macOS / Linux'), id + ': missing macOS/Linux setup notes');

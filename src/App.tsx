@@ -5,8 +5,9 @@ import { AppLayout } from './components/layout/AppLayout';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProgressProvider } from './context/ProgressContext';
-import { ProjectLearningSupport } from './components/projects/ProjectLearningSupport';
 
+
+const ProjectLearningSupport = lazy(() => import('./components/projects/ProjectLearningSupport').then(module => ({ default: module.ProjectLearningSupport })));
 const TopicPage = lazy(() => import('./pages/TopicPage').then(module => ({ default: module.TopicPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then(module => ({ default: module.AboutPage })));
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage').then(module => ({ default: module.CurriculumPage })));
