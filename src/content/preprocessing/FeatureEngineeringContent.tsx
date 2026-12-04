@@ -47,7 +47,7 @@ export function FeatureEngineeringContent() {
 
       <p className="lead text-xl text-slate-600 mb-8 border-l-4 border-indigo-500 pl-4 py-1 bg-slate-50">
         <strong>Feature engineering</strong> is the process of creating, transforming,
-        and selecting useful input features from raw data so a Machine Learning model
+        and transforming useful input features from raw data so a Machine Learning model
         can learn patterns more effectively.</p>
 
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2">
@@ -607,7 +607,11 @@ df = pd.DataFrame({'Age': [25, np.nan, 30, 22]})
 print("Original:\\n", df)
 
 # Mean imputation
-df['Age'] = df['Age'].fillna(df['Age'].mean())
+training_mean = df['Age'].mean()
+df['Age'] = df['Age'].fillna(training_mean)
+# A separate test row has a missing age; use the training mean.
+test = pd.DataFrame({'Age': [np.nan, 40]})
+test['Age'] = test['Age'].fillna(training_mean)
 print("\\nAfter Imputation:\\n", df)`}
         output={`Original:
      Age
@@ -677,11 +681,15 @@ import pandas as pd
 df = pd.DataFrame({'Salary': [50000, 60000, 100000]})
 scaler = StandardScaler()
 
-scaled = scaler.fit_transform(df)
-print(scaled)`}
+scaled = scaler.fit_transform(df)  # training rows only
+print(scaled)
+# Apply the same scaler to a separate test row.
+new_rows = pd.DataFrame({'Salary': [70000]})
+print('Held-out salary:', scaler.transform(new_rows).round(2).tolist())`}
         output={`[[-0.9258201 ]
  [-0.46291005]
- [ 1.38873015]]`}
+ [ 1.38873015]]
+Held-out salary: [[0.0]]`}
       />
 
       <h3 className="text-xl font-bold mt-8 mb-2">
@@ -724,7 +732,7 @@ print(df)`}
         5. Binning (Discretization)
       </h3>
       <p>
-        Binning groups continuous values into ranges such as Young, Adult, and Senior. It can make a feature easier to interpret and can reduce sensitivity to small numeric differences, but it also loses some information, so it should be used only when the grouping makes sense for the problem.
+        Binning groups continuous values into ranges such as ages 0–25, 26–40, and over 40. It can make a feature easier to interpret and can reduce sensitivity to small numeric differences, but it also loses some information, so it should be used only when the grouping makes sense for the problem.
       </p>
 
       <CodeBlock
@@ -734,16 +742,16 @@ print(df)`}
 df = pd.DataFrame({'Age': [19, 28, 45, 60, 22]})
 
 df['Group'] = pd.cut(df['Age'],
-       bins=[0, 25, 40, 100],
-       labels=['Young', 'Adult', 'Senior'])
+       bins=[0, 25, 40, 100], include_lowest=True,
+       labels=['0-25', '26-40', '41-100'])
        
 print(df)`}
         output={`   Age   Group
-0   19   Young
-1   28   Adult
-2   45  Senior
-3   60  Senior
-4   22   Young`}
+0   19    0-25
+1   28   26-40
+2   45  41-100
+3   60  41-100
+4   22    0-25`}
       />
 
       <h3 className="text-xl font-bold mt-8 mb-2">6. Log Transformation</h3>
@@ -828,8 +836,8 @@ X = vectorizer.fit_transform(texts)
 print(vectorizer.get_feature_names_out())
 print(X.toarray())`}
         output={`['is' 'learning' 'love' 'machine' 'powerful']
-[[0.         0.44943642 0.6316672  0.44943642 0.        ]
- [0.53404633 0.37997836 0.         0.37997836 0.53404633]]`}
+[[0.         0.50154891 0.70490949 0.50154891 0.        ]
+ [0.57615236 0.40993715 0.         0.40993715 0.57615236]]`}
       />
 
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
@@ -880,6 +888,8 @@ print(X.toarray())`}
         Continue with <a href="/learn/feature-selection" className="text-indigo-600 font-semibold hover:underline">Feature Selection &amp; Extraction</a> for dedicated examples and selection methods.
       </p>
 
+      <h3 className="text-xl font-bold mt-8 mb-2">Leakage-safe preprocessing and monitoring</h3>
+      <p>The small examples above use illustrative training tables. Before model evaluation, split data and fit imputers, encoders, scalers, selectors and text vocabularies only on training rows. Transform validation and test rows without refitting. Put learned transformations inside a Pipeline for cross-validation. Counts and aggregates can encode useful patterns, such as purchase count and average order value before the prediction date. Version feature definitions and monitor missing values and distribution changes after deployment.</p>
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
         Common Beginner Mistakes & Best Practices
       </h2>

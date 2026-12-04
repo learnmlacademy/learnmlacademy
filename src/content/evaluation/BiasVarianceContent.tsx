@@ -583,13 +583,13 @@ export function BiasVarianceContent() {
       <div className="flex justify-center mb-4">
         <div className="bg-white border border-slate-300 shadow-sm p-4 rounded-xl text-center overflow-x-auto">
           <p className="font-mono text-xl md:text-2xl text-slate-800 font-bold whitespace-nowrap">
-            Expected Squared Error ≈ Bias² + Variance + Irreducible Noise
+            Expected Squared Error = Bias² + Variance + Irreducible Noise
           </p>
         </div>
       </div>
 
       <p className="text-base md:text-lg text-slate-600 mb-8">
-        This is a useful way to understand the tradeoff. It is not a universal formula for every possible loss function or machine-learning problem.
+        At a fixed input, average the predictions over independent training samples. Expanding the squared prediction error around the mean prediction gives squared bias, prediction variance and conditional noise variance. The cross terms vanish because the centered deviations have mean zero and the new observation is independent of training data. Thus this is an exact identity under these conditions. It is not a universal formula for every possible loss function or machine-learning problem.
       </p>
 
       <h3 className="text-xl font-bold text-slate-800 mb-4">
@@ -651,7 +651,7 @@ export function BiasVarianceContent() {
         <div className="space-y-4 text-lg text-sky-900">
           <div className="bg-white border border-sky-200 rounded-lg p-4">
             <p className="font-bold mb-1">Step 1 — Write the three parts</p>
-            <p className="font-mono">Error ≈ 4 + 3 + 2</p>
+            <p className="font-mono">Error = 4 + 3 + 2</p>
             <p className="text-sky-800 mt-1">We substitute the given Bias², Variance and noise values.</p>
           </div>
           <div className="bg-white border border-sky-200 rounded-lg p-4">
@@ -1005,7 +1005,7 @@ export function BiasVarianceContent() {
         <Code className="mr-3 text-indigo-600" /> Python Example
       </h2>
       <p className="text-lg mb-6 text-slate-700">
-        Underfitting vs Overfitting using Scikit-Learn.
+        Underfitting vs overfitting using Scikit-Learn. The columns are degree, training MSE and held-out MSE. Degree 1 gives about 0.816/1.755, degree 2 about 0.040/0.060, and degree 12 nearly zero training error but extremely large held-out error. The plot limits its vertical range for readability. This is one illustrative split; select degree on validation data and report on a separate test set.
       </p>
 
       <div className="bg-[#1e1e1e] text-[#d4d4d4] p-6 rounded-xl text-lg font-mono mb-12 overflow-x-auto shadow-sm">
@@ -1014,18 +1014,33 @@ export function BiasVarianceContent() {
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
 
-X = np.array([1,2,3,4,5,6]).reshape(-1,1)
-Y = np.array([1,4,9,16,25,36])
-
-# Step 3 - Low Degree Polynomial -> Underfitting
-poly1 = PolynomialFeatures(degree=1)
-
-# Step 4 - Medium Degree Polynomial -> Balanced fitting
-poly2 = PolynomialFeatures(degree=2)
-
-# Step 5 - A very high degree can overfit a small dataset
-poly10 = PolynomialFeatures(degree=10)`}</code>
+# Step 1 - Noisy quadratic data
+rng = np.random.default_rng(42)
+X = np.linspace(-1, 1, 20).reshape(-1, 1)
+y = 3 * X[:, 0]**2 + rng.normal(0, 0.25, 20)
+# Step 2 - Split before fitting
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.35, random_state=42
+)
+# Step 3 - Fit, evaluate and plot
+grid = np.linspace(-1, 1, 300).reshape(-1, 1)
+plt.scatter(X_train[:, 0], y_train, label="Train")
+plt.scatter(X_test[:, 0], y_test, label="Test")
+for degree in [1, 2, 12]:
+    model = make_pipeline(PolynomialFeatures(degree, include_bias=False),
+                          LinearRegression())
+    model.fit(X_train, y_train)
+    train_mse = mean_squared_error(y_train, model.predict(X_train))
+    test_mse = mean_squared_error(y_test, model.predict(X_test))
+    print(degree, round(train_mse, 3), round(test_mse, 3))
+    plt.plot(grid[:, 0], model.predict(grid), label=str(degree))
+plt.ylim(-1, 5)
+plt.legend()
+plt.show()`}</code>
         </pre>
       </div>
 

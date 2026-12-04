@@ -176,7 +176,7 @@ export function DataVisualizationContent() {
           <ul className="text-xs text-slate-700 space-y-1 bg-slate-50 p-2 rounded list-inside list-disc">
             <li>Scatter Plots</li>
             <li>Line Charts</li>
-            <li>Correlation Matrices (2 var)</li>
+            <li>Pairwise correlation (two variables)</li>
             <li>Grouped Bar Charts</li>
           </ul>
         </div>
@@ -191,7 +191,7 @@ export function DataVisualizationContent() {
             dimensions.
           </p>
           <ul className="text-xs text-slate-700 space-y-1 bg-slate-50 p-2 rounded list-inside list-disc">
-            <li>Heatmaps</li>
+            <li>Heatmaps, including multi-feature correlation matrices</li>
             <li>3D Scatter Plots</li>
             <li>Pair Plots</li>
             <li>Parallel Coordinates</li>
@@ -199,6 +199,8 @@ export function DataVisualizationContent() {
         </div>
       </div>
 
+      <h3 className="text-xl font-bold mt-6 mb-2">Q-Q (quantile-quantile) plots</h3>
+      <p>A Q-Q plot compares sorted sample quantiles to quantiles of a reference distribution, often normal. Points near a straight reference line suggest similar distributions; systematic curvature and tail departures indicate differences. Unlike a histogram, it does not depend on bin widths. Try <code>scipy.stats.probplot(values, dist="norm", plot=plt)</code>. A Q-Q plot is a diagnostic, not proof of normality.</p>
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
         Taxonomy of Data Visualizations
       </h2>
@@ -858,7 +860,7 @@ revenue = [5500, 3200, 4800, 2100]
 
 plt.figure(figsize=(6, 4))
 # Seaborn naturally maps categories to beautiful palettes
-sns.barplot(x=categories, y=revenue, palette='viridis')
+sns.barplot(x=categories, y=revenue, hue=categories, palette='viridis', legend=False)
 
 plt.title("Revenue by Category")
 plt.xlabel("Category")

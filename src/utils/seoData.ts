@@ -120,7 +120,7 @@ export const seoData: Record<string, { title: string; description: string }> = {
   },
   "feature-selection": {
     "title": "Feature Selection Techniques | LearnMLAcademy",
-    "description": "Select optimal feature subsets using variance thresholds and elimination, with cleaning recipes, feature workflows, and before-and-after examples."
+    "description": "Learn feature selection and extraction with filter, wrapper and embedded methods, PCA, leakage prevention, and Python examples."
   },
   "data-visualization": {
     "title": "Data Visualization for ML | LearnMLAcademy",
@@ -132,7 +132,7 @@ export const seoData: Record<string, { title: string; description: string }> = {
   },
   "linear-regression": {
     "title": "Linear Regression: Math & Code | LearnMLAcademy",
-    "description": "Derive linear regression with Ordinary Least Squares and gradient descent, with equations, fitted examples, residual analysis, and Python practice."
+    "description": "Learn ordinary least squares, gradient descent updates, regression assumptions, fitted examples, and Python practice."
   },
   "gradient-descent": {
     "title": "Gradient Descent Optimization | LearnMLAcademy",
@@ -144,7 +144,7 @@ export const seoData: Record<string, { title: string; description: string }> = {
   },
   "ridge-regression": {
     "title": "Ridge Regression (L2) Guide | LearnMLAcademy",
-    "description": "Constrain regression coefficients using Ridge L2 regularization penalties, with equations, fitted examples, residual analysis, and Python practice."
+    "description": "Learn Ridge L2 regularization, coefficient shrinkage, correlated predictors, penalty tuning, equations, and Python examples."
   },
   "lasso-regression": {
     "title": "Lasso Regression (L1) Guide | LearnMLAcademy",

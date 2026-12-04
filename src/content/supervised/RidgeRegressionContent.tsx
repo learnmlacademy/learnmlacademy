@@ -190,7 +190,7 @@ export function RidgeRegressionContent() {
           Cost = Data-fit loss + λ × Σ(w²)
         </code>
         <p className="text-sm text-indigo-800 mt-4 max-w-2xl text-center">
-          Different books and software may scale the squared-error term slightly differently, but the idea is the same: larger λ gives stronger L2 regularization. The intercept is usually not treated like an ordinary penalized feature coefficient.
+          For n training rows, MSE + λΣw² is equivalent to RSS + nλΣw². Scikit-learn Ridge uses RSS + alphaΣw², so alpha = nλ for the MSE convention. For centered X and y, its normal equation is (XᵀX + alpha I)w = Xᵀy. Larger λ or alpha increases regularization within its stated convention. The intercept is usually not treated like an ordinary penalized feature coefficient.
         </p>
       </div>
 
@@ -504,7 +504,7 @@ export function RidgeRegressionContent() {
       {/* Assumptions */}
       <h2 className="text-3xl font-bold mt-12 mb-6 text-slate-800 border-b pb-2 flex items-center">
         <CheckCircle className="mr-3 text-indigo-600" /> Assumptions of Ridge
-        Regression
+        Regression and Practical Considerations
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
@@ -533,7 +533,7 @@ export function RidgeRegressionContent() {
           <div className="bg-blue-100 p-3 rounded-full mb-3">
             <UserCheck className="w-6 h-6 text-blue-600" />
           </div>
-          <h3 className="font-bold text-blue-900 mb-2">Handles Collinearity</h3>
+          <h3 className="font-bold text-blue-900 mb-2">Collinearity (benefit, not assumption)</h3>
           <p className="text-sm text-blue-700">
             Ridge can stabilize coefficient estimates when predictors are strongly correlated, but it does not make every collinearity-related interpretation problem disappear.
           </p>
@@ -658,7 +658,7 @@ export function RidgeRegressionContent() {
                 <li className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-teal-400"></div>{" "}
                   <span className="font-medium">
-                    Deep Learning Preprocessing
+                    Regularized linear prediction on learned embeddings
                   </span>
                 </li>
               </ul>
@@ -743,10 +743,10 @@ print(f"Ridge Regression Weights:  {np.round(ridge.coef_, 2)}")`}</code>
             <h3 className="font-bold text-[#09994c] mb-2 text-xs uppercase tracking-wider flex items-center">
               Terminal Output
             </h3>
-            <pre className="font-mono text-sm text-[#09994c] whitespace-pre-wrap m-0">Linear Regression Weights: [3.13 1.32 7.76]
-Ridge Regression Weights:  [2.70 1.14 6.85]</pre>
+            <pre className="font-mono text-sm text-[#09994c] whitespace-pre-wrap m-0">{`Linear Regression Weights: [3.13 1.32 7.76]
+Ridge Regression Weights:  [2.7  1.14 6.85]`}</pre>
             <p className="text-xs text-slate-600 mt-3 pt-3 border-t border-[#0cf277]/30">
-              In this reproducible example, the Ridge coefficients are smaller in magnitude than the ordinary least-squares coefficients. That is the L2 penalty influencing the fit—not proof that Ridge will always predict better.
+              In this reproducible shrinkage-only example with independently generated predictors and an illustrative alpha, the Ridge coefficients are smaller in magnitude than the ordinary least-squares coefficients. That is the L2 penalty influencing the fit—not proof that Ridge will always predict better.
             </p>
           </div>
 
@@ -792,6 +792,24 @@ print(f"Ridge Regression Weights:  {np.round(ridge.coef_, 2)}")`}</code></pre>
         </div>
       </div>
 
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 my-6"><h3 className="font-bold">Validation with correlated predictors</h3><p>Generate two nearly duplicate predictors and compare ordinary least squares with Ridge. Tune alpha inside a pipeline on training folds only, and compare RMSE on a held-out test set. Ridge does not guarantee lower test error.</p><pre><code>{`import numpy as np
+from sklearn.linear_model import Ridge, LinearRegression
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_squared_error
+rng = np.random.default_rng(42)
+x = rng.normal(size=200)
+X = np.column_stack([x, x + rng.normal(0, 0.01, 200)])
+y = 4 * x + rng.normal(0, 1, 200)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+linear = make_pipeline(StandardScaler(), LinearRegression()).fit(X_train, y_train)
+search = GridSearchCV(make_pipeline(StandardScaler(), Ridge()),
+                      {"ridge__alpha": [0.01, 0.1, 1, 10, 100]}, cv=5,
+                      scoring="neg_mean_squared_error").fit(X_train, y_train)
+print("Selected alpha:", search.best_params_)
+for model in [linear, search.best_estimator_]:
+    print(model.steps[-1][1].coef_, np.sqrt(mean_squared_error(y_test, model.predict(X_test))))`}</code></pre><p>For this seeded example, GridSearchCV selects alpha = 1. OLS coefficients are approximately [1.989, 1.493] and Ridge coefficients [1.738, 1.733] in standardized feature units. Both test RMSE values are about 0.99; the more balanced coefficients illustrate regularization of correlated predictors, not a guaranteed prediction improvement.</p></div>
       <hr className="border-slate-200 mt-8 mb-12" />
 
       {/* Pros Cons Summary */}
