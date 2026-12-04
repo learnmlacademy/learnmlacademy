@@ -4,6 +4,7 @@ import { advancedProjectLabs } from '../../data/projectLabsAdvanced';
 import { ProjectPractice } from './ProjectPractice';
 import { ProjectInteractiveVisual } from './ProjectInteractiveVisual';
 import { ProjectDataGuide } from './ProjectDataGuide';
+import { ProjectMastery } from './ProjectMastery';
 
 type Lab = {
   goal: string;
@@ -80,6 +81,9 @@ export function ProjectConceptLab({ projectId }: {projectId:string}) {
         <dl className="mt-3 grid gap-3 sm:grid-cols-2">
           {lab.terms.map(([term,meaning])=><div key={term} className="rounded-lg border border-slate-200 p-3"><dt className="font-bold text-indigo-900">{term}</dt><dd className="mt-1 text-sm leading-6 text-slate-700">{meaning}</dd></div>)}
         </dl>
+        <nav aria-label="Beginner lab sections" className="mt-6 flex flex-wrap gap-2 text-sm">
+          {[['#project-practice','Python practice'],['#project-interactive-lab','Interactive mathematics'],['#project-data-guide','Data and code'],['#project-mastery','Assignments and interviews']].map(([href,label])=><a key={href} href={href} className="inline-flex min-h-11 items-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 font-semibold text-indigo-900">{label}</a>)}
+        </nav>
         <h3 className="mt-8 text-xl font-bold text-slate-950">Jump to a guided learning step</h3>
         <ol className="mt-3 grid gap-2 sm:grid-cols-2">
           {lab.steps.map((step,i)=><li key={step.title}><a href={'#project-concept-step-'+(i+1)} className="block rounded-lg border border-slate-200 p-3 text-sm font-semibold text-indigo-800 hover:bg-indigo-50 focus-visible:outline-2">{i+1}. {step.title}</a></li>)}
@@ -110,6 +114,7 @@ export function ProjectConceptLab({ projectId }: {projectId:string}) {
         <div className="mt-3 space-y-3">
           {lab.checks.map(([question,answer])=><details key={question} className="rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer text-sm font-bold text-indigo-900">{question}</summary><p className="mt-3 text-sm leading-6 text-slate-700">{answer}</p></details>)}
         </div>
+        <ProjectMastery projectId={projectId} />
         <p className="mt-6 text-sm leading-6 text-slate-600">If a command fails, stop and read the original traceback, verify the current folder and Python environment, and use the existing handbook's troubleshooting section. Keep the original project and artifacts intact when experimenting. <a href="#project-build-checkpoints" className="font-semibold text-indigo-800 underline">Continue to your build checklist.</a></p>
       </div>
     </section>
