@@ -28,6 +28,8 @@ for (const id of ids) {
   assert.equal((html.match(/id="project-concept-step-\d+"/g) || []).length, expectedSteps, id + ': guided lesson count mismatch');
   assert(html.includes('Source file reading guide'), id + ': missing code walkthrough');
   assert(html.includes('Teach it back'), id + ': missing mastery questions');
+  assert(html.includes('data-project-practice="' + id + '"'), id + ': missing runnable mini-lab');
+  assert(html.includes('Expected output for the fixed example'), id + ': missing mini-lab expected output');
   assert(html.includes('My build checklist'), id + ': missing handbook quick navigation');
   assert(html.includes('Windows PowerShell'), id + ': missing Windows setup notes');
   assert(html.includes('macOS / Linux'), id + ': missing macOS/Linux setup notes');
