@@ -4,7 +4,7 @@ import { projectVisuals, calculateProjectVisual } from '../../data/projectVisual
 export function ProjectInteractiveVisual({ projectId }: { projectId: string }) {
   return <InteractiveLab key={projectId} projectId={projectId} />;
 }
-function InteractiveLab({projectId}: {projectId:string}) {
+function InteractiveLab({projectId}: {projectId:string; key?:string}) {
   const lab = projectVisuals[projectId as keyof typeof projectVisuals];
   const defaults = lab?.controls.map(control=>control.initial) ?? [];
   const [values,setValues] = useState<number[]>(defaults);
