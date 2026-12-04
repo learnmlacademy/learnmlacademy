@@ -202,7 +202,7 @@ export function RegressionIntroContent() {
           14 Core Regression Algorithms
         </h2>
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-8 text-slate-700">
-          <strong>Do not try to memorize all 14 at once.</strong> Start by remembering four families: 
+          <strong>Do not try to memorize all 14 at once.</strong> One useful conceptual breakdown is into four families (the overview diagram groups related methods into three broader branches): 
           <strong>linear models</strong>, <strong>tree/ensemble models</strong>, <strong>neighbour/kernel models</strong>, and <strong>neural/probabilistic models</strong>.
           The dedicated lessons later in the course go deeper into the most important algorithms.
         </div>
@@ -458,10 +458,10 @@ from sklearn.metrics import mean_squared_error`}</code></pre>
             </div>
             <div className="grid md:grid-cols-2">
               <div className="bg-[#1e1e1e] p-5 font-mono text-sm text-[#d4d4d4] overflow-x-auto">
-<pre className="!m-0 leading-relaxed"><code>{`# House Sizes (Independent variable 'X')
-X = np.array([[1000], [1500], [2000], [2500], [3000]])
-# Output Prices (Dependent variable 'y')
-y = np.array([30, 45, 60, 75, 90])
+<pre className="!m-0 leading-relaxed"><code>{`# 30 synthetic house sizes and noisy prices in lakhs
+rng = np.random.default_rng(42)
+X = np.arange(1000, 4000, 100).reshape(-1, 1)
+y = 0.03 * X[:, 0] + rng.normal(0, 3, len(X))
 
 # Split: 80% Train, 20% Test
 X_train, X_test, y_train, y_test = train_test_split(
@@ -470,7 +470,7 @@ X_train, X_test, y_train, y_test = train_test_split(
               </div>
               <div className="p-5 text-slate-700 text-sm leading-relaxed border-t md:border-t-0 md:border-l border-slate-200 flex items-center">
                 <ul className="list-disc list-inside space-y-2">
-                  <li><strong>X & y:</strong> We feed in paired coordinates. For example, a 1000 sq ft house is 30 lakhs. Note the exact linear relationship here (Price = Size * 0.03).</li>
+                  <li><strong>X & y:</strong> We generate paired house sizes and prices in lakhs using a roughly linear trend plus random noise. This is synthetic data, not actual housing market observations.</li>
                   <li><strong>test_size=0.2:</strong> Keeps 20% of the data hidden from the model during training so we can test its true predictive power later.</li>
                 </ul>
               </div>
@@ -512,20 +512,17 @@ print(f"Random Forest RMSE: {rf_rmse:.2f}")`}</code></pre>
             </div>
           </div>
 
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4"><h3 className="font-bold">Residual analysis</h3><p>Calculate each residual as actual minus predicted. On validation data, plot residuals against predicted values. Curvature suggests missing nonlinear structure, a funnel suggests changing error variance, and isolated large residuals merit investigation. A random-looking band around zero is encouraging but does not prove the model is correct.</p></div>
           <div className="bg-[#0cf277]/10 border border-[#0cf277]/50 rounded-2xl p-6 shadow-sm">
              <h3 className="font-bold text-[#09994c] mb-4 uppercase tracking-wider flex items-center">
                 Terminal Output & Analysis
              </h3>
-             <pre className="font-mono text-base text-[#09994c] whitespace-pre-wrap m-0 leading-relaxed p-4 bg-black/5 rounded-xl border border-[#09994c]/20">
-$ python regression_example.py
-Linear Regression RMSE: 0.00
-Random Forest RMSE: 4.65
-             </pre>
+             <pre className="font-mono text-base text-[#09994c] whitespace-pre-wrap m-0 leading-relaxed p-4 bg-black/5 rounded-xl border border-[#09994c]/20">{`$ python regression_example.py
+Linear Regression RMSE: 2.22
+Random Forest RMSE: 3.24`}</pre>
              <div className="mt-4 p-4 bg-white/60 rounded-xl border border-[#0cf277]/30 text-emerald-900 font-medium">
                <strong>Why did this happen?</strong><br/>
-               Linear Regression gets 0.00 here because the tiny sample follows an exact straight-line rule (Price = Size × 0.03).
-               With <code className="bg-white/70 rounded px-1">random_state=42</code>, the Random Forest predicts the single held-out point less precisely, giving RMSE 4.65.
-               <strong>Important:</strong> this test set contains only one row, so the comparison is for learning the workflow—not for deciding which algorithm is generally “better”.
+               Linear regression has lower test RMSE in this synthetic example because the data generator has a linear relationship plus noise. <strong>Important:</strong> the six held-out rows provide only an illustrative estimate; use larger independent datasets and training-fold cross-validation to compare models in practice.
              </div>
           </div>
 
@@ -786,7 +783,7 @@ const algorithms = [
      mathExample: {
        setup: "Inside a single neuron node: w₁=0.5, x₁=10, w₂=0.2, x₂=20, bias=1",
        calc: "Node Output = 0.5(10) + 0.2(20) + 1 = 5 + 4 + 1",
-       result: "Neuron Activated Value = 10"
+       result: "Neuron weighted sum plus bias = 10"
      },
      pros: ["Can model highly complex nonlinear patterns", "Can benefit from large datasets when the architecture matches the problem"],
      cons: ["Can require substantial data depending on the problem and architecture", "Can be computationally expensive to train", "Usually less directly interpretable than simple linear models or small trees"],

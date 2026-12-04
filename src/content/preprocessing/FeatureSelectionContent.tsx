@@ -463,6 +463,8 @@ export function FeatureSelectionContent() {
         title="select_k_best.py"
         code={`from sklearn.datasets import make_classification
 from sklearn.feature_selection import SelectKBest, mutual_info_classif
+from sklearn.model_selection import train_test_split
+from functools import partial
 
 X, y = make_classification(
     n_samples=200,
@@ -471,17 +473,18 @@ X, y = make_classification(
     random_state=42
 )
 
-selector = SelectKBest(score_func=mutual_info_classif, k=5)
-X_selected = selector.fit_transform(X, y)
-
-print("Original shape:", X.shape)
-print("Selected shape:", X_selected.shape)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+selector = SelectKBest(score_func=partial(mutual_info_classif, random_state=42), k=5)
+X_selected = selector.fit_transform(X_train, y_train)
+X_test_selected = selector.transform(X_test)
+print("Original training shape:", X_train.shape)
+print("Selected training shape:", X_selected.shape)
+print("Selected test shape:", X_test_selected.shape)
 print("Selected columns:", selector.get_support(indices=True))`}
-        output={`Original shape: (200, 10)
-Selected shape: (200, 5)
-Selected columns: [0 2 4 6 9]
-
-# The exact selected indexes can vary because mutual information is estimated.`}
+        output={`Original training shape: (160, 10)
+Selected training shape: (160, 5)
+Selected test shape: (40, 5)
+# Selected indexes are printed by the code and may vary by version.`}
       />
 
       <CodeBlock
@@ -662,7 +665,7 @@ Which columns were selected? [ True  True  True  True False False  True False Fa
             </li>
             <li>
               <strong>Linear Discriminant Analysis (LDA):</strong> A supervised
-              supervised dimensionality-reduction method that uses class labels and
+              dimensionality-reduction method that uses class labels and
               seeks directions that separate classes relative to variation within
               each class.
             </li>
@@ -828,6 +831,8 @@ Total captured (%): 99.06`}
         </div>
       </div>
 
+      <h3 className="text-xl font-bold mt-8 mb-2">Permutation importance and evaluation</h3>
+      <p>Permutation importance shuffles one feature on validation data and measures how much a fitted model score drops. A larger drop suggests the model relied on that feature. Correlated features can share importance. Fit every selector or PCA transformation only on training data, preferably inside a cross-validated pipeline. The small VarianceThreshold, RFE and PCA examples are standalone training-only illustrations.</p>
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
         Feature Selection vs Feature Extraction in Machine Learning
       </h2>
@@ -911,7 +916,7 @@ Total captured (%): 99.06`}
                 Computational Cost
               </td>
               <td className="p-4 text-slate-800 border-r border-slate-100 align-top">
-                Generally lightweight and incurs a lower computational cost.
+                Simple filters are often lightweight; wrappers such as RFE may require many model fits.
               </td>
               <td className="p-4 text-indigo-900 bg-indigo-50/30 align-top">
                 Varies by method: PCA can be moderate, while deep representation

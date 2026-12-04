@@ -103,6 +103,7 @@ export function LinearRegressionContent() {
             <li>2 Hours ➔ 50 Score</li>
             <li>3 Hours ➔ 60 Score</li>
             <li>4 Hours ➔ 70 Score</li>
+            <li>5 Hours ➔ 80 predicted score, using y = 10x + 30 in this introductory example.</li>
           </ul>
         </div>
       </div>
@@ -467,7 +468,7 @@ export function LinearRegressionContent() {
 
         {/* Real-world example - Study hours vs exam score */}
         <div className="not-prose mb-8">
-          <h4 className="font-bold text-slate-800 mb-3 text-base">Real-World Example: Study Hours vs Exam Score</h4>
+          <h4 className="font-bold text-slate-800 mb-3 text-base">Real-World Example: Study Hours vs Exam Score (a separate, seven-observation dataset)</h4>
           <div className="grid md:grid-cols-2 gap-4 mb-4">
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
               <div className="bg-slate-700 px-3 py-2 text-slate-200 text-xs font-mono">Dataset</div>
@@ -490,19 +491,19 @@ export function LinearRegressionContent() {
                   const px = 40 + h*28; const py = 190 - s*1.8;
                   return <circle key={h} cx={px} cy={py} r="5" fill="#3b82f6" opacity="0.8"/>
                 })}
-                <line x1="68" y1={190-20*1.8} x2="236" y2={190-85*1.8} stroke="#ef4444" strokeWidth="2"/>
-                <text x="210" y="38" fill="#ef4444" fontSize="9" fontWeight="bold">y=10x+10</text>
+                <line x1="68" y1={190-(10.5357142857+12.1428571429)*1.8} x2="236" y2={190-(7*10.5357142857+12.1428571429)*1.8} stroke="#ef4444" strokeWidth="2"/>
+                <text x="210" y="38" fill="#ef4444" fontSize="9" fontWeight="bold">y≈10.54x+12.14</text>
               </svg>
-              <figcaption className="text-center text-xs text-slate-400 mt-1">Figure — y = 10x + 10</figcaption>
+              <figcaption className="text-center text-xs text-slate-400 mt-1">Figure — y ≈ 10.54x + 12.14</figcaption>
             </figure>
           </div>
           <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-4">
             <p className="font-bold text-indigo-800 mb-2 text-sm">Prediction: How many marks will a student score studying 8 hours?</p>
             <div className="font-mono text-sm space-y-1 bg-white rounded-lg p-3 border border-indigo-100">
-              <p>y = 10x + 10</p>
-              <p>y = 10(8) + 10</p>
-              <p>y = 80 + 10</p>
-              <p className="font-bold text-indigo-700">y = 90% ← Predicted Score</p>
+              <p>y ≈ 10.54x + 12.14</p>
+              <p>y ≈ 10.535714 × 8 + 12.142857</p>
+              <p>y ≈ 84.285714 + 12.142857</p>
+              <p className="font-bold text-indigo-700">y ≈ 96.43% ← Predicted Score (extrapolation)</p>
             </div>
           </div>
         </div>
@@ -612,7 +613,7 @@ export function LinearRegressionContent() {
 
         <h3 className="text-2xl font-bold text-indigo-800 mb-4 mt-8">Gradient Descent Optimization</h3>
         <p className="text-lg leading-relaxed mb-4">
-          Gradient Descent is one way to minimize a cost function: it repeatedly adjusts parameters in the direction that reduces error. It is very useful for understanding optimization and for many large-scale models.
+          Gradient Descent is one way to minimize a cost function: it repeatedly adjusts parameters in the direction that reduces error. For J = mean((mx + b − y)²), the derivatives are ∂J/∂m = (2/n)Σxᵢ(mxᵢ + b − yᵢ) and ∂J/∂b = (2/n)Σ(mxᵢ + b − yᵢ). Update m and b by subtracting the learning rate times the respective derivative. With one point x=2, y=5, starting m=b=0 and learning rate 0.1, the gradients are −20 and −10, giving m=2 and b=1 after one step. It is very useful for understanding optimization and for many large-scale models.
         </p>
         <div className="mb-6 pl-4 border-l-4 border-sky-400 bg-sky-50 py-4 pr-4 rounded-r-md">
           <p className="font-bold text-sky-900 mb-1">Important implementation note</p>
@@ -684,11 +685,11 @@ export function LinearRegressionContent() {
       {/* 8. Python Implementation */}
       <div className="mb-10">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6">Python Implementation of Linear Regression</h2>
-        <p className="text-lg leading-relaxed mb-4">Below is the complete implementation pipeline using Numpy, Matplotlib, and Scikit-Learn, along with an explanation for each step.</p>
+        <p className="text-lg leading-relaxed mb-4">Below is the complete implementation pipeline using NumPy and Scikit-Learn, along with an explanation for each step.</p>
         
         <RunnableCodeBlock
           title="Interactive: Train Linear Regression in Python"
-          description="Adjust the underlying slope and noise level below, then click 'Run Code' to execute ordinary least squares regression."
+          description="Adjust the underlying slope and noise level below, then click 'Run Code' to calculate the equivalent least-squares results in the browser for this fixed seeded dataset. Run the Python locally to execute scikit-learn itself."
           defaultCode={`import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score, mean_squared_error
@@ -744,11 +745,19 @@ print(f"Mean Squared Error (MSE): {mse}")`}
           simulateRun={(params) => {
             const slopeParam = Number(params.true_slope) || 3.5;
             const noiseParam = Number(params.noise_level) || 20;
-            // Simulated estimated slope close to true slope
-            const estimatedSlope = (slopeParam * (0.98 + (noiseParam / 1000))).toFixed(2);
-            const estimatedIntercept = (1.5 + (noiseParam * 0.05)).toFixed(2);
-            const r2Val = Math.max(0.60, Math.min(0.99, 1 - (noiseParam / 120))).toFixed(2);
-            const mseVal = (Math.pow(noiseParam, 2) * 0.95).toFixed(1);
+            // Exact OLS sufficient statistics of the fixed NumPy seed-42 sample.
+             // X and standard-normal noise z are fixed; Y = slope*X + noise*z.
+             const varianceX = 817.8443373208879;
+             const varianceZ = 0.8271540476396517;
+             const covarianceXZ = -1.8273422851371695;
+             const noiseSlope = covarianceXZ / varianceX;
+             const noiseIntercept = -0.002945285466902432 - noiseSlope * 44.59239043922611;
+             const residualVariance = noiseParam ** 2 * (varianceZ - covarianceXZ ** 2 / varianceX);
+             const targetVariance = slopeParam ** 2 * varianceX + 2 * slopeParam * noiseParam * covarianceXZ + noiseParam ** 2 * varianceZ;
+             const estimatedSlope = (slopeParam + noiseParam * noiseSlope).toFixed(2);
+             const estimatedIntercept = (noiseParam * noiseIntercept).toFixed(2);
+             const r2Val = (1 - residualVariance / targetVariance).toFixed(3);
+             const mseVal = residualVariance.toFixed(1);
 
             return {
               stdout: `Target True Slope: ${slopeParam}\nNoise Std Dev: ±${noiseParam}\nFitted Slope (m): ${estimatedSlope}\nFitted Intercept (b): ${estimatedIntercept}\nR² Score (Goodness of Fit): ${r2Val}\nMean Squared Error (MSE): ${mseVal}\n\n[Regression Equation]\nPredicted Y = ${estimatedSlope} · X + ${estimatedIntercept}`,
@@ -759,7 +768,7 @@ print(f"Mean Squared Error (MSE): {mse}")`}
               ],
               observation: noiseParam > 25
                 ? `High noise (σ=${noiseParam}) pulls the empirical points further from the true line, lowering R² to ${r2Val} while the model still captures the general trend.`
-                : `Low noise (σ=${noiseParam}) allows Ordinary Least Squares to recover the true slope (${slopeParam}) with exceptional precision (R² = ${r2Val}).`
+                : `Low noise (σ=${noiseParam}) allows Ordinary Least Squares to recover the true slope (${slopeParam}) with the fitted result shown above (R² = ${r2Val}).`
             };
           }}
         />
@@ -767,19 +776,23 @@ print(f"Mean Squared Error (MSE): {mse}")`}
         <div className="bg-slate-50 border-x border-slate-200 p-6">
           <p className="font-bold text-slate-800 mb-4 uppercase text-xs tracking-wider">Line-by-Line Explanation:</p>
           <ul className="list-disc pl-5 space-y-3 text-slate-700">
-            <li><code className="text-sm bg-slate-200 px-1 rounded">import ...</code>: We import <code className="text-sm bg-slate-200 px-1 rounded">numpy</code> for mathematical arrays, <code className="text-sm bg-slate-200 px-1 rounded">matplotlib.pyplot</code> for plotting charts, and <code className="text-sm bg-slate-200 px-1 rounded">LinearRegression</code> from Scikit-Learn to build the model.</li>
+            <li><code className="text-sm bg-slate-200 px-1 rounded">import ...</code>: We import <code className="text-sm bg-slate-200 px-1 rounded">numpy</code> for mathematical arrays, and <code className="text-sm bg-slate-200 px-1 rounded">LinearRegression</code> from Scikit-Learn to build the model.</li>
             <li><code className="text-sm bg-slate-200 px-1 rounded">np.random.seed(42)</code>: Ensures our random dataset is exactly the same every time we run the code.</li>
             <li><code className="text-sm bg-slate-200 px-1 rounded">X = ...</code> and <code className="text-sm bg-slate-200 px-1 rounded">Y = ...</code>: We generate 50 random samples. X is between 0 and 100. Y is created using a linear relationship (3.5 * X) with some added random noise.</li>
             <li><code className="text-sm bg-slate-200 px-1 rounded">model.fit(X, Y)</code>: This is the <strong>training</strong> step. Scikit-learn fits the ordinary least-squares line that minimizes residual sum of squares.</li>
             <li><code className="text-sm bg-slate-200 px-1 rounded">Y_pred = ...</code>: Once trained, we feed X back into the model to predict what it thinks Y should be, creating our best-fit line.</li>
-            <li><code className="text-sm bg-slate-200 px-1 rounded">plt.scatter... plt.plot...</code>: Projects the original noisy data points (scatter) and overlays the predicted line (plot) visually.</li>
+            <li>The printed R² and MSE describe training fit, not unseen-data performance. The chart below is an illustration rather than the output of this Python script.</li>
           </ul>
         </div>
 
         <div className="bg-white border-x border-slate-200 p-5">
           <p className="font-bold text-slate-800 mb-2 text-sm">Expected numeric output for the fixed random seed</p>
-          <pre className="bg-slate-900 text-slate-100 rounded-lg p-4 text-sm overflow-x-auto"><code>{`Slope: 3.46
-Intercept: 1.93`}</code></pre>
+          <pre className="bg-slate-900 text-slate-100 rounded-lg p-4 text-sm overflow-x-auto"><code>{`Target True Slope: 3.5
+Noise Std Dev: ±20
+Fitted Slope (m): 3.46
+Fitted Intercept (b): 1.93
+R² Score (Goodness of Fit): 0.967
+Mean Squared Error (MSE): 329.2`}</code></pre>
           <p className="text-sm text-slate-600 mt-2">
             The underlying data was generated with a slope near 3.5, so the fitted slope being close to 3.5 is a useful sanity check.
           </p>

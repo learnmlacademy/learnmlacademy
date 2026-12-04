@@ -1,0 +1,47 @@
+{
+  "reason": "Owner-authorized technical accuracy corrections to nine lessons, 2026-12-04. Temporary source-pinned exception pending a verified rendered baseline refresh.",
+  "baseline": "b09df15bc8451b624bc5b0f073e174eff4c6c9b6",
+  "shared": {
+    "src/data/quizzes.ts": "eafdd3d27d049373da892d39fc512e491a6cc487",
+    "src/data/legacyLessonSummaries.ts": "adb1d266c3d9bf511ff6a617fda5869c544b9f2b",
+    "src/utils/seoData.ts": "b7fadf868fe80c2a08fc04fe01ba0f2e2aebc667"
+  },
+  "routes": {
+    "/learn/bias-variance": {
+      "path": "src/content/evaluation/BiasVarianceContent.tsx",
+      "blob": "7ae0d7613740132dded9b3bfa92ecfd98e356c26"
+    },
+    "/learn/data-visualization": {
+      "path": "src/content/preprocessing/DataVisualizationContent.tsx",
+      "blob": "9862f3ce92d80913393e376a2df63fbc46e0d3ea"
+    },
+    "/learn/feature-engineering": {
+      "path": "src/content/preprocessing/FeatureEngineeringContent.tsx",
+      "blob": "6360f60cf3feefa72e89354c7f0b2dbcd8945991"
+    },
+    "/learn/feature-scaling": {
+      "path": "src/content/preprocessing/FeatureScalingContent.tsx",
+      "blob": "96d1c80e6c78288fa4af83a091f4e256fc4c4dbf"
+    },
+    "/learn/feature-selection": {
+      "path": "src/content/preprocessing/FeatureSelectionContent.tsx",
+      "blob": "36d61d7e8959c47eaa163c40c94d6719dfb4b5e4"
+    },
+    "/learn/regression-intro": {
+      "path": "src/content/supervised/RegressionIntroContent.tsx",
+      "blob": "518fe97f617d6c3602166eda5cba8b720bb972f8"
+    },
+    "/learn/linear-regression": {
+      "path": "src/content/supervised/LinearRegressionContent.tsx",
+      "blob": "1e27791df35966f1ffd0d5bfa8d69f9755b7019e"
+    },
+    "/learn/polynomial-regression": {
+      "path": "src/content/supervised/PolynomialRegressionContent.tsx",
+      "blob": "1f7affceb0296d4d9049df28724182583c61eda2"
+    },
+    "/learn/ridge-regression": {
+      "path": "src/content/supervised/RidgeRegressionContent.tsx",
+      "blob": "788ef4929dbdebf9f9402b28938df9b0c9ad5ff2"
+    }
+  }
+}

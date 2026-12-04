@@ -1335,7 +1335,7 @@ plt.show()`}</code>
                 <pre className="!m-0">
                   <code>{`new_value = np.array([[7.5]])
 linear_prediction = linear_model.predict(new_value)
-print(linear_prediction)`}</code>
+print(f"[{linear_prediction[0]:.2f}]")`}</code>
                 </pre>
               </div>
               <div className="bg-slate-100 border-l-4 border-slate-400 p-2 rounded text-xs font-mono text-slate-700">
@@ -1351,7 +1351,7 @@ print(linear_prediction)`}</code>
                   <code>{`poly_prediction = poly_model.predict(
     poly_features.transform(new_value)
 )
-print(poly_prediction)`}</code>
+print(f"[{poly_prediction[0]:.2f}]")`}</code>
                 </pre>
               </div>
               <div className="bg-slate-100 border-l-4 border-slate-400 p-2 rounded text-xs font-mono text-slate-700">
@@ -1361,11 +1361,11 @@ print(poly_prediction)`}</code>
           </div>
 
           <p className="text-slate-700 bg-amber-50 p-3 rounded border border-amber-200 italic shadow-sm mb-8">
-            The polynomial regression model may provide a more realistic
-            prediction (88.20) than the straight-line prediction (85.46) for this input.
+            The polynomial regression model gives 88.20 and the straight-line model gives 85.46 for this input. Without the true score, neither is known to be more accurate.
             Which model is actually better should be decided using validation or test data, not by preferring the curved answer automatically.
           </p>
 
+          <p>These curves are fitted to the same training observations. Smaller training error does not establish better generalization. Use a train/validation split or cross-validation, placing PolynomialFeatures and learned scaling inside a Pipeline. At 15 hours the fitted line predicts about 134.05 and the cubic about 44.88, although exam scores cannot exceed 100. Both extrapolations are unreliable outside the observed range. Residual plots diagnose fit problems; validation and regularization help control complexity.</p>
           <h3 className="font-bold text-xl text-indigo-800 mb-4 border-t pt-6 text-center">
             Complete Python Code
           </h3>
@@ -1422,13 +1422,33 @@ new_value = np.array([[7.5]])
 linear_prediction = linear_model.predict(new_value)
 poly_prediction = poly_model.predict(poly_features.transform(new_value))
 
-print("Linear Regression Prediction:", linear_prediction)
-print("Polynomial Regression Prediction:", poly_prediction)`}</code>
+print(f"Linear Regression Prediction: [{linear_prediction[0]:.2f}]")
+print(f"Polynomial Regression Prediction: [{poly_prediction[0]:.2f}]")`}</code>
             </pre>
           </div>
         </div>
       </div>
 
+      <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2">Evaluate on held-out data</h2>
+      <p>Using the same ten rows from above, the following independent split illustrates how to evaluate a model on observations not used to fit it. This tiny dataset gives an unstable estimate of generalization; use larger samples and cross-validation for selecting degree, then reserve a final test set. Plot validation residuals against predictions: curvature suggests missing structure, and changing spread suggests nonconstant error variance.</p>
+      <pre className="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto"><code>{`from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.3, random_state=42)
+for degree in [1, 3]:
+    model = make_pipeline(PolynomialFeatures(degree, include_bias=False),
+                          StandardScaler(), LinearRegression())
+    model.fit(X_train, y_train)
+    pred = model.predict(X_val)
+    print(degree, round(mean_squared_error(y_val, pred), 2))
+    plt.scatter(pred, y_val - pred, label=str(degree))
+plt.axhline(0, color="black")
+plt.xlabel("Predicted score")
+plt.ylabel("Residual")
+plt.legend()
+plt.show()`}</code></pre>
+      <p>For this split, validation MSE is approximately 3.37 for degree 1 and 1.86 for degree 3. This is evidence on this split only, not a universal claim.</p>
       {/* Evaluation Metrics */}
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2">
         Evaluation Metrics

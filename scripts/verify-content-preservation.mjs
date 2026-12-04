@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { approvedCorrectionRoutes, verifyApprovedCorrection } from './approved-lesson-corrections.mjs';
 import { createPrerenderServer, loadPages, outputPathForRoute } from './prerender.mjs';
 import {
   extractEducationalContent,
@@ -106,6 +107,8 @@ export async function verifyContentPreservation() {
   const manifest = JSON.parse(manifestRaw);
 
   const failures = [];
+  const approvedRoutes = await approvedCorrectionRoutes();
+  let approvedCount = 0;
 
   // 1. Verify protected assets using StorageProvider
   const storageProvider = createStorageProvider();
@@ -148,11 +151,11 @@ export async function verifyContentPreservation() {
       }
 
       const current = extractEducationalContent(html, route);
-      const pageViolations = comparePageContent(current, baseline, route);
-      failures.push(...pageViolations);
+      const isApprovedCorrection = approvedRoutes.has(route);
+      if (!isApprovedCorrection) failures.push(...comparePageContent(current, baseline, route));
 
       // Quiz verification for lessons
-      if (baseline.quizzes && baseline.quizzes.length > 0) {
+      if (isApprovedCorrection || (baseline.quizzes && baseline.quizzes.length > 0)) {
         const topicId = route.replace(/^\/learn\//, '');
         const currentQuizzes = (getQuizzesForTopicId(topicId) || []).map(q => ({
           id: q.id,
@@ -161,8 +164,13 @@ export async function verifyContentPreservation() {
           correctAnswerIndex: q.correctAnswerIndex,
           explanation: q.explanation.trim(),
         }));
-        const quizViolations = compareTopicQuizzes(currentQuizzes, baseline.quizzes, route);
-        failures.push(...quizViolations);
+        if (isApprovedCorrection) {
+          failures.push(...verifyApprovedCorrection(current, baseline, currentQuizzes, route));
+          approvedCount++;
+          console.log('Source-pinned approved correction: ' + route + ' (exact text comparison deferred)');
+        } else {
+          failures.push(...compareTopicQuizzes(currentQuizzes, baseline.quizzes, route));
+        }
       }
     }
   } finally {
@@ -181,7 +189,7 @@ export async function verifyContentPreservation() {
   }
 
   console.log(
-    `verify:content-preservation PASS — All ${manifest.totalPages} baseline pages verified; 0 character regressions; 100% headings, paragraphs, list items, captions, code blocks, tables, formulas, figures, and quizzes preserved.`
+    `verify:content-preservation PASS — ${manifest.totalPages - approvedCount} routes passed exact preservation; ${approvedCount} source-pinned approved corrections passed structural and quiz checks. Asset, sitemap and route checks retained.`
   );
 }
 
