@@ -1,6 +1,7 @@
 import React from 'react';
 import { classicalProjectLabs } from '../../data/projectLabsClassical';
 import { advancedProjectLabs } from '../../data/projectLabsAdvanced';
+import { ProjectPractice } from './ProjectPractice';
 
 type Lab = {
   goal: string;
@@ -91,6 +92,7 @@ export function ProjectConceptLab({ projectId }: {projectId:string}) {
             <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm leading-6 text-emerald-950"><strong>Check before continuing:</strong> {step.checkpoint}</p>
           </section>)}
         </div>
+        <ProjectPractice projectId={projectId} />
         <h3 className="mt-8 text-xl font-bold text-slate-950">Source file reading guide</h3>
         <dl className="mt-3 space-y-2">
           {lab.files.map(([file,why])=><div key={file} className="rounded-lg border border-slate-200 p-3"><dt className="break-all font-mono text-sm font-bold text-indigo-900">{file}</dt><dd className="mt-1 text-sm leading-6 text-slate-700">{why}</dd></div>)}
