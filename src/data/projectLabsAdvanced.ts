@@ -69,7 +69,7 @@ export const advancedProjectLabs = {
       {
         "title": "Calculate TF-IDF by hand",
         "concept": "The vectorizer uses sublinear_tf=True: for a nonzero count c, TF=1+ln(c). Smoothed IDF=ln((1+n)/(1+df))+1, where n is training documents and df counts documents containing the term. Default L2 normalization divides each row by its length.",
-        "example": "Training corpus ['flood flood', 'fire'] with unigrams only: flood appears in 1 of 2 documents, IDF=ln(3/2)+1≈1.405; unnormalized weight=(1+ln2)×1.405≈2.379. The flood-only row normalizes to 1 in its sole active column. In the real project, bigrams add more columns.",
+        "example": "Training corpus ['flood flood', 'fire'] with unigrams only: flood appears in 1 of 2 documents, IDF=ln(3/2)+1≈1.405; unnormalized weight=(1+ln2)×1.405≈2.380. The flood-only row normalizes to 1 in its sole active column. In the real project, bigrams add more columns.",
         "action": "Try TfidfVectorizer(sublinear_tf=True) on this toy corpus, print vocabulary and toarray() for two small rows. Fit only on training; use transform for validation/new text.",
         "checkpoint": "Describe why vocabulary and IDF statistics may not be learned on test data."
       },

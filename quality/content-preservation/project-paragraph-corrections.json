@@ -1,0 +1,196 @@
+{
+  "/projects/house-price": [
+    {
+      "from": "Feature Scaling & Outlier Transformation",
+      "to": "Feature Scaling for Regression"
+    },
+    {
+      "from": "Log-transforming skewed targets and standardizing predictors.",
+      "to": "Standardizing numeric predictors inside the fitted regression pipeline."
+    },
+    {
+      "from": "Ridge & Lasso Regularization Penalties",
+      "to": "Ridge Regularization"
+    },
+    {
+      "from": "L1 feature selection and L2 weight shrinkage for collinear data.",
+      "to": "L2 coefficient shrinkage and the effect of the penalty on a regression model."
+    }
+  ],
+  "/projects/credit-card-fraud": [
+    {
+      "from": "Random Forests for Anomaly Detection",
+      "to": "Random Forest Classification"
+    },
+    {
+      "from": "Ensemble tree bagging to isolate rare fraudulent transactions.",
+      "to": "Combining supervised decision trees to score rare fraudulent transactions."
+    },
+    {
+      "from": "XGBoost Gradient Boosting on Fraud Datasets",
+      "to": "Confusion Matrix & Threshold Decisions"
+    },
+    {
+      "from": "Optimizing scale_pos_weight and cost-sensitive thresholds.",
+      "to": "Calculate precision and recall from false positives, false negatives and true positives."
+    }
+  ],
+  "/projects/retail-forecasting": [
+    {
+      "from": "Time-Series Forecasting & Stationarity",
+      "to": "Time-Series Forecasting Foundations"
+    },
+    {
+      "from": "Autoregressive dependencies, stationarity tests, and baseline lags.",
+      "to": "Chronological observations, seasonal patterns and simple forecast baselines."
+    },
+    {
+      "from": "ARIMA & SARIMA Autoregressive Modeling",
+      "to": "Ridge Regression for Lag Features"
+    },
+    {
+      "from": "Integrated autoregressive moving average modeling for retail cycles.",
+      "to": "Learn the regularized regression candidate used alongside the seasonal baseline."
+    },
+    {
+      "from": "MAE, RMSE & Forecast Evaluation",
+      "to": "Regression Error Metrics"
+    },
+    {
+      "from": "Chronological evaluation without lookahead data leakage.",
+      "to": "Interpret MAE and RMSE on chronologically separated observations."
+    }
+  ],
+  "/projects/movie-recommender": [
+    {
+      "from": "Association Rules & Item Mining",
+      "to": "Pandas for Ratings Data"
+    },
+    {
+      "from": "Extracting co-occurrence patterns and item-item affinity from transactions.",
+      "to": "Group rating records, remove repeated interactions and summarize movie popularity."
+    },
+    {
+      "from": "Matrix Factorization & Dimensionality Reduction",
+      "to": "Feature Engineering for Movie Metadata"
+    },
+    {
+      "from": "Latent user and item embedding decomposition from sparse ratings.",
+      "to": "Represent genres and release decades as numeric indicator features."
+    },
+    {
+      "from": "Embedding Similarity for Content Filtering",
+      "to": "Vector Scaling and Normalization"
+    },
+    {
+      "from": "Matching movie plots and descriptions using vector proximity.",
+      "to": "Understand why magnitude and direction differ when comparing movie feature vectors."
+    }
+  ],
+  "/projects/disaster-tweets": [
+    {
+      "from": "Text Cleaning, Tokenization & NLP Pipelines",
+      "to": "Logistic Regression for Text Classification"
+    },
+    {
+      "from": "Stripping URLs, punctuation, and converting words to embeddings.",
+      "to": "Learn how a linear classifier converts sparse text features into class scores."
+    },
+    {
+      "from": "Multinomial Naive Bayes for Real-Time Alerts",
+      "to": "Multinomial Naive Bayes for Text"
+    },
+    {
+      "from": "Balancing false alarms and missed emergency notifications.",
+      "to": "Compare false positives and false negatives in disaster-language classification."
+    }
+  ],
+  "/projects/digit-recognizer": [
+    {
+      "from": "Dropout & Batch Normalization in PyTorch",
+      "to": "Backpropagation and Gradient Updates"
+    },
+    {
+      "from": "Preventing co-adaptation of weights during image model training.",
+      "to": "Understand the gradients used to train convolutional and dense layers."
+    }
+  ],
+  "/projects/pdf-rag": [
+    {
+      "from": "Dense Vector Embeddings & Bi-Encoders",
+      "to": "Text Features and TF-IDF"
+    },
+    {
+      "from": "Mapping raw document text into semantic embedding vector space.",
+      "to": "Represent document chunks with fitted lexical features before similarity retrieval."
+    },
+    {
+      "from": "Vector Databases & HNSW Indexing",
+      "to": "Vector Similarity and Neighbors"
+    },
+    {
+      "from": "Fast approximate nearest neighbor vector search with metadata filters.",
+      "to": "Understand similarity-based passage ranking without assuming a vector database."
+    },
+    {
+      "from": "Document Chunking, Cross-Encoder Rerankers & Citations",
+      "to": "Chunking, Retrieval and Evidence Quality"
+    },
+    {
+      "from": "Optimizing retrieval precision and verifying factual grounding.",
+      "to": "Study chunk boundaries and retrieval evaluation; semantic reranking belongs to the separate advanced implementation."
+    }
+  ],
+  "/projects/ai-research-assistant": [
+    {
+      "from": "Autonomous Tool Calling & JSON Schemas",
+      "to": "Tool Interfaces and Input Validation"
+    },
+    {
+      "from": "Function calling protocols, input validation, and execution retries.",
+      "to": "Understand bounded tool inputs and outputs; the default research workflow calls functions deterministically."
+    },
+    {
+      "from": "ReAct Loops, Step Verification & Replanning",
+      "to": "State-Based Workflow Execution"
+    },
+    {
+      "from": "Multi-step reasoning cycles with explicit trajectory tracking.",
+      "to": "Follow explicit plan, search, read, verify and report stages."
+    },
+    {
+      "from": "Model Context Protocol (MCP) Interoperability",
+      "to": "Evidence Verification and Agent Safety"
+    },
+    {
+      "from": "Connecting agents to external APIs via standard protocol boundaries.",
+      "to": "Check quote provenance, handle untrusted source content and acknowledge limitations."
+    }
+  ],
+  "/projects/model-to-production": [
+    {
+      "from": "Real-time alerting on covariate shifts and performance degradation.",
+      "to": "Understand distribution shift and latency; this local project runs explicit drift checks, not live production alerts."
+    }
+  ],
+  "/": [
+    {
+      "from": "Move from classic text features to modern Transformers while solving a recognizable NLP classification problem.",
+      "to": "Build a classical NLP disaster-language classifier using TF-IDF, Multinomial Naive Bayes and Logistic Regression."
+    },
+    {
+      "from": "Train a neural network and CNN on handwritten digits, then turn the model into a small image prediction app.",
+      "to": "Train a convolutional neural network from scratch on 8×8 handwritten digits, then build an image prediction app."
+    }
+  ],
+  "/projects": [
+    {
+      "from": "Move from classic text features to modern Transformers while solving a recognizable NLP classification problem.",
+      "to": "Build a classical NLP disaster-language classifier using TF-IDF, Multinomial Naive Bayes and Logistic Regression."
+    },
+    {
+      "from": "Train a neural network and CNN on handwritten digits, then turn the model into a small image prediction app.",
+      "to": "Train a convolutional neural network from scratch on 8×8 handwritten digits, then build an image prediction app."
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { approvedCorrectionRoutes, verifyApprovedCorrection } from './approved-lesson-corrections.mjs';
+import { migrateProjectParagraphs } from './project-paragraph-corrections.mjs';
 import { createPrerenderServer, loadPages, outputPathForRoute } from './prerender.mjs';
 import {
   extractEducationalContent,
@@ -105,6 +106,11 @@ export async function verifyContentPreservation() {
     );
   }
   const manifest = JSON.parse(manifestRaw);
+  const projectParagraphCorrections = JSON.parse(await fs.readFile(new URL('../quality/content-preservation/project-paragraph-corrections.json', import.meta.url), 'utf8'));
+  for (const route of Object.keys(projectParagraphCorrections)) {
+    if (!manifest.pages[route]) throw new Error('Unknown paragraph correction route: '+route);
+    if (route !== '/' && route !== '/projects' && !route.startsWith('/projects/')) throw new Error('Correction outside project pages: '+route);
+  }
 
   const failures = [];
   const approvedRoutes = await approvedCorrectionRoutes();
@@ -152,7 +158,7 @@ export async function verifyContentPreservation() {
 
       const current = extractEducationalContent(html, route);
       const isApprovedCorrection = approvedRoutes.has(route);
-      if (!isApprovedCorrection) failures.push(...comparePageContent(current, baseline, route));
+      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route));
 
       // Quiz verification for lessons
       if (isApprovedCorrection || (baseline.quizzes && baseline.quizzes.length > 0)) {

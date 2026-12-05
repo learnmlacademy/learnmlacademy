@@ -16,6 +16,7 @@ from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 
 BASE = "http://127.0.0.1:4173"
@@ -66,6 +67,24 @@ def check_view(driver: webdriver.Chrome, project_id: str, mobile: bool = False) 
     assert horizontal < 14, f"{project_id}: page overflows {horizontal}px at {'mobile' if mobile else 'desktop'} width"
     if mobile and project_id in {"retail-forecasting", "disaster-tweets", "digit-recognizer"}:
         driver.save_screenshot(str(ARTIFACTS / (project_id + "-mobile.png")))
+
+    # Exercise the actual React control, not a simulated calculation in the test.
+    lab = WebDriverWait(driver, 20).until(
+        lambda d: d.find_element(By.CSS_SELECTOR, f'[data-project-interactive="{project_id}"]')
+    )
+    slider = lab.find_element(By.CSS_SELECTOR, "input[type='range']")
+    initial = slider.get_attribute("value")
+    live = lab.find_element(By.CSS_SELECTOR, "[aria-live='polite']")
+    before = live.text
+    slider.send_keys(Keys.END)
+    WebDriverWait(driver, 10).until(lambda d: live.text != before)
+    driver.execute_script("arguments[0].scrollIntoView({block:'start'})", lab)
+    device = "mobile" if mobile else "desktop"
+    driver.save_screenshot(str(ARTIFACTS / (project_id + "-interactive-" + device + ".png")))
+    lab.find_element(By.XPATH, ".//button[normalize-space()='Reset example']").click()
+    WebDriverWait(driver, 10).until(lambda d: slider.get_attribute("value") == initial and live.text == before)
+    assert driver.find_elements(By.CSS_SELECTOR, f'[data-project-mastery="{project_id}"]')
+    print(f"Interactive browser check PASS: {project_id} {device}")
 
 
 def check_returning_learner_hydration(driver: webdriver.Chrome) -> None:
