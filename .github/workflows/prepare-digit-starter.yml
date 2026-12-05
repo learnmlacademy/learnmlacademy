@@ -1,0 +1,43 @@
+name: Prepare Digit Starter Archive
+on:
+  push:
+    branches:
+      - fix/digit-epoch-loss-metric
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and inspect deterministic source archives
+        run: |
+          python scripts/build-project-starters.py
+          python - <<'PY'
+          import base64, hashlib, json, subprocess
+          from pathlib import Path
+          archive = Path('public/project-starters/digit-recognizer.zip')
+          changed = set(subprocess.check_output(['git','diff','--name-only','--','public/project-starters'],text=True).splitlines())
+          assert changed <= {'public/project-starters/digit-recognizer.zip','public/project-starters/manifest.json'}, changed
+          data = archive.read_bytes()
+          print('DIGIT_ARCHIVE_SHA256=' + hashlib.sha256(data).hexdigest())
+          print('DIGIT_ARCHIVE_SIZE=' + str(len(data)))
+          print('DIGIT_ARCHIVE_BASE64=' + base64.b64encode(data).decode('ascii'))
+          baseline = json.loads(Path('quality/content-preservation/manifest.json').read_text())
+          blocks = baseline['pages']['/projects/digit-recognizer']['codeBlocks']
+          for idx, filename in [(4,'README.md'),(6,'src/digits.py'),(9,'tests/test_digits.py')]:
+              original = next(b for b in blocks if b['index'] == idx)
+              source = Path('projects/digit-recognizer') / filename
+              print('DIGIT_BLOCK=' + json.dumps({'index':idx,'path':source.as_posix(),'oldHash':original['hash'],'newHash':hashlib.sha256(source.read_bytes()).hexdigest()}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digit-starter-release-candidate
+          path: |
+            public/project-starters/digit-recognizer.zip
+            public/project-starters/manifest.json
+          retention-days: 7
