@@ -1,0 +1,140 @@
+name: Phase 8 — actual project browser evidence
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/project-browser-evidence.yml'
+      - 'public/project-starters/**'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [digit-recognizer, ai-content-creator, ai-research-assistant, pdf-rag]
+    env:
+      PROJECT: ${{ matrix.project }}
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract learner package and verify SHA256
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, zipfile, stat
+          from pathlib import Path, PurePosixPath
+          project = os.environ['PROJECT']
+          root = Path('public/project-starters')
+          entry = next(e for e in json.loads((root/'manifest.json').read_text()) if e['project'] == project)
+          archive = root/(project+'.zip')
+          raw = archive.read_bytes()
+          assert len(raw) == entry['bytes'] and hashlib.sha256(raw).hexdigest() == entry['sha256']
+          dest = Path(os.environ['RUNNER_TEMP'])/'learner'
+          dest.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              members = z.infolist()
+              assert sum(not m.is_dir() for m in members) == entry['source_files'] + 1
+              for m in members:
+                  p = PurePosixPath(m.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and chr(92) not in m.filename
+                  assert not stat.S_ISLNK(m.external_attr >> 16)
+              z.extractall(dest)
+          req = list(dest.rglob('requirements.txt'))
+          assert len(req) == 1
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('LEARNER_DIR='+str(req[0].parent)+'\n')
+          PY
+      - name: Install project and independent browser tooling
+        run: |
+          cd "$LEARNER_DIR"
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Prepare real model or original PDF
+        run: |
+          cd "$LEARNER_DIR"
+          if [ "$PROJECT" = digit-recognizer ]; then
+            .venv/bin/python train.py
+            .venv/bin/python - <<'PY'
+          from PIL import Image
+          from sklearn.datasets import load_digits
+          from src.digits import load_splits
+          import numpy as np
+          # Use a held-out image, not a training example or a fabricated result.
+          split = load_splits()
+          sample = split.test_x[0]
+          Image.fromarray((sample*255).astype('uint8')).resize((160,160), Image.Resampling.NEAREST).save('qa-digit.png')
+          print('Held-out sample true label:', int(split.test_y[0]))
+          PY
+          elif [ "$PROJECT" = pdf-rag ]; then
+            .venv/bin/python scripts/make_sample_pdf.py
+          fi
+      - name: Exercise actual application in desktop and mobile browsers
+        run: |
+          cd "$LEARNER_DIR"
+          mkdir -p "$RUNNER_TEMP/evidence"
+          .venv/bin/python -m streamlit run app.py --server.headless true --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false > "$RUNNER_TEMP/evidence/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import os, time, urllib.request, json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, expect
+          project = os.environ['PROJECT']
+          output = Path(os.environ['RUNNER_TEMP'])/'evidence'
+          url = 'http://127.0.0.1:8501'
+          for _ in range(60):
+              try:
+                  with urllib.request.urlopen(url+'/_stcore/health',timeout=2) as r:
+                      if r.status == 200:
+                          break
+              except OSError:
+                  pass
+              time.sleep(1)
+          else:
+              raise RuntimeError('Streamlit health check failed')
+          cases = {
+              'digit-recognizer': ('Teach AI to Read Handwritten Numbers', None, 'Predicted digit:'),
+              'ai-content-creator': ('Build Your Own AI Content Studio','Create content','Review, revise and export your results'),
+              'ai-research-assistant': ('Build Your Own AI Research Assistant','Run research','Research completed:'),
+              'pdf-rag': ('Chat With Your PDFs: Build a RAG Assistant','Find answer and page citation','Verified source pages'),
+          }
+          title, button, result = cases[project]
+          summary = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for label, size in [('desktop', {'width':1440,'height':1000}), ('mobile', {'width':390,'height':844})]:
+                  context = browser.new_context(viewport=size, device_scale_factor=1, is_mobile=False)
+                  page = context.new_page()
+                  page.goto(url,wait_until='domcontentloaded')
+                  expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible(timeout=90000)
+                  expect(page.locator('[data-testid="stException"]')).to_have_count(0)
+                  page.screenshot(path=str(output/(label+'-01-ready.png')),full_page=True,animations='disabled')
+                  if project == 'digit-recognizer':
+                      page.locator('input[type=file]').set_input_files('qa-digit.png')
+                  else:
+                      page.get_by_role('button',name=button,exact=True).click(timeout=90000)
+                  expect(page.get_by_text(result,exact=False).first).to_be_visible(timeout=90000)
+                  expect(page.locator('[data-testid="stException"]')).to_have_count(0)
+                  page.screenshot(path=str(output/(label+'-02-result.png')),full_page=True,animations='disabled')
+                  summary.append({'viewport':size,'result':result,'status':'passed'})
+                  context.close()
+              browser.close()
+          (output/'verification.json').write_text(json.dumps({'project':project,'mode':'offline or locally trained','checks':summary},indent=2))
+          PY
+      - name: Retain genuine browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase8-${{ matrix.project }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 30
+          if-no-files-found: warn
