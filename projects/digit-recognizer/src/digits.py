@@ -86,17 +86,25 @@ def fit(epochs: int = 15, learning_rate: float = 0.003, seed: int = SEED) -> dic
     for epoch in range(epochs):
         model.train()
         order = torch.randperm(len(x))
+        weighted_loss_sum = 0.0
+        samples_seen = 0
         for indices in order.split(64):
             optimizer.zero_grad()
             logits = model(x[indices])
             loss = criterion(logits, y[indices])
             loss.backward()
             optimizer.step()
+            batch_size = len(indices)
+            weighted_loss_sum += loss.item() * batch_size
+            samples_seen += batch_size
         model.eval()
         with torch.no_grad():
             val_logits = model(to_tensor(parts.val_x))
             val_accuracy = (val_logits.argmax(dim=1).numpy() == parts.val_y).mean()
+        # Keep the legacy last-batch metric for older consumers; the new metric
+        # is the sample-weighted mean of losses observed during this epoch.
         history.append({"epoch": epoch + 1, "train_loss": float(loss.item()),
+                        "epoch_train_loss": weighted_loss_sum / samples_seen,
                         "val_accuracy": round(float(val_accuracy), 6)})
     model.eval()
     with torch.no_grad():

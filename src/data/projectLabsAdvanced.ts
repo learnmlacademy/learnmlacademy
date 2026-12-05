@@ -246,7 +246,7 @@ export const advancedProjectLabs = {
       },
       {
         "title": "Track validation and evaluate test",
-        "concept": "model.eval() and torch.no_grad() are used during validation and final test. The current training loop records the last mini-batch loss under train_loss, not a sample-weighted epoch mean; interpret it accordingly. Accuracy counts correct labels; the confusion matrix reveals errors per digit.",
+        "concept": "model.eval() and torch.no_grad() are used during validation and final test. The current training loop records the last mini-batch loss under train_loss, not a sample-weighted epoch mean; interpret it accordingly. New training runs also record epoch_train_loss: add each batch mean loss multiplied by its sample count, then divide by the total number of training samples. Use that field for the training curve; older metrics files do not contain it. Accuracy counts correct labels; the confusion matrix reveals errors per digit.",
         "example": "For 360 test images with 342 correct, accuracy=342/360=95%. This is illustrative, not a measured project result. For a confusion-matrix row with 33 correct 3s and 3 predicted 8s, recall for 3=33/36≈91.7%.",
         "action": "Run python train.py; inspect artifacts/metrics.json and the 10×10 confusion matrix. Use validation for experiments and avoid retuning repeatedly on test.",
         "checkpoint": "Read actual test accuracy from your generated file and distinguish it from validation accuracy."

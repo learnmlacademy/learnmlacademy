@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { migrateDigitEpochLoss } from './digit-epoch-loss-revision.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { approvedCorrectionRoutes, verifyApprovedCorrection } from './approved-lesson-corrections.mjs';
@@ -105,7 +106,7 @@ export async function verifyContentPreservation() {
       `Missing preservation manifest at ${MANIFEST_PATH}. Run 'npm run update:content-preservation' to generate it.`
     );
   }
-  const manifest = JSON.parse(manifestRaw);
+  const manifest = await migrateDigitEpochLoss(JSON.parse(manifestRaw));
   const projectParagraphCorrections = JSON.parse(await fs.readFile(new URL('../quality/content-preservation/project-paragraph-corrections.json', import.meta.url), 'utf8'));
   for (const route of Object.keys(projectParagraphCorrections)) {
     if (!manifest.pages[route]) throw new Error('Unknown paragraph correction route: '+route);

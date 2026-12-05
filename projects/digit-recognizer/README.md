@@ -19,6 +19,12 @@ Input `1×8×8` → convolution `16×8×8` → max pooling `16×4×4` → convol
 
 A 3×3 convolution with 1 input channel and 16 outputs has `16 × (1 × 3 × 3 + 1) = 160` learned weights including biases. The second has `32 × (16 × 3 × 3 + 1) = 4,640` learned parameters. Explain ReLU, pooling, cross-entropy, gradient descent and the 80/20 split with a further validation split.
 
+## Reading the training history
+
+An epoch processes the full training split in mini-batches. In newly generated metrics, `epoch_train_loss` is the sample-weighted mean of the cross-entropy losses observed during an epoch: sum of (batch mean loss × batch sample count), divided by the number of training samples. This correctly accounts for a shorter final batch. The existing `train_loss` field is retained for compatibility and still records only the final mini-batch; do not mistake it for the epoch mean. Older metrics files do not contain the new field. Rerun `python train.py` to generate it.
+
+For example, 64 samples with mean loss 0.50, 64 with 0.30 and 20 with 0.20 produce (32 + 19.2 + 4) / 148 = 0.3730, not 0.20. Because the model parameters are updated between mini-batches, this is the mean of losses during training, not a fresh evaluation of the final epoch model. Validation accuracy is measured separately without updating the model.
+
 ## Limits
 
 The dataset contains small normalized greyscale handwritten digits. External pen-on-paper images can differ substantially in stroke thickness, lighting, rotation and framing. The model does not perform OCR of sentences or multiple digits. Test and validation data must never be used as additional training labels.
