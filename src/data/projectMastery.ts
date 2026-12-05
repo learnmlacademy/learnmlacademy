@@ -41,7 +41,7 @@ export const projectMastery = {
       [
         "Compare errors in a fresh validation experiment",
         "Use training-only folds to compare a simple linear model with a regularized candidate; record MAE and RMSE in dollars.",
-        "Keep identical fold assignments and fit preprocessing per fold. Lower MAE means smaller average magnitude, whereas lower RMSE reduces the influence of large misses."
+        "Keep identical fold assignments and fit preprocessing per fold. Lower MAE means smaller average magnitude, whereas RMSE weights large misses more heavily by squaring errors before averaging."
       ],
       [
         "Trace a derived feature",
