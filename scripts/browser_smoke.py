@@ -59,6 +59,21 @@ def check_view(driver: webdriver.Chrome, project_id: str, mobile: bool = False) 
     driver.get(BASE + "/projects/" + project_id)
     WebDriverWait(driver, 20).until(lambda d: len(d.find_elements(By.CSS_SELECTOR, "h1")) >= 1)
     WebDriverWait(driver, 20).until(lambda d: d.find_elements(By.ID, "project-build-checkpoints"))
+    # Make the same explicit consent choice as a real visitor before exercising
+    # controls that can otherwise be covered by the fixed mobile banner.
+    consent = (By.CSS_SELECTOR, "[role='dialog'][aria-label='Analytics preference']")
+    decline = (By.XPATH, "//*[@role='dialog' and @aria-label='Analytics preference']//button[normalize-space()='Decline']")
+    if driver.find_elements(*consent):
+        def decline_analytics(d):
+            if d.execute_script("return localStorage.getItem('learnml_analytics_consent_v1')") == "denied":
+                return True
+            buttons = d.find_elements(*decline)
+            if buttons and buttons[0].is_displayed() and buttons[0].is_enabled():
+                buttons[0].click()
+            return False
+        WebDriverWait(driver, 20).until(decline_analytics)
+        WebDriverWait(driver, 20).until(lambda d: not any(e.is_displayed() for e in d.find_elements(*consent)))
+    assert not driver.find_elements(By.CSS_SELECTOR, "script[data-lma-ga]"), project_id + ": analytics loaded without consent"
     assert driver.find_elements(By.LINK_TEXT, "Download complete source"), project_id + ": source action missing"
     assert driver.find_elements(By.LINK_TEXT, "My build checklist"), project_id + ": navigation missing"
     assert driver.find_elements(By.CSS_SELECTOR, "[role='progressbar']"), project_id + ": accessible progress missing"
@@ -81,7 +96,9 @@ def check_view(driver: webdriver.Chrome, project_id: str, mobile: bool = False) 
     driver.execute_script("arguments[0].scrollIntoView({block:'start'})", lab)
     device = "mobile" if mobile else "desktop"
     driver.save_screenshot(str(ARTIFACTS / (project_id + "-interactive-" + device + ".png")))
-    lab.find_element(By.XPATH, ".//button[normalize-space()='Reset example']").click()
+    reset = lab.find_element(By.XPATH, ".//button[normalize-space()='Reset example']")
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", reset)
+    reset.click()
     WebDriverWait(driver, 10).until(lambda d: slider.get_attribute("value") == initial and live.text == before)
     assert driver.find_elements(By.CSS_SELECTOR, f'[data-project-mastery="{project_id}"]')
     print(f"Interactive browser check PASS: {project_id} {device}")
