@@ -185,6 +185,51 @@ def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
         )
 
 
+def check_starter_source_parity() -> None:
+    """Verify published archives without rebuilding or modifying any protected files."""
+    import hashlib
+    import json
+    import runpy
+    import zipfile
+
+    policy = runpy.run_path("scripts/build-project-starters.py")
+    directories = policy["PROJECT_DIRS"]
+    allowed = policy["allowed"]
+    manifest = json.loads(Path("public/project-starters/manifest.json").read_text(encoding="utf-8"))
+    assert len(manifest) == len(PROJECTS)
+    assert {entry["project"] for entry in manifest} == set(PROJECTS) == set(directories)
+    for entry in manifest:
+        slug = entry["project"]
+        directory = directories[slug]
+        assert entry["source_dir"] == directory, slug + ": source directory mismatch"
+        source = Path("projects") / directory
+        expected = {
+            directory + "/" + file.relative_to(source).as_posix(): file
+            for file in source.rglob("*")
+            if file.is_file() and allowed(file, file.relative_to(source))
+        }
+        assert "README.md" in {file.relative_to(source).as_posix() for file in expected.values()}
+        url = BASE + "/project-starters/" + slug + ".zip"
+        with urllib.request.urlopen(url, timeout=30) as response:
+            data = response.read(2_000_001)
+            assert response.status == 200
+        assert len(data) <= 2_000_000, slug + ": oversized archive"
+        assert len(data) == entry["bytes"], slug + ": published size mismatch"
+        assert hashlib.sha256(data).hexdigest() == entry["sha256"], slug + ": published SHA-256 mismatch"
+        from io import BytesIO
+        with zipfile.ZipFile(BytesIO(data)) as archive:
+            names = archive.namelist()
+            guide = directory + "/START_HERE.txt"
+            assert len(names) == len(set(names)), slug + ": duplicate archive entries"
+            assert set(names) == set(expected) | {guide}, slug + ": missing or unexpected archive entries"
+            assert entry["source_files"] == len(expected), slug + ": source count mismatch"
+            assert archive.testzip() is None, slug + ": corrupt archive"
+            assert ("https://www.learnmlacademy.com/projects/" + slug) in archive.read(guide).decode("utf-8")
+            for name, file in expected.items():
+                assert archive.read(name) == file.read_bytes(), slug + ": stale archived source: " + name
+        print(f"Starter ZIP source parity PASS: {slug} ({len(expected)} files)")
+
+
 def main() -> None:
     server = subprocess.Popen(
         ["npm", "run", "preview", "--", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
@@ -195,6 +240,7 @@ def main() -> None:
         wait_for_server()
         with urllib.request.urlopen(BASE + "/projects", timeout=15) as response:
             assert response.status == 200
+        check_starter_source_parity()
         for project in PROJECTS:
             with urllib.request.urlopen(BASE + "/project-starters/" + project + ".zip", timeout=15) as response:
                 magic = response.read(4)
