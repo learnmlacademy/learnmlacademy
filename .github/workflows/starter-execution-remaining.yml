@@ -108,7 +108,11 @@ jobs:
               "$py" download_data.py
               "$py" src/train_model.py
               "$py" -m pytest -q
-              test -s outputs/metrics.json
+              if [ "$PROJECT" = house-price ]; then
+                test -s outputs/final_metrics.json
+              else
+                test -s outputs/metrics.json
+              fi
               ;;
             customer-segmentation)
               "$py" download_data.py
@@ -142,10 +146,17 @@ jobs:
               "$py" -m src.train --version v2 --c 0.5
               "$py" -m scripts.prepare_drift --version v2
               "$py" -m scripts.verify_versions
-              "$py" -m scripts.switch_model --version v2
-              "$py" -m scripts.smoke_http --version v2
-              "$py" -m scripts.switch_model --version v1
-              "$py" -m scripts.smoke_http --version v1
+              # The smoke script requires a real running Docker container.
+              trap 'docker logs churn-phase7 2>/dev/null || true; docker rm -f churn-phase7 2>/dev/null || true' EXIT
+              for version in v2 v1; do
+                "$py" -m scripts.switch_model --version "$version"
+                docker build -t churn-phase7:local .
+                docker run -d --name churn-phase7 --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8000:8000 churn-phase7:local
+                "$py" -m scripts.smoke_http --version "$version"
+                docker logs churn-phase7
+                docker rm -f churn-phase7
+              done
+              trap - EXIT
               "$py" -m pytest -q
               ;;
             *) exit 1 ;;
