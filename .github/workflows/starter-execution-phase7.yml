@@ -1,0 +1,138 @@
+name: Starter ZIP execution — Phase 7
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/starter-execution-phase7.yml'
+      - 'public/project-starters/**'
+      - 'projects/digit-recognizer/**'
+      - 'projects/ai-content-studio/**'
+      - 'projects/ai-research-assistant/**'
+      - 'projects/pdf-rag/**'
+permissions:
+  contents: read
+jobs:
+  live-digit:
+    name: Verify deployed Digit Recognizer release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+      - name: Fetch production handbook and ZIP and check archive fingerprint
+        run: |
+          python - <<'PY'
+          import hashlib, json, time, urllib.request
+          from pathlib import Path
+          manifest = json.loads(Path('public/project-starters/manifest.json').read_text())
+          expected = next(row for row in manifest if row['project'] == 'digit-recognizer')
+          base = 'https://www.learnmlacademy.com'
+          def fetch(path):
+              request = urllib.request.Request(base + path + '?qa=' + str(time.time_ns()), headers={'Cache-Control': 'no-cache', 'User-Agent': 'LearnMLAcademy-release-QA/1.0'})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  assert response.status == 200
+                  assert response.geturl().startswith(base + '/'), response.geturl()
+                  return response.read()
+          page = fetch('/projects/digit-recognizer')
+          assert b'epoch_train_loss' in page, 'New epoch loss explanation absent from live page'
+          archive = fetch('/project-starters/digit-recognizer.zip')
+          actual = hashlib.sha256(archive).hexdigest()
+          assert len(archive) == expected['bytes'], (len(archive), expected['bytes'])
+          assert actual == expected['sha256'], (actual, expected['sha256'])
+          print('Live handbook contains epoch_train_loss; production ZIP matches base commit:', actual)
+          PY
+  execute:
+    name: Clean ZIP execution — ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [digit-recognizer, ai-content-creator, ai-research-assistant, pdf-rag]
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and extract the exact learner ZIP
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path, PurePosixPath
+          project = os.environ['PROJECT']
+          root = Path('public/project-starters')
+          expected = next(row for row in json.loads((root / 'manifest.json').read_text()) if row['project'] == project)
+          archive = root / (project + '.zip')
+          raw = archive.read_bytes()
+          assert len(raw) == expected['bytes']
+          assert hashlib.sha256(raw).hexdigest() == expected['sha256']
+          destination = Path(os.environ['RUNNER_TEMP']) / 'learner'
+          destination.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              files = [i for i in z.infolist() if not i.is_dir()]
+              assert len(files) == expected['source_files']
+              for item in z.infolist():
+                  p = PurePosixPath(item.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in item.filename
+                  assert not ((item.external_attr >> 16) & 0o170000 == 0o120000)
+              z.extractall(destination)
+          requirements = list(destination.rglob('requirements.txt'))
+          assert len(requirements) == 1, requirements
+          learner = requirements[0].parent
+          assert not (learner / '.venv').exists()
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write('LEARNER_DIR=' + str(learner) + '\n')
+          print('Verified archive:', project, 'files:', len(files))
+          PY
+      - name: Install only the shipped dependencies in a clean environment
+        run: |
+          cd "$LEARNER_DIR"
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+      - name: Run the documented project commands and tests
+        run: |
+          set -euo pipefail
+          cd "$LEARNER_DIR"
+          py=.venv/bin/python
+          case "$PROJECT" in
+            digit-recognizer)
+              "$py" train.py
+              "$py" - <<'PY'
+          import json, math
+          from pathlib import Path
+          from streamlit.testing.v1 import AppTest
+          metrics = json.loads(Path('artifacts/metrics.json').read_text())
+          assert Path('artifacts/digits-cnn.pt').stat().st_size > 0
+          assert len(metrics['history']) == metrics['epochs'] == 15
+          assert all(math.isfinite(row['epoch_train_loss']) and row['epoch_train_loss'] >= 0 for row in metrics['history'])
+          assert len(metrics['confusion_matrix']) == 10
+          assert sum(map(sum, metrics['confusion_matrix'])) == 360
+          assert 0 <= metrics['test_accuracy'] <= 1
+          app = AppTest.from_file('app.py').run(timeout=60)
+          assert not app.exception, app.exception
+          assert len(app.metric) >= 1
+          print('Actual training accuracy:', metrics['test_accuracy'])
+          print('Epoch history, saved model and Streamlit metric verified')
+          PY
+              ;;
+            ai-content-creator|ai-research-assistant)
+              "$py" demo.py
+              ;;
+            pdf-rag)
+              "$py" scripts/make_sample_pdf.py
+              "$py" scripts/index_and_ask.py
+              ;;
+          esac
+          "$py" -m pytest -q
+      - name: Preserve actual Digit Recognizer metrics
+        if: matrix.project == 'digit-recognizer' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digit-full-training-metrics
+          path: ${{ env.LEARNER_DIR }}/artifacts/metrics.json
+          if-no-files-found: error
+          retention-days: 14
