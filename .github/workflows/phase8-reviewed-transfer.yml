@@ -1,0 +1,52 @@
+name: Temporary reviewed screenshot transfer
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/phase8-reviewed-transfer.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: digit-recognizer
+            run: 47649813517
+          - project: ai-content-creator
+            run: 47649330533
+          - project: ai-research-assistant
+            run: 47649330533
+          - project: pdf-rag
+            run: 47649330533
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase8-${{ matrix.project }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: reviewed
+      - name: Export only reviewed public screenshot bytes for repository import
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, os
+          from pathlib import Path
+          project = os.environ['PROJECT']
+          names = ['desktop-01-ready.png', 'desktop-02-result.png', 'mobile-03-evidence.png']
+          if project in ('ai-content-creator', 'ai-research-assistant'):
+              names.append('desktop-03-evidence.png')
+          for name in names:
+              data = (Path('reviewed') / name).read_bytes()
+              assert data.startswith(bytes.fromhex('89504e470d0a1a0a'))
+              assert 1000 < len(data) < 500000
+              encoded = base64.b64encode(data).decode('ascii')
+              print('IMAGE_BEGIN', project, name, hashlib.sha256(data).hexdigest(), len(data))
+              for i in range(0, len(encoded), 4000):
+                  print('IMAGE_DATA', encoded[i:i+4000])
+              print('IMAGE_END', project, name)
+          PY
