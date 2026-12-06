@@ -109,23 +109,58 @@ jobs:
           }
           title, button, result = cases[project]
           summary = []
+
+          def capture(page, anchor, filename, align='start'):
+              expect(anchor).to_be_visible(timeout=90000)
+              # Streamlit scrolls its inner main container. A full-page capture
+              # alone does not expose output below the current scroll position.
+              anchor.evaluate("(el, align) => el.scrollIntoView({block: align, inline: 'nearest', behavior: 'instant'})", align)
+              expect(anchor).to_be_in_viewport()
+              page.screenshot(path=str(output/filename),animations='disabled')
+
           with sync_playwright() as p:
               browser = p.chromium.launch()
               for label, size in [('desktop', {'width':1440,'height':1000}), ('mobile', {'width':390,'height':844})]:
                   context = browser.new_context(viewport=size, device_scale_factor=1, is_mobile=False)
                   page = context.new_page()
                   page.goto(url,wait_until='domcontentloaded')
-                  expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible(timeout=90000)
+                  heading = page.get_by_role('heading',name=title,exact=True)
+                  expect(heading).to_be_visible(timeout=90000)
+                  if project == 'digit-recognizer':
+                      expect(page.get_by_text('Held-out test accuracy',exact=True)).to_be_visible(timeout=90000)
+                      expect(page.locator('input[type=file]')).to_have_count(1)
+                  else:
+                      expect(page.get_by_role('button',name=button,exact=True)).to_be_enabled(timeout=90000)
                   expect(page.locator('[data-testid="stException"]')).to_have_count(0)
-                  page.screenshot(path=str(output/(label+'-01-ready.png')),full_page=True,animations='disabled')
+                  capture(page, heading, label+'-01-ready.png')
                   if project == 'digit-recognizer':
                       page.locator('input[type=file]').set_input_files('qa-digit.png')
                   else:
                       page.get_by_role('button',name=button,exact=True).click(timeout=90000)
-                  expect(page.get_by_text(result,exact=False).first).to_be_visible(timeout=90000)
+                  target = page.get_by_text(result,exact=False).first
+                  expect(target).to_be_visible(timeout=90000)
+                  if project == 'ai-research-assistant':
+                      tab = page.get_by_role('tab',name='Cited research brief')
+                      tab.click()
+                      expect(tab).to_have_attribute('aria-selected','true')
+                      panel = page.get_by_role('tabpanel').filter(visible=True)
+                      expect(panel.get_by_text('Download research brief (.md)',exact=True)).to_be_visible(timeout=90000)
+                      capture(page, tab, label+'-02-result.png')
+                      proof = page.get_by_role('tab',name='Original evidence')
+                      proof.click()
+                      expect(proof).to_have_attribute('aria-selected','true')
+                      capture(page, proof, label+'-03-evidence.png')
+                  elif project == 'pdf-rag':
+                      capture(page, page.get_by_role('heading',name='Answer',exact=True), label+'-02-result.png')
+                      capture(page, target, label+'-03-evidence.png')
+                  elif project == 'ai-content-creator':
+                      expect(page.get_by_role('button',name='Download content (.md)',exact=True)).to_be_visible(timeout=90000)
+                      capture(page, target, label+'-02-result.png')
+                      capture(page, page.get_by_role('heading',name='3 · Automatic editorial checks',exact=True), label+'-03-evidence.png')
+                  else:
+                      capture(page, target, label+'-02-result.png', 'center')
                   expect(page.locator('[data-testid="stException"]')).to_have_count(0)
-                  page.screenshot(path=str(output/(label+'-02-result.png')),full_page=True,animations='disabled')
-                  summary.append({'viewport':size,'result':result,'status':'passed'})
+                  summary.append({'viewport':size,'result':result,'status':'passed','capture':'explicit scroll to relevant visible output'})
                   context.close()
               browser.close()
           (output/'verification.json').write_text(json.dumps({'project':project,'mode':'offline or locally trained','checks':summary},indent=2))
