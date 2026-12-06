@@ -4,6 +4,7 @@ import { ArrowLeft, Download, ListChecks } from 'lucide-react';
 import { projectPortfolio } from '../../data/projectPortfolio';
 import { CorePrerequisitesCard } from '../navigation/CorePrerequisitesCard';
 import { ProjectConceptLab } from './ProjectConceptLab';
+import { ProjectExecutionEvidence } from './ProjectExecutionEvidence';
 
 type Experiment = { prediction: string; experiment: string; evidence: string; caution: string };
 
@@ -134,6 +135,7 @@ export function ProjectLearningSupport({ projectId, children }: { projectId: str
       </div>
       {children}
       <ProjectConceptLab projectId={projectId} />
+      <ProjectExecutionEvidence projectId={projectId} />
       <section id="project-build-checkpoints" aria-labelledby="project-build-heading" className="mx-auto my-10 max-w-6xl scroll-mt-8 px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm sm:p-7">
           <h2 id="project-build-heading" className="text-2xl font-extrabold text-slate-950">Your build checkpoints — {project.shortTitle}</h2>
