@@ -39,4 +39,8 @@ pytest -q
 python -m streamlit run app.py
 ```
 
-The first clean CI run will record the UCI archive SHA256, after which the downloader will be pinned to that exact archive fingerprint.
+The downloader already verifies the UCI archive against the SHA-256 fingerprint pinned in `download_data.py`. If the fingerprint changes, investigate the source rather than disabling verification. The Streamlit browser workflow passed in [run 47760085645](https://github.com/learnmlacademy/learnmlacademy/actions/runs/47760085645).
+
+## Understand RFM before running the code
+
+Illustrative example (not a measured dataset row): a customer places two completed orders worth £20 and £35, with the most recent purchase 10 days before the chosen reference date. Recency = 10 days, frequency = 2 distinct orders, monetary value = £20 + £35 = £55. Multiple item rows in one invoice do not create multiple orders. Clustering groups similar profiles without a known target label. Scaling prevents a large numeric currency value from automatically dominating distance. A cluster number is an identifier, not a ranking; interpret the measured profile before assigning a business name.
