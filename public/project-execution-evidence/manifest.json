@@ -136,5 +136,65 @@
     "sha256": "eed993739bbfd55d07c7b9f82d479a7c5a32204aa3fcd2564455bbc2a9ffe163",
     "bytes": 30456,
     "run": 47760085645
+  },
+  {
+    "path": "public/project-execution-evidence/customer-segmentation/desktop-01-ready.png",
+    "sha256": "47fd0e6e115782dd9200599badf033ea952be1eeb152b3af96dbea61f2307f0c",
+    "bytes": 62418,
+    "run": 47760085645
+  },
+  {
+    "path": "public/project-execution-evidence/customer-segmentation/mobile-02-result.png",
+    "sha256": "5d12c71f966ac712e2b51130409b00f0d9148acb02cf60346e210479182ea391",
+    "bytes": 34545,
+    "run": 47760085645
+  },
+  {
+    "path": "public/project-execution-evidence/retail-forecasting/desktop-01-ready.png",
+    "sha256": "b31f769e9da49b41ee7ab3c4ab14fe81566b533c42b78a0b9320158795c349cb",
+    "bytes": 59243,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/retail-forecasting/desktop-02-result.png",
+    "sha256": "399e243d5a9ccdf444b382f5bb6f5bf68e32f7f090c3b0263f3e30db658cc443",
+    "bytes": 100100,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/retail-forecasting/desktop-03-evidence.png",
+    "sha256": "287d5031c7d079914b307b5f9140293902bffc3bddd30a551e970fa7c25c2503",
+    "bytes": 93640,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/retail-forecasting/mobile-03-evidence.png",
+    "sha256": "e1e59a35dc6f072c4af22e1288413a46861638629fd850027db4a60dd055ee7a",
+    "bytes": 46476,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/model-to-production/desktop-01-ready.png",
+    "sha256": "7cfae5616a6051aa831898316fbaa18c405ace994038aa0181b3c2752a1f45d3",
+    "bytes": 51898,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/model-to-production/desktop-02-result.png",
+    "sha256": "1097fec18ffbd0647a17fbf68c20ca3f487298f5cfda768904b278276823f0b1",
+    "bytes": 85354,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/model-to-production/desktop-03-evidence.png",
+    "sha256": "bef3490385a8789a373582748c7562cd38aca7fafa1f27c08fb57db71ffed339",
+    "bytes": 79595,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/model-to-production/mobile-02-result.png",
+    "sha256": "400dbf8ab2e2878ccf1a2dd0a3a33f16da2c5bdda863c02daf13759447d4d08d",
+    "bytes": 60715,
+    "run": 47759405240
   }
 ]
