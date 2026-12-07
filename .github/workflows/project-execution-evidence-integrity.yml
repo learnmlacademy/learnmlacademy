@@ -34,7 +34,7 @@ jobs:
           import json, hashlib, struct
           root = Path('public/project-execution-evidence')
           rows = json.loads((root/'manifest.json').read_text())
-          assert len(rows) >= 14
+          assert len(rows) >= 39
           paths = set()
           projects = {}
           for row in rows:
@@ -51,6 +51,8 @@ jobs:
               assert built.read_bytes() == raw
               projects.setdefault(path.parent.name, []).append('/'+str(path.relative_to('public')))
           assert set(root.rglob('*.png')) == paths
+          expected_projects = {row['project'] for row in json.loads(Path('public/project-starters/manifest.json').read_text())}
+          assert set(projects) == expected_projects, (set(projects), expected_projects)
           class Images(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -65,9 +67,11 @@ jobs:
                   page = Path('dist/projects') / project / 'index.html'
               parser = Images()
               parser.feed(page.read_text())
+              actual = {src for src in parser.images if src and src.startswith('/project-execution-evidence/')}
+              assert actual == set(expected), (project, actual, expected)
               for src in expected:
-                  assert src in parser.images, (project, src)
                   assert parser.images[src].get('alt'), src
+                  assert parser.images[src].get('loading') == 'lazy', src
               print(project, len(expected), 'verified images')
           print('Verified', len(paths), 'PNG fingerprints and rendered image references')
           PY
