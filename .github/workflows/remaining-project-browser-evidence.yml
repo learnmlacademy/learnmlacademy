@@ -250,11 +250,23 @@ jobs:
                           expect(control).to_be_enabled(timeout=90000)
                       else:
                           expect(page.get_by_text(result,exact=True)).to_be_visible(timeout=90000)
+                      if project=='titanic-survival':
+                          expect(page.get_by_text('Ticket class',exact=True)).to_be_visible(timeout=90000)
+                          expect(page.get_by_text('Boarding port',exact=True)).to_be_visible(timeout=90000)
+                      if project=='customer-segmentation':
+                          expect(page.locator('[data-testid="stDataFrame"] canvas').first).to_be_visible(timeout=90000)
                       capture(page,heading,label+'-01-ready.png')
                       if button:
                           control.click(timeout=90000)
                       target=page.get_by_text(result,exact=False).first
                       expect(target).to_be_visible(timeout=90000)
+                      if project=='titanic-survival':
+                          target=page.get_by_text('Model survival estimate',exact=True)
+                          expect(target).to_be_visible(timeout=90000)
+                          expect(page.locator('[data-testid="stDataFrame"] canvas').first).to_be_visible(timeout=90000)
+                      if project=='customer-segmentation':
+                          expect(page.get_by_text('Cluster ID:',exact=False)).to_be_visible(timeout=90000)
+                          expect(page.locator('[data-testid="stDataFrame"] canvas').first).to_be_visible(timeout=90000)
                       if project in ('retail-forecasting','movie-recommender'):
                           selector='[data-testid="stVegaLiteChart"] canvas, [data-testid="stVegaLiteChart"] svg' if project=='retail-forecasting' else '[data-testid="stDataFrame"] canvas'
                           evidence=page.locator(selector).first
