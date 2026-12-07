@@ -1,0 +1,86 @@
+[
+  {
+    "path": "public/project-execution-evidence/digit-recognizer/desktop-01-ready.png",
+    "sha256": "37699c6421c5fd234a7885dfa54c9fc6ef015534637e39dbffb3d990ad9b0c91",
+    "bytes": 50926,
+    "run": 47649813517
+  },
+  {
+    "path": "public/project-execution-evidence/digit-recognizer/desktop-02-result.png",
+    "sha256": "f453b8c96e12614da820e4761f206be5943e093808fe7c86e890c6a178190120",
+    "bytes": 50350,
+    "run": 47649813517
+  },
+  {
+    "path": "public/project-execution-evidence/digit-recognizer/mobile-03-evidence.png",
+    "sha256": "ecc2d6ce4970512dc51a39bdb93bdf4fdd7d19443fd281f297752d796461151e",
+    "bytes": 24775,
+    "run": 47649813517
+  },
+  {
+    "path": "public/project-execution-evidence/pdf-rag/desktop-01-ready.png",
+    "sha256": "35d8625241733cf06308abb61acb7f2daec61c356676b7ab469ec32df6453d75",
+    "bytes": 93193,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/pdf-rag/desktop-02-result.png",
+    "sha256": "12cd831bf99669ab7be7ffda3e501d3b9c69ca285663d01486bdbb196c98195e",
+    "bytes": 121571,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/pdf-rag/mobile-03-evidence.png",
+    "sha256": "1a10d4e9760a9adb30ec2e06d0d54fcf45c162cb42086d11f0c2b471f209cb87",
+    "bytes": 45357,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-research-assistant/desktop-01-ready.png",
+    "sha256": "6158236738a6af97d1b8ebb7418fad14ce3c928cb150f44928521055cd48e105",
+    "bytes": 77258,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-research-assistant/desktop-02-result.png",
+    "sha256": "8f16cc1dc50682214cafff66d32bd5645bc154cec22f7c788e3db3a3bc54bf19",
+    "bytes": 125724,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-research-assistant/mobile-03-evidence.png",
+    "sha256": "e5e923883d4fddbcc9615defb8a21c6c40c04da4f14c0c9910265de84846617d",
+    "bytes": 46925,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-research-assistant/desktop-03-evidence.png",
+    "sha256": "9daa302424368dacb76784f1d43c702b6f61d4a16f50023b0f570e9ac945cbb5",
+    "bytes": 94989,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-content-creator/desktop-01-ready.png",
+    "sha256": "03d639e6ca78970f0947dbb9c11bd22230a5f63469920224384aeda720345b82",
+    "bytes": 85874,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-content-creator/desktop-02-result.png",
+    "sha256": "acbe8b25a1fb6000f0e74dcdadf8549af915f19f8487bdb3e35f846dea6cca58",
+    "bytes": 109723,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-content-creator/mobile-03-evidence.png",
+    "sha256": "ccc9f01f4b7ca7ea1ea4da80737e90cadc891f446b8b9c22f6500e523bda2b6a",
+    "bytes": 46102,
+    "run": 47649330533
+  },
+  {
+    "path": "public/project-execution-evidence/ai-content-creator/desktop-03-evidence.png",
+    "sha256": "76722f25baa1f102da380207e325afbeafbf52f7ffaf7b78c560cd25c927d473",
+    "bytes": 98372,
+    "run": 47649330533
+  }
+]

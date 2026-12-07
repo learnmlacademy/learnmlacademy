@@ -1,0 +1,73 @@
+name: Project execution evidence integrity
+on:
+  pull_request:
+    paths:
+      - 'public/project-execution-evidence/**'
+      - 'src/components/projects/**'
+      - '.github/workflows/project-execution-evidence-integrity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'public/project-execution-evidence/**'
+      - 'src/components/projects/**'
+      - '.github/workflows/project-execution-evidence-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify image fingerprints, dimensions, rendered references and deployed assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import json, hashlib, struct
+          root = Path('public/project-execution-evidence')
+          rows = json.loads((root/'manifest.json').read_text())
+          assert len(rows) >= 14
+          paths = set()
+          projects = {}
+          for row in rows:
+              path = Path(row['path'])
+              assert path.is_relative_to(root) and '..' not in path.parts
+              assert path not in paths
+              paths.add(path)
+              raw = path.read_bytes()
+              assert len(raw) == row['bytes']
+              assert hashlib.sha256(raw).hexdigest() == row['sha256'], path
+              assert raw[:8] == bytes.fromhex('89504e470d0a1a0a')
+              assert struct.unpack('>II', raw[16:24]) == ((390,844) if path.name.startswith('mobile-') else (1440,1000)), path
+              built = Path('dist') / path.relative_to('public')
+              assert built.read_bytes() == raw
+              projects.setdefault(path.parent.name, []).append('/'+str(path.relative_to('public')))
+          assert set(root.rglob('*.png')) == paths
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.images = {}
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'img':
+                      a = dict(attrs)
+                      self.images[a.get('src')] = a
+          for project, expected in projects.items():
+              page = Path('dist/projects') / (project+'.html')
+              if not page.exists():
+                  page = Path('dist/projects') / project / 'index.html'
+              parser = Images()
+              parser.feed(page.read_text())
+              for src in expected:
+                  assert src in parser.images, (project, src)
+                  assert parser.images[src].get('alt'), src
+              print(project, len(expected), 'verified images')
+          print('Verified', len(paths), 'PNG fingerprints and rendered image references')
+          PY
