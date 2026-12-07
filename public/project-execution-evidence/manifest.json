@@ -196,5 +196,41 @@
     "sha256": "400dbf8ab2e2878ccf1a2dd0a3a33f16da2c5bdda863c02daf13759447d4d08d",
     "bytes": 60715,
     "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/titanic-survival/desktop-01-ready.png",
+    "sha256": "8a876a9ef66bec819003f43a12dca311e8bc5e7e04f20741876c5275580b1ae4",
+    "bytes": 45100,
+    "run": 47760085645
+  },
+  {
+    "path": "public/project-execution-evidence/titanic-survival/desktop-02-result.png",
+    "sha256": "9369bc2c1ccd4661aac6728ae91fe349e7d889c28e908514b7117edb95ce2f64",
+    "bytes": 44669,
+    "run": 47760085645
+  },
+  {
+    "path": "public/project-execution-evidence/titanic-survival/mobile-02-result.png",
+    "sha256": "b169f78dbea77332abd7f35e3ecc372306e2237e069152ff98f2f7d9ec4f8249",
+    "bytes": 31795,
+    "run": 47760085645
+  },
+  {
+    "path": "public/project-execution-evidence/credit-card-fraud/desktop-01-ready.png",
+    "sha256": "316200102b9a6f962af7aef563ad8b380ae40cfad1fe3bdbcd27548f1c9ae650",
+    "bytes": 58487,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/credit-card-fraud/desktop-02-result.png",
+    "sha256": "9f7698c19a73b67351101bd5be110f60fbfa884d35e2dd618e6f91ab62db3547",
+    "bytes": 61124,
+    "run": 47759405240
+  },
+  {
+    "path": "public/project-execution-evidence/credit-card-fraud/mobile-02-result.png",
+    "sha256": "a703a48162bf543671149725d8b4a61248501d77cc488d4907dd3afd62ec0ae9",
+    "bytes": 33194,
+    "run": 47759405240
   }
 ]
