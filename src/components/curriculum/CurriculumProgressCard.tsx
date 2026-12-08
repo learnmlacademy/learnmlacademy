@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProgress } from '../../context/ProgressContext';
+import { curriculum } from '../../data/curriculum';
 import {
   Trophy,
   Sparkles,
@@ -30,15 +31,19 @@ export function CurriculumProgressCard({
     resetProgress,
     lastVisitedTopicId,
     getNextIncompleteTopic,
+    isCompleted,
   } = useProgress();
 
   const [confirmReset, setConfirmReset] = useState(false);
 
   const nextTopic = getNextIncompleteTopic();
-  const resumeTopicId = lastVisitedTopicId || (nextTopic ? nextTopic.id : null);
+  const lastVisited = curriculum.flatMap(category => category.subtopics).find(topic => topic.id === lastVisitedTopicId);
+  const unfinishedVisit = lastVisited && !isCompleted(lastVisited.id) ? lastVisited : null;
+  const resumeTopic = unfinishedVisit ?? nextTopic;
+  const resumeTopicId = resumeTopic?.id ?? null;
 
   const getMilestoneMessage = (pct: number) => {
-    if (pct === 100) return { title: 'Curriculum Mastered! 🎉', desc: 'Incredible work! You have completed every lesson in the curriculum.' };
+    if (pct === 100 && !nextTopic) return { title: 'All lessons completed! 🎉', desc: 'You have marked every lesson complete. Review concepts or practise with a project.' };
     if (pct >= 75) return { title: 'Final Stretch! 🚀', desc: "You're in the advanced stages. Finish strong!" };
     if (pct >= 50) return { title: 'Halfway Milestone! ⚡', desc: 'Over halfway completed! Your AI engineering skills are solidifying.' };
     if (pct >= 25) return { title: 'Building Momentum! 🔥', desc: 'Great consistency! Keep pushing through the modules.' };
@@ -49,7 +54,7 @@ export function CurriculumProgressCard({
   const milestone = getMilestoneMessage(progressPercentage);
 
   return (
-    <div className="mb-10 rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/70 p-6 sm:p-7 shadow-sm">
+    <div className="mb-10 rounded-2xl border border-slate-200/90 bg-gradient-to-b from-violet-50 to-white p-6 sm:p-7 shadow-sm">
       {/* Top Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -108,7 +113,7 @@ export function CurriculumProgressCard({
       {/* Action Strip: Resume + Filters + Reset */}
       <div className="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         {/* Left: Quick Resume Button */}
-        <div className="flex w-full sm:w-auto items-center">
+        <div className="flex w-full sm:w-auto flex-col items-start gap-2">
           {resumeTopicId ? (
             <Link
               to={`/learn/${resumeTopicId}`}
@@ -116,7 +121,7 @@ export function CurriculumProgressCard({
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>
-                {lastVisitedTopicId ? 'Resume Where You Left Off' : 'Start Next Lesson'}
+                {unfinishedVisit ? 'Resume Where You Left Off' : completedCount === 0 ? 'Start First Lesson' : 'Start Next Lesson'}
               </span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -126,10 +131,15 @@ export function CurriculumProgressCard({
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 transition"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Start First Lesson</span>
+              <span>Review First Lesson</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           )}
+          {resumeTopic && <span className="text-sm font-semibold text-slate-800">{resumeTopic.title}</span>}
+          {nextTopic && unfinishedVisit && nextTopic.id !== unfinishedVisit.id && (
+            <Link to={`/learn/${nextTopic.id}`} className="text-sm font-semibold text-indigo-700 underline">Next incomplete: {nextTopic.title}</Link>
+          )}
+          <span className="text-xs text-slate-600">Progress is stored in this browser.</span>
         </div>
 
         {/* Middle/Right: Filter tabs */}
