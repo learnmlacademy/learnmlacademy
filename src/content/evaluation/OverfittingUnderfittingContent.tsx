@@ -356,6 +356,12 @@ export function OverfittingUnderfittingContent() {
         </div>
       </div>
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Read a learning curve numerically</h2>
+        <p>Imagine that with 100 training rows, training accuracy is 0.99 and validation accuracy is 0.70, a gap of 29 percentage points. With 500 rows, the two scores become 0.95 and 0.82, a gap of 13 points.</p>
+        <p>The validation score improved by 12 points and the gap narrowed by 16 points. This suggests collecting more representative data may help, though it does not prove that the trend will continue. Compare with a baseline and inspect possible leakage, distribution shift and the uncertainty of the validation estimates before diagnosing the model.</p>
+      </div>
+
       <div id="python-example">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6">Python Example — See Underfitting, Useful Fit, and Overfitting</h2>
 
