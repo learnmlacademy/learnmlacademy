@@ -251,6 +251,11 @@ FREQUENT ITEMSETS
           </div>
         </div>
 
+        <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+          <h4 className="font-bold text-indigo-900 mb-3">Prune before counting</h4>
+          <p>In a hypothetical database of 20 baskets, A and C occur together in only 3 baskets. With minimum support 25%, an itemset must appear in at least 5 baskets. The pair A,C has support 3 / 20 = 15% and is rejected.</p>
+          <p>Every basket containing A,B,C must also contain A,C, so the triple can occur at most 3 times. Prune it without another database scan. This is the downward-closure principle in action, regardless of how common B is.</p>
+        </div>
         <h3 className="text-2xl font-bold text-slate-800 mb-4">Why This Saves Work</h3>
         <p className="text-lg leading-relaxed mb-6 text-slate-800">
           With <em>n</em> distinct items there are <span className="font-mono">2<sup>n</sup> − 1</span> possible non-empty itemsets in the full search space. Apriori does not blindly enumerate all of them: minimum-support filtering and downward-closure pruning can remove large parts of the search space. The amount of work still depends strongly on the number of items, transaction density, and support threshold.
