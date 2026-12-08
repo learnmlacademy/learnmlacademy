@@ -1,4 +1,5 @@
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useEffect } from 'react';
+import { usePyodideWorker, type PyodidePackage } from '../../hooks/usePyodideWorker';
 import { Play, RotateCcw, Copy, Check, Terminal, Sliders, Sparkles } from 'lucide-react';
 
 export interface CodeParameter {
@@ -19,6 +20,8 @@ export interface SimulationResult {
   metrics?: { label: string; value: string | number; highlight?: boolean }[];
   observation?: string;
   executionTimeMs?: number;
+  stderr?: string;
+  error?: string;
 }
 
 interface RunnableCodeBlockProps {
@@ -28,6 +31,7 @@ interface RunnableCodeBlockProps {
   language?: string;
   parameters?: CodeParameter[];
   simulateRun: (params: Record<string, any>, currentCode: string) => SimulationResult;
+  executionPackages?: PyodidePackage[];
   className?: string;
 }
 
@@ -38,9 +42,14 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
   language = 'python',
   parameters = [],
   simulateRun,
+  executionPackages,
   className = '',
 }) => {
   const componentId = useId();
+  const realPython = executionPackages !== undefined;
+  const { run, phase } = usePyodideWorker();
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); }, []);
   // Initialize parameter state
   const initialParams = parameters.reduce<Record<string, any>>((acc, param) => {
     acc[param.id] = param.defaultValue;
@@ -57,6 +66,19 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
   // Replace parameters in code when changed
   function generateCodeWithParams(template: string, currentParams: Record<string, any>): string {
     let updated = template;
+    if (realPython) {
+      for (const [key, val] of Object.entries(currentParams)) {
+        // Replace standalone assignments, never keyword arguments or printed strings.
+        if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) throw new Error('Invalid parameter name');
+        const literal = typeof val === 'number' && Number.isFinite(val) ? String(val)
+          : typeof val === 'string' ? JSON.stringify(val) : null;
+        if (literal === null) throw new Error('Invalid Python parameter value');
+        const assignment = new RegExp('^(' + key + '[ \\t]*=[ \\t]*)([^\\r\\n#]+)([ \\t]*#.*)?$', 'gm');
+        if (Array.from(updated.matchAll(assignment)).length !== 1) throw new Error('Expected one assignment: ' + key);
+        updated = updated.replace(assignment, (_match, prefix, _old, comment) => prefix + literal + (comment ? ' ' + comment.trimStart() : ''));
+      }
+      return updated;
+    }
     Object.entries(currentParams).forEach(([key, val]) => {
       // Look for comments like /*PARAM:key*/ or variable assignments like key = <value>
       const paramRegex = new RegExp(`(#?\\s*${key}\\s*=\\s*)([^\\n#]+)`, 'g');
@@ -71,6 +93,7 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
     const nextParams = { ...params, [paramId]: value };
     setParams(nextParams);
     setCode(generateCodeWithParams(defaultCode, nextParams));
+    if (realPython) setOutput(null);
   };
 
   const handleReset = () => {
@@ -89,8 +112,21 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
     }
   };
 
-  const handleRun = () => {
+  const handleRun = async () => {
     setIsRunning(true);
+    if (realPython) {
+      setOutput(null);
+      try {
+        const result = await run(code, executionPackages);
+        setOutput({ stdout: result.stdout, stderr: result.stderr, error: result.error, executionTimeMs: result.durationMs });
+      } catch (error) {
+        setOutput({ stdout: '', error: error instanceof Error ? error.message : 'Python execution failed.' });
+      } finally {
+        setIsRunning(false);
+        setActiveTab('output');
+      }
+      return;
+    }
     // Display an illustrative model response, not measured Python execution.
     setTimeout(() => {
       const result = simulateRun(params, code);
@@ -103,7 +139,7 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
   const lines = code.split('\n');
 
   return (
-    <div className={`my-8 overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-xl ${className}`}>
+    <div data-parameterized-python={realPython ? 'true' : undefined} data-python-ready={realPython ? String(hydrated) : undefined} className={`my-8 overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-xl ${className}`}>
       {/* Header bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-5 py-3.5">
         <div className="flex items-center gap-3">
@@ -145,6 +181,7 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
           <button
             type="button"
             onClick={handleReset}
+            disabled={isRunning || !hydrated}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white"
             title="Reset to default code"
           >
@@ -154,17 +191,18 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
           <button
             type="button"
             onClick={handleRun}
-            disabled={isRunning}
+            disabled={isRunning || !hydrated}
             className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-emerald-950/50 transition hover:bg-emerald-500 active:scale-98 disabled:opacity-50"
           >
             <Play className={`h-3.5 w-3.5 fill-current ${isRunning ? 'animate-pulse' : ''}`} />
-            <span>{isRunning ? 'Simulating…' : 'Run simulation'}</span>
+            <span>{realPython ? (isRunning ? 'Running…' : 'Run Code') : (isRunning ? 'Simulating…' : 'Run simulation')}</span>
           </button>
         </div>
       </div>
 
       <p className="border-b border-slate-800 bg-slate-900 px-5 py-2 text-xs text-slate-300">
-        Teaching simulation: this control illustrates how parameter changes may affect results. It does not execute the displayed Python code or measure training time.
+        {realPython ? 'Actual Python: runs the displayed code in a browser worker. The first run downloads the runtime and packages. Changing a setting clears the old result; run again to see new output. You can copy the code to run locally.' : 'Teaching simulation: this control illustrates how parameter changes may affect results. It does not execute the displayed Python code or measure training time.'}
+        {realPython && isRunning && <span className="block mt-1" role="status">{phase === 'loading-runtime' ? 'Loading Python runtime…' : phase === 'loading-packages' ? 'Loading scientific packages…' : 'Executing the example…'}</span>}
       </p>
 
       {/* Interactive Parameters Bar (if parameters provided) */}
@@ -188,6 +226,7 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
                     <input
                       id={`${componentId}-${param.id}`}
                       type="range"
+                      disabled={isRunning || !hydrated}
                       min={param.min ?? 1}
                       max={param.max ?? 10}
                       step={param.step ?? 1}
@@ -208,6 +247,7 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
                 )}
                 {param.type === 'select' && param.options && (
                   <select
+                    disabled={isRunning || !hydrated}
                     id={`${componentId}-${param.id}`}
                     value={params[param.id]}
                     onChange={(e) => handleParamChange(param.id, e.target.value)}
@@ -249,12 +289,12 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
 
       {/* Output / Terminal Window */}
       {output && (
-        <div className="border-t border-slate-800 bg-slate-900/90 p-4 sm:p-5">
+        <div data-parameterized-output={realPython ? "true" : undefined} aria-live="polite" className="border-t border-slate-800 bg-slate-900/90 p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between border-b border-slate-800 pb-2.5">
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4 text-emerald-400" />
               <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                Illustrative simulation output (not Python execution)
+                {realPython ? 'Actual Python output' : 'Illustrative simulation output (not Python execution)'}
               </span>
             </div>
 
@@ -284,6 +324,9 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
             {output.stdout}
           </pre>
 
+          {realPython && output.error && <pre data-python-error className="whitespace-pre-wrap text-rose-300 mt-3">{output.error}</pre>}
+          {realPython && output.stderr && <pre className="whitespace-pre-wrap text-amber-300 mt-3">{output.stderr}</pre>}
+
           {/* Pedagogical Observation */}
           {output.observation && (
             <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-xs text-indigo-200">
@@ -300,7 +343,7 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
       {/* Prompt to run if not run yet */}
       {!output && (
         <div className="border-t border-slate-800 bg-slate-900/40 px-5 py-3 text-center text-xs text-slate-400">
-          Click <strong className="text-emerald-400">"Run simulation"</strong> to explore an illustrative result. Copy the Python code to your local environment for actual execution.
+          {realPython ? <>Click <strong className="text-emerald-400">"Run Code"</strong> to execute the displayed Python locally in your browser.</> : <>Click <strong className="text-emerald-400">"Run simulation"</strong> to explore an illustrative result. Copy the Python code to your local environment for actual execution.</>}
         </div>
       )}
     </div>
