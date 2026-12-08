@@ -629,6 +629,12 @@ print(f"Accuracy: {model.score(X_test_tfidf, y_test):.2%}")`}</pre>
 
       <hr className="border-slate-200 mt-10 mb-10" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h3 className="font-bold text-indigo-900 mb-3">Why implementations use log probabilities</h3>
+        <p>Multiplying many small likelihoods can produce numbers too small for a computer to represent. For example, multiplying 0.001 by itself 200 times gives 10 to the power −600. Ordinary double-precision floating point underflows to zero. Instead, add natural logarithms: 200 × ln(0.001) ≈ −1381.55.</p>
+        <p>For class comparison, add the log prior to the sum of log likelihoods. The logarithm preserves the ordering of positive scores, so the largest log score also has the largest original score. To obtain normalized class probabilities, use numerically stable normalization such as log-sum-exp. In a bag-of-words model, repeat counts contribute repeatedly; unknown words outside the fitted vocabulary are ignored by CountVectorizer, not given a new feature at prediction time.</p>
+      </div>
+
       {/* Code Implementations */}
       <h2 className="text-2xl font-bold mt-12 mb-6 text-indigo-800 border-b pb-2 flex items-center">
         <Code className="mr-3 text-indigo-600" /> Python Implementations

@@ -833,6 +833,12 @@ export function LogisticRegressionContent() {
         </div>
       </div>
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h3 className="font-bold text-indigo-900 mb-3">Interpret a coefficient using odds, not percentage points</h3>
+        <p>Suppose the coefficient for an extra study hour is ln(2), about 0.693, with other features fixed. One additional hour multiplies the estimated odds by exp(0.693) ≈ 2. If the starting probability is 0.20, its odds are 0.20 / 0.80 = 0.25. The new odds are 0.50, so the new probability is 0.50 / 1.50 ≈ 0.333.</p>
+        <p>Starting instead at probability 0.50 gives odds of 1, new odds of 2 and probability 2 / 3 ≈ 0.667. The same odds multiplier produces different probability changes. This is an illustrative model association, not proof that an extra hour causes a particular increase.</p>
+      </div>
+
       <div className="pl-4 border-l-4 border-slate-300 bg-slate-50 py-4 pr-4 rounded-r-md mb-12 flex flex-col md:flex-row items-center gap-6">
         <div className="flex-1">
           <h4 className="font-bold text-xl mb-3 text-slate-800 flex items-center">
