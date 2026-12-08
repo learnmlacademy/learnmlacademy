@@ -8,12 +8,14 @@ import { projectPortfolio } from '../src/data/projectPortfolio.ts';
 const root = process.cwd();
 const read = file => fs.readFile(path.join(root, file), 'utf8');
 
-test('HomePage renders search-first hero with unified LessonSearch and balanced popular searches', async () => {
+test('HomePage renders beginner-first hero with unified LessonSearch and topic shortcuts', async () => {
   const source = await read('src/pages/HomePage.tsx');
 
   // Hero headline and explanation
-  assert(source.includes('What do you want to'), 'Hero must contain headline');
-  assert(source.includes('learn today?'), 'Hero must contain learn today');
+  assert(source.includes('Learn AI &amp; Machine Learning'), 'Hero must identify the learning subject');
+  assert(source.includes('step by step.'), 'Hero must communicate structured progression');
+  assert(source.includes('Start Lesson 1'), 'First-time visitors need a primary first-lesson action');
+  assert(source.includes('to={`/learn/${(resumeLesson ?? firstLesson).id}`}'), 'Primary CTA must use the real resume or first lesson');
 
   // Unified LessonSearch integration
   assert(source.includes('<LessonSearch'), 'Hero must use unified LessonSearch component');
@@ -52,8 +54,9 @@ test('HomePage renders Choose your learning path section with four distinct entr
   // Card A: Start from the beginning
   assert(source.includes('Start from the beginning'), 'Must render Card A title');
   assert(source.includes('to="/learn/what-is-ml"'), 'Card A must link to /learn/what-is-ml');
-  assert(source.includes('to="/learn/python-for-ml"'), 'Card A must link to /learn/python-for-ml');
-  assert(source.includes('to="/learn/linear-regression"'), 'Card A must link to /learn/linear-regression');
+  assert(source.includes('orderedLessons.slice(0, 3).map'), 'Card A must derive its first three lessons from curriculum order');
+  assert.deepEqual(curriculum.flatMap(category => category.subtopics).slice(0, 3).map(topic => topic.id), ['what-is-ml', 'types-of-ml', 'supervised-learning-intro']);
+  assert(source.includes('to={`/learn/${topic.id}`}'), 'Ordered lessons must be linked directly');
   assert(source.includes('to="/curriculum"'), 'Card A must link to /curriculum');
 
   // Card B: Learn a specific topic
@@ -146,4 +149,21 @@ test('HomePage satisfies the six user journeys', async () => {
 
   // Journey 6: Search-first learner
   assert(source.includes('<LessonSearch'), 'Journey 6: Global unified search exists in hero');
+});
+
+test('HomePage exposes actual progress and the complete curriculum to first-time and returning learners', async () => {
+  const source = await read('src/pages/HomePage.tsx');
+  assert(source.includes('Your Learning Journey'));
+  assert(!source.includes('{completedCount > 0 && nextIncomplete && ('), 'Journey must not be hidden from first-time visitors');
+  assert(source.includes('lastVisitedTopicId'));
+  assert(source.includes('getNextIncompleteTopic()'));
+  assert(source.includes('!isCompleted(lastVisited.id)'));
+  assert(source.includes('getCategoryProgress(category.id)'));
+  assert(source.includes('curriculum.map((category, index)'));
+  assert(source.includes('category.subtopics.map((topic, lessonIndex)'));
+  assert(source.includes('Progress is saved in this browser'));
+  assert.equal(curriculum.length, 17);
+  assert.equal(curriculum.flatMap(category => category.subtopics).length, 167);
+  assert(!source.includes('No mock data or half-finished code.'));
+  assert(!source.includes('Zero synthetic mockups'));
 });
