@@ -318,6 +318,12 @@ Round 4: Train Jan ... Apr      → Validate May`}
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Count the fits in nested cross-validation</h2>
+        <p>Suppose you use five outer folds, three inner folds and four candidate hyperparameter configurations. For each outer fold, the inner search needs 3 × 4 = 12 fits, followed by one refit of the selected configuration on the outer-training data. Across all outer folds, that is 5 × (12 + 1) = 65 fits.</p>
+        <p>Suppose the outer accuracies are 0.80, 0.85, 0.82, 0.78 and 0.85. Their unweighted mean is 4.10 / 5 = 0.82. This estimates the performance of the selection procedure, not a single final fitted model. A final search and refit on development data costs additional fits. Keep any independent final test set untouched.</p>
+      </div>
+
       <div id="pipeline-leakage">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6">Cross-Validation and Data Leakage</h2>
         <p className="text-lg leading-relaxed text-slate-800 mb-5">
