@@ -8,7 +8,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 from browser_smoke import BASE, ARTIFACTS, browser, wait_for_server
 
-SKIPPED = {"durable-long-running-agents", "vector-databases"}
+SQLITE_LABS = {"durable-long-running-agents", "vector-databases"}
 
 
 def normalize(text):
@@ -31,13 +31,6 @@ def main():
             labs = json.loads(Path(f"src/content/modernai/{category}TutorialLabs.json").read_text())
             for slug, lab in labs.items():
                 driver.get(BASE + "/learn/" + slug)
-                if slug in SKIPPED:
-                    WebDriverWait(driver, 30).until(
-                        lambda d: "browser database compatibility has not been verified" in d.find_element(By.TAG_NAME, "body").text
-                    )
-                    assert not driver.find_elements(By.CSS_SELECTOR, '[data-python-runner]')
-                    print(f"Local-only database exercise retained: {slug}", flush=True)
-                    continue
                 runner = WebDriverWait(driver, 30).until(
                     lambda d: d.find_element(By.CSS_SELECTOR, '[data-python-runner][data-python-ready="true"]')
                 )
@@ -54,13 +47,28 @@ def main():
                 )
                 expected = lab["output"]
                 assert normalize(actual) == normalize(expected), f"{slug}: actual={actual!r}; expected={expected!r}"
+                if slug in SQLITE_LABS:
+                    runner.find_element(By.XPATH, ".//button[normalize-space()='Clear']").click()
+                    WebDriverWait(driver, 10).until(
+                        lambda d: not runner.find_elements(By.CSS_SELECTOR, '[data-python-output]')
+                    )
+                    runner.find_element(By.XPATH, ".//button[normalize-space()='Run Code']").click()
+                    repeated = WebDriverWait(driver, 150).until(
+                        lambda d: runner.find_element(By.CSS_SELECTOR, '[data-python-output]')
+                    )
+                    assert not repeated.find_elements(By.CSS_SELECTOR, '[data-python-error]'), f"{slug}: {repeated.text}"
+                    actual_again = driver.execute_script(
+                        "return arguments[0].querySelector('pre')?.textContent || ''", repeated
+                    )
+                    assert normalize(actual_again) == normalize(expected), f"{slug}: repeat={actual_again!r}"
+                    print(f"SQLite repeat execution PASS: {slug}", flush=True)
                 total += 1
                 if slug in {"agentic-ai-intro", "generative-ai-intro", "llm-intro"}:
                     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", output)
                     driver.save_screenshot(str(ARTIFACTS / ("modern-ai-" + slug + ".png")))
                 print(f"Actual Modern AI Python PASS: {slug}", flush=True)
-        assert total == 47, total
-        print("All 47 enabled Modern AI browser labs passed; two SQLite labs remain local-only.", flush=True)
+        assert total == 49, total
+        print("All 49 Modern AI browser labs passed, including repeat execution of both SQLite labs.", flush=True)
     finally:
         if driver is not None:
             driver.quit()
