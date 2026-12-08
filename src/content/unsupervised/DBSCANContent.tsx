@@ -538,6 +538,11 @@ plt.show()`}</code></pre>
           <p className="font-mono text-slate-800">s(i) = [b(i) - a(i)] / max(a(i), b(i))</p>
         </div>
 
+        <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+          <h4 className="font-bold text-indigo-900 mb-3">Compare clustering quality and coverage</h4>
+          <p>Suppose DBSCAN assigns 80 of 100 observations to clusters and marks 20 as noise. The non-noise silhouette is 0.72 and coverage is 80 / 100 = 80%. A different parameter setting assigns 95 observations to clusters and gives a silhouette of 0.65, with 95% coverage.</p>
+          <p>Neither setting is automatically better: excluding difficult observations can raise silhouette without improving overall usefulness. Report both silhouette and noise fraction, inspect the noise points and check whether the number and shapes of clusters fit the task. These numbers are illustrative, not measured results.</p>
+        </div>
         <h3 className="text-2xl font-bold text-slate-800 mb-4">2. Adjusted Rand Index (ARI)</h3>
         <p className="text-lg leading-relaxed mb-4 text-slate-800">
           ARI compares two cluster assignments while adjusting for chance. <strong>1</strong> means perfect agreement, values near <strong>0</strong> are expected for random-like independent labelings, and negative values are possible. In real unsupervised projects, true cluster labels often do not exist.

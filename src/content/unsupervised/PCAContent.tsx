@@ -344,6 +344,12 @@ export function PCAContent() {
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Reconstruct a point from its component score</h2>
+        <p>Suppose centered data has orthonormal directions v1 = (1, 0) and v2 = (0, 1), and a point is (3, 1). Its first component score is 3 and its second is 1. Keeping only PC1 reconstructs the centered point as 3 × (1, 0) = (3, 0).</p>
+        <p>The reconstruction error vector is (0, 1), with squared length 1. If the original mean was (10, 20), add that mean back to obtain (13, 20), compared with the original point (13, 21). In a scaled PCA pipeline, also reverse the scaling. This shows what dimensionality reduction discards; the earlier perfect-line example loses nothing.</p>
+      </div>
+
       <div id="scaling">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6">Should We Scale Before PCA?</h2>
         <p className="text-lg leading-relaxed mb-5 text-slate-800">

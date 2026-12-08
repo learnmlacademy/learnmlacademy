@@ -330,6 +330,11 @@ export function KMeansContent() {
               The silhouette coefficient compares how close a point is to its own cluster with how close it is to the nearest other cluster. Scores range from -1 to 1: values near 1 indicate better separation, values near 0 indicate overlap/boundary-like placement, and negative values can indicate a point may fit another cluster better.
             </p>
 
+            <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-4">
+              <p className="font-bold text-indigo-900">Calculate a silhouette score</p>
+              <p>On a number line, let one cluster contain 0, 2 and 4 and another contain 8 and 10. For the point 2, the mean distance to the other points in its cluster is a = (2 + 2) / 2 = 2. The mean distance to the other cluster is b = (6 + 8) / 2 = 7.</p>
+              <p>Its silhouette is (b − a) / max(a, b) = (7 − 2) / 7 ≈ 0.714. Compute each point's silhouette and average to compare candidate clusterings. A singleton receives silhouette zero in scikit-learn; at least two distinct labels and fewer labels than observations are required.</p>
+            </div>
             <h4 className="font-bold text-slate-800 text-xl mt-6 mb-3 border-b pb-2">3. Gap Statistic & 4. Davies-Bouldin</h4>
             <p className="text-lg text-slate-700 mb-0">
                <strong>Gap Statistic</strong> compares actual clustering vs random clustering.<br/>
