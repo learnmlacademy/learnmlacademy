@@ -314,11 +314,18 @@ export function HomePage() {
     totalLessonsCount,
     isCompleted,
     getNextIncompleteTopic,
+    lastVisitedTopicId,
+    getCategoryProgress,
   } = useProgress();
 
   const tutorialCount = curriculumLessonCount;
   const projectCount = projectPortfolio.length;
   const nextIncomplete = getNextIncompleteTopic();
+  const orderedLessons = curriculum.flatMap(category => category.subtopics.map(topic => ({ ...topic, categoryTitle: category.title })));
+  const firstLesson = orderedLessons[0];
+  const lastVisited = orderedLessons.find(topic => topic.id === lastVisitedTopicId);
+  const resumeLesson = lastVisited && !isCompleted(lastVisited.id) ? lastVisited : nextIncomplete;
+  const nextCategory = curriculum.find(category => category.subtopics.some(topic => topic.id === nextIncomplete?.id));
 
   const openHandbooks = (event?: React.MouseEvent) => {
     if (event) {
@@ -486,9 +493,9 @@ export function HomePage() {
       {/* ========================================================================= */}
       {/* 1. HERO SECTION: ULTRA-PREMIUM ARCHITECTURAL COMMAND CENTER */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-slate-800/80 bg-[#070b14] pt-8 pb-14 sm:pt-12 sm:pb-20 lg:py-20">
+      <section className="relative overflow-hidden border-b border-violet-100 bg-gradient-to-br from-violet-50 via-white to-sky-100 pt-8 pb-10 sm:pt-12 sm:pb-12 lg:py-14">
         {/* Ambient atmospheric gradients & technical grid */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(14,165,233,0.18),transparent_70%),radial-gradient(ellipse_60%_50%_at_90%_75%,rgba(99,102,241,0.16),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(124,58,237,0.10),transparent_70%),radial-gradient(ellipse_60%_50%_at_90%_75%,rgba(99,102,241,0.10),transparent_60%)]" />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
           style={{
@@ -504,37 +511,35 @@ export function HomePage() {
             {/* Left Column: Headline, Search, Popular Searches, Primary CTAs */}
             <div className="lg:col-span-7">
               {/* Unboxed clean metadata kicker */}
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-400">
-                <span className="text-cyan-400 font-bold uppercase tracking-wider">Free AI/ML Education</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
+                <span className="text-violet-700 font-bold uppercase tracking-wider">Free AI/ML Education</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
-                <span className="text-slate-300 font-mono tabular-nums">{tutorialCount} Lessons</span>
+                <span className="text-slate-700 font-mono tabular-nums">{tutorialCount} Lessons</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
-                <span className="text-slate-300 font-mono tabular-nums">{projectCount} Project Handbooks</span>
+                <span className="text-slate-700 font-mono tabular-nums">{projectCount} Project Handbooks</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
-                <span className="text-emerald-400">Zero Paywalls</span>
+                <span className="text-emerald-700">Zero Paywalls</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-[50px] lg:leading-[1.12]">
-                What do you want to <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent">learn today?</span>
+              <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[50px] lg:leading-[1.12]">
+                Learn AI &amp; Machine Learning, <span className="bg-gradient-to-r from-violet-700 to-blue-700 bg-clip-text text-transparent">step by step.</span>
               </h1>
 
               {/* Supporting Value Proposition */}
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Search practical, beginner-friendly tutorials across Machine Learning, Deep Learning,
-                Generative AI, LLMs, RAG, Agentic AI and production AI engineering. With worked
-                equations, small reproducible numbers, and complete Python implementations.
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                New to AI? Start with the first lesson and follow the curriculum at your own pace. Learn with clear explanations, worked calculations, Python examples and practical projects.
               </p>
 
               {/* High-visibility unified search field with keyboard shortcut indicator */}
               <div className="mt-6 max-w-2xl">
-                <div className="relative rounded-2xl bg-gradient-to-b from-white/12 to-white/5 p-1 shadow-2xl backdrop-blur-md ring-1 ring-white/15 focus-within:ring-2 focus-within:ring-cyan-400 transition-all">
+                <div className="relative rounded-2xl bg-white p-1 shadow-lg ring-1 ring-violet-200 focus-within:ring-2 focus-within:ring-violet-600 transition-all">
                   <LessonSearch
                     placeholder="Search tutorials & project handbooks — e.g. RAG, Linear Regression, Titanic..."
                     className="w-full"
-                    inputClassName="h-13 w-full rounded-xl border border-transparent bg-slate-900/90 pl-11 pr-14 text-sm font-medium text-white shadow-inner placeholder:text-slate-400 focus:outline-none"
+                    inputClassName="h-13 w-full rounded-xl border border-transparent bg-white pl-11 pr-14 text-sm font-medium text-slate-900 placeholder:text-slate-600 focus:outline-none"
                   />
-                  <div className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 text-[11px] font-mono font-medium text-slate-400">
+                  <div className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-mono font-medium text-slate-600">
                     <span>/</span>
                   </div>
                 </div>
@@ -542,12 +547,12 @@ export function HomePage() {
 
               {/* Popular Searches */}
               <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-xs font-semibold text-slate-400">Popular searches:</span>
+                <span className="mr-1 text-xs font-semibold text-slate-600">Explore topics:</span>
                 {popularTopics.map(topic => (
                   <Link
                     key={topic.route}
                     to={topic.route}
-                    className="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 text-xs font-medium text-slate-300 transition duration-150 hover:border-cyan-400/80 hover:bg-slate-800 hover:text-cyan-200"
+                    className="rounded-lg border border-violet-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition duration-150 hover:border-violet-500 hover:bg-violet-50 hover:text-violet-800"
                   >
                     {topic.label}
                   </Link>
@@ -557,8 +562,16 @@ export function HomePage() {
               {/* Primary Call to Action buttons */}
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
+                  to={`/learn/${(resumeLesson ?? firstLesson).id}`}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-violet-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
+                >
+                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+                  {resumeLesson && (completedCount > 0 || lastVisited) ? 'Continue learning' : 'Start Lesson 1'}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
                   to="/projects"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-5 py-2.5 text-xs font-black text-slate-950 transition hover:from-cyan-300 hover:to-sky-300 hover:shadow-lg hover:shadow-cyan-400/25"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-xs font-bold text-violet-800 transition hover:border-violet-500"
                 >
                   <FolderKanban className="h-4 w-4" aria-hidden="true" />
                   Build 12 real ML & AI projects
@@ -567,9 +580,9 @@ export function HomePage() {
 
                 <Link
                   to="/curriculum"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-xs font-bold text-white transition hover:border-slate-500 hover:bg-slate-800"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-xs font-bold text-violet-800 transition hover:border-violet-500"
                 >
-                  <BookOpen className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                  <BookOpen className="h-4 w-4 text-violet-700" aria-hidden="true" />
                   Explore 167 Free Lessons
                 </Link>
 
@@ -578,11 +591,11 @@ export function HomePage() {
                   onClick={openHandbooks}
                   aria-expanded={showHandbooks}
                   aria-controls="free-interview-handbooks"
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-violet-500/40 bg-violet-950/40 px-3.5 py-2.5 text-xs font-bold text-violet-200 transition hover:border-violet-400/70 hover:bg-violet-900/50"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-violet-200 bg-white px-3.5 py-2.5 text-xs font-bold text-violet-800 transition hover:border-violet-500"
                 >
-                  <GraduationCap className="h-4 w-4 text-violet-300" aria-hidden="true" />
+                  <GraduationCap className="h-4 w-4 text-violet-700" aria-hidden="true" />
                   10 Free Interview Handbooks
-                  <ArrowRight className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 text-violet-700" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -776,33 +789,77 @@ export function HomePage() {
       {/* ========================================================================= */}
       {/* 3. CONTINUE LEARNING: USER PROGRESS BANNER (IF ACTIVE PROGRESS EXISTS) */}
       {/* ========================================================================= */}
-      {completedCount > 0 && nextIncomplete && (
-        <section className="border-b border-slate-200 bg-emerald-50/50 py-5">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-4 rounded-2xl border border-emerald-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex min-w-0 items-start gap-3.5">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700">
-                  <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+      <section aria-labelledby="learning-journey-heading" className="border-b border-violet-100 bg-gradient-to-r from-violet-50 to-sky-50 py-7">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="rounded-2xl border border-violet-200 bg-white p-6 shadow-sm">
+              <h2 id="learning-journey-heading" className="text-xl font-black text-slate-950">Your Learning Journey</h2>
+              <p className="mt-2 text-sm text-slate-700">{completedCount} of {totalLessonsCount} lessons completed · {progressPercentage}%</p>
+              <progress className="mt-3 h-3 w-full accent-violet-700" max={totalLessonsCount} value={Math.min(completedCount,totalLessonsCount)} aria-label="Overall lesson completion" />
+              <p className="mt-2 text-xs text-slate-600">Progress is saved in this browser when local storage is available.</p>
+              {nextIncomplete ? (
+                <div className="mt-5 space-y-3">
+                  <p className="text-xs font-semibold text-violet-800">{nextIncomplete.categoryTitle}</p>
+                  <p className="font-bold text-slate-950">{completedCount === 0 && !lastVisited ? 'Start here: ' : 'Next recommended lesson: '}{nextIncomplete.title}</p>
+                  {nextCategory && <p className="text-xs text-slate-600">{getCategoryProgress(nextCategory.id).completed} of {nextCategory.subtopics.length} lessons completed in this module</p>}
+                  <div className="flex flex-wrap gap-3">
+                    <Link to={`/learn/${nextIncomplete.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-700 px-4 py-2 text-sm font-bold text-white hover:bg-violet-800">
+                      {completedCount === 0 && !lastVisited ? 'Begin first lesson' : 'Next incomplete lesson'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    {lastVisited && lastVisited.id !== nextIncomplete.id && !isCompleted(lastVisited.id) && <Link to={`/learn/${lastVisited.id}`} className="inline-flex min-h-11 items-center rounded-xl border border-violet-200 px-4 py-2 text-sm font-bold text-violet-800">Resume: {lastVisited.title}</Link>}
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Continue learning</p>
-                  <h2 className="mt-0.5 text-base font-black text-slate-950">{nextIncomplete.title}</h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    {completedCount} of {totalLessonsCount} lessons completed · {progressPercentage}% progress
-                  </p>
-                </div>
+              ) : <p className="mt-4 font-semibold text-emerald-800">All curriculum lessons completed. Review a topic or build a project.</p>}
+              <Link to="/curriculum" className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-violet-800 hover:underline">Browse full curriculum <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+            <div className="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-black text-slate-950">Where would you like to begin?</h2>
+              <div className="mt-4 grid gap-3">
+                <Link to={`/learn/${firstLesson.id}`} className="rounded-xl border border-sky-200 bg-sky-50 p-4 text-slate-900 hover:border-sky-500">
+                  <span className="flex items-center gap-2 font-bold"><GraduationCap className="h-5 w-5 text-sky-700" aria-hidden="true" /> I'm a complete beginner <ArrowRight className="ml-auto h-4 w-4" aria-hidden="true" /></span>
+                  <span className="mt-1 block text-sm text-slate-700">Start at lesson 1 and learn in order.</span>
+                </Link>
+                <Link to="/curriculum" className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-slate-900 hover:border-violet-500">
+                  <span className="flex items-center gap-2 font-bold"><BookOpen className="h-5 w-5 text-violet-700" aria-hidden="true" /> I know the basics <ArrowRight className="ml-auto h-4 w-4" aria-hidden="true" /></span>
+                  <span className="mt-1 block text-sm text-slate-700">Find a specific topic in the complete lesson list.</span>
+                </Link>
+                <Link to="/projects" className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-slate-900 hover:border-emerald-500">
+                  <span className="flex items-center gap-2 font-bold"><Code2 className="h-5 w-5 text-emerald-700" aria-hidden="true" /> I want to build a project <ArrowRight className="ml-auto h-4 w-4" aria-hidden="true" /></span>
+                  <span className="mt-1 block text-sm text-slate-700">Explore step-by-step project handbooks.</span>
+                </Link>
               </div>
-              <Link
-                to={`/learn/${nextIncomplete.id}`}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white transition hover:bg-emerald-700"
-              >
-                Continue lesson
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
             </div>
           </div>
-        </section>
-      )}
+          <div className="mt-6 rounded-2xl border border-violet-200 bg-white p-5 sm:p-6">
+            <h2 className="text-xl font-black text-slate-950">Explore the complete curriculum</h2>
+            <p className="mt-2 text-sm text-slate-700">{curriculum.length} modules · {totalLessonsCount} lessons. Expand any module to see its lessons in order.</p>
+            <div className="mt-4 grid items-start gap-2 lg:grid-cols-2">
+              {curriculum.map((category, index) => {
+                const progress = getCategoryProgress(category.id);
+                return (
+                  <details key={category.id} open={index === 0 ? true : undefined} className="rounded-xl border border-slate-200 bg-slate-50">
+                    <summary className="cursor-pointer rounded-xl p-3 text-sm font-bold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700">
+                      {category.title} <span className="ml-1 text-xs font-medium text-slate-600">({progress.completed}/{category.subtopics.length} complete)</span>
+                    </summary>
+                    <ol className="space-y-1 px-3 pb-3">
+                      {category.subtopics.map((topic, lessonIndex) => (
+                        <li key={topic.id}>
+                          <Link to={`/learn/${topic.id}`} className={`flex min-h-10 items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-violet-100 ${topic.id === nextIncomplete?.id ? 'bg-violet-100 font-bold text-violet-900' : 'text-slate-800'}`}>
+                            <span className="shrink-0 text-xs text-slate-600">{lessonIndex + 1}.</span>
+                            <span className="flex-1">{topic.title}</span>
+                            {isCompleted(topic.id) ? <span className="text-xs font-semibold text-emerald-800">Complete</span> : topic.id === nextIncomplete?.id ? <span className="text-xs font-semibold text-violet-800">Up next</span> : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                );
+              })}
+            </div>
+            <Link to="/curriculum" className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-violet-800 hover:underline">Open curriculum and progress tools <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
 
       <div className="flex flex-col">
       {/* ========================================================================= */}
@@ -842,18 +899,12 @@ export function HomePage() {
                 <div className="mt-4 rounded-xl bg-slate-50 border border-slate-100 p-3 text-xs space-y-2">
                   <p className="font-bold text-slate-700 text-[11px] uppercase tracking-wider">Recommended sequence:</p>
                   <ol className="space-y-1.5 text-slate-600">
-                    <li className="flex items-center gap-2">
-                      <span className="font-mono text-sky-600 font-bold text-[11px]">1.</span>
-                      <Link to="/learn/what-is-ml" className="hover:text-sky-700 hover:underline">What Is Machine Learning?</Link>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="font-mono text-sky-600 font-bold text-[11px]">2.</span>
-                      <Link to="/learn/python-for-ml" className="hover:text-sky-700 hover:underline">Python for ML & Libraries</Link>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="font-mono text-sky-600 font-bold text-[11px]">3.</span>
-                      <Link to="/learn/linear-regression" className="hover:text-sky-700 hover:underline">Linear Regression</Link>
-                    </li>
+                    {orderedLessons.slice(0, 3).map((topic, index) => (
+                      <li key={topic.id} className="flex items-center gap-2">
+                        <span className="font-mono text-sky-600 font-bold text-[11px]">{index + 1}.</span>
+                        <Link to={`/learn/${topic.id}`} className="hover:text-sky-700 hover:underline">{topic.title}</Link>
+                      </li>
+                    ))}
                   </ol>
                 </div>
               </div>
@@ -1083,7 +1134,7 @@ export function HomePage() {
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600 leading-relaxed">
                 Full-fidelity handbooks with reproducible data pipelines, baseline comparisons, unit tests,
-                Streamlit interfaces, and downloadable starter ZIPs. No mock data or half-finished code.
+                Streamlit interfaces, and downloadable starter ZIPs. Individual handbooks explain their dataset and execution modes.
               </p>
             </div>
 
@@ -1185,7 +1236,7 @@ export function HomePage() {
                   </pre>
                   <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                     <span>Clean pipeline architecture</span>
-                    <span className="text-cyan-400">Zero synthetic mockups</span>
+                    <span className="text-cyan-400">See project execution evidence</span>
                   </div>
                 </div>
               </div>
@@ -1413,7 +1464,7 @@ export function HomePage() {
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">High-Impact Starting Points</p>
               <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-                Recommended for you
+                Featured tutorials
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Hand-picked cornerstone lessons featuring interactive diagrams, worked calculations, and clear intuition.
@@ -1648,7 +1699,7 @@ export function HomePage() {
                 Ready to master machine learning and artificial intelligence?
               </h2>
               <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Start with zero prerequisites. 167 verified tutorials, 12 full-stack projects, and 10 interview handbooks—free forever.
+                Start with the foundations. Explore {tutorialCount} lessons, {projectCount} project handbooks, and {interviewHandbookCount} free interview handbooks.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
                 <Link
