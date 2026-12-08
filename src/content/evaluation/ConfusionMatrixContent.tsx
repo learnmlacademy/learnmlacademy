@@ -344,6 +344,12 @@ export function ConfusionMatrixContent() {
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Normalize a confusion matrix by hand</h2>
+        <p>Using the preceding matrix, the first actual class contains 60 examples and the second contains 40. Divide each entry by its own row total: row one becomes (50/60, 10/60) ≈ (0.8333, 0.1667), and row two becomes (5/40, 35/40) = (0.125, 0.875).</p>
+        <p>Each row sums to one. The diagonal gives the fraction correctly classified within each actual class. The overall accuracy is (50 + 35)/100 = 85%, while the unweighted mean of the two class recalls is (0.8333 + 0.875)/2 ≈ 85.42%. They need not match when classes have different sizes.</p>
+      </div>
+
       <div id="python-implementation">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <Code className="mr-3 text-indigo-600" /> Python Implementation

@@ -228,6 +228,12 @@ TEST:     approximately 90% A, 10% B`}
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Worked example: prevent a customer from leaking across splits</h2>
+        <p>Suppose six rows belong to customers A, A, B, B, C and C. A row-level split could put one purchase by A into training and another into testing. If the goal is prediction for unseen customers, that test no longer reflects the intended deployment.</p>
+        <p>One valid illustrative group split is training on A and B (four rows) and testing on C (two rows). In Python, GroupShuffleSplit can generate group-disjoint splits; its test_size refers to groups rather than rows. Group sizes may differ, so check actual row counts and class balance after splitting.</p>
+      </div>
+
       <div id="data-leakage">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <AlertTriangle className="mr-3 text-indigo-600" /> Data Leakage: Split Before Learning from Data

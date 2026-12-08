@@ -230,6 +230,12 @@ export function CostFunctionsContent() {
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Calculate Huber loss on two errors</h2>
+        <p>Let r be actual minus predicted and let the positive threshold δ = 2. The standard Huber loss is 0.5r² when |r| is at most δ, and δ(|r| − 0.5δ) otherwise. For r = 1, the loss is 0.5 × 1² = 0.5. For r = −5, it is 2 × (5 − 1) = 8.</p>
+        <p>The average Huber loss is (0.5 + 8)/2 = 4.25. In comparison, the average squared error is (1 + 25)/2 = 13. The values use different loss conventions, so do not compare their absolute sizes to choose a model; notice instead how the penalty grows linearly beyond the threshold.</p>
+      </div>
+
       <div id="classification">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <Layers className="mr-3 text-indigo-600" /> Classification Loss Functions

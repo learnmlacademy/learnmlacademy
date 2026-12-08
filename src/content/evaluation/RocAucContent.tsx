@@ -204,6 +204,12 @@ export function RocAucContent() {
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Calculate AUC from positive-negative pairs, including ties</h2>
+        <p>Suppose positive scores are 0.9 and 0.4, and negative scores are 0.4 and 0.2. Compare all four positive-negative pairs. Score 0.9 beats both negatives. Score 0.4 ties the first negative and beats the second.</p>
+        <p>Give one point for a win, half a point for a tie, and zero for a loss. AUC = (1 + 1 + 0.5 + 1) / 4 = 0.875. More precisely, the ranking interpretation includes half the probability of equal scores; it is not simply the probability of a strictly higher score when ties occur. This is an illustrative example.</p>
+      </div>
+
       <div id="step-by-step">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <Activity className="mr-3 text-indigo-600" /> How ROC Points Are Created
