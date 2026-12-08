@@ -505,6 +505,12 @@ GridSearchCV(model, ...).fit(X_scaled, y)`}</pre>
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">Choose a configuration using the cost of errors</h2>
+        <p>Suppose two configurations are evaluated on the same 100 validation cases, containing ten positives. Configuration A has TP = 4, FN = 6, FP = 1 and TN = 89, so accuracy is 93%. Configuration B has TP = 8, FN = 2, FP = 8 and TN = 82, so accuracy is 90%.</p>
+        <p>If a missed positive costs 10 units and a false alarm costs one unit, A costs 6 × 10 + 1 = 61, while B costs 2 × 10 + 8 = 28. B is preferable under these illustrative costs even though accuracy is lower. Define costs before tuning and evaluate the selected configuration on independent data.</p>
+      </div>
+
       <div id="common-mistakes">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <AlertTriangle className="mr-3 text-indigo-600" /> Common Mistakes
