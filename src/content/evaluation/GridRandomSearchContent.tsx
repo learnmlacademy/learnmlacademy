@@ -298,6 +298,12 @@ param_distributions = {
 
       <hr className="border-slate-200 mt-8 mb-8" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h2 className="font-bold text-indigo-900 mb-3">How likely is random search to find a useful region?</h2>
+        <p>Imagine that 10% of an idealized search distribution contains useful configurations, and independent random draws are made with replacement. The chance of missing that region in one draw is 0.90. With 20 draws, the chance of at least one hit is 1 − 0.90²⁰ ≈ 0.878, or 87.8%.</p>
+        <p>This is an illustrative probability under stated assumptions, not a guarantee of finding the best configuration. The real chance depends on the search distribution, correlations among parameters and the validation metric. Sampling without replacement from a finite list requires a different calculation.</p>
+      </div>
+
       <div id="grid-vs-random">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <Search className="mr-3 text-indigo-600" /> Grid Search vs Random Search
