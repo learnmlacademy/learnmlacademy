@@ -439,6 +439,12 @@ export function HierarchicalContent() {
 
       <hr className="border-slate-200 mt-10 mb-10" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h3 className="font-bold text-indigo-900 mb-3">Compare four linkage calculations</h3>
+        <p>On a number line, cluster A contains 0 and 2; cluster B contains 5 and 9. The four cross-cluster Euclidean distances are 5, 9, 3 and 7. Single linkage is min = 3; complete linkage is max = 9; average linkage is (5 + 9 + 3 + 7) / 4 = 6.</p>
+        <p>For Ward linkage, the centroids are 1 and 7. Separate within-cluster squared errors are 2 and 8, totaling 10. After merging, the centroid is 4 and squared errors total 16 + 4 + 1 + 25 = 46. Ward's increase in squared error is 46 − 10 = 36. Dendrogram software may display a scaled distance, such as the square root of twice this increase, rather than the raw increase.</p>
+      </div>
+
       {/* DISTANCE AND DENDROGRAM & CALCULATION */}
       <h2 className="text-2xl font-bold mt-10 mb-6 text-slate-800 border-b pb-2 flex items-center">
         <Calculator className="mr-2 text-indigo-600" /> Distance Metrics & Mathematical Calculation
