@@ -1,0 +1,49 @@
+name: Phase 9 starter synchronization evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/phase9-starter-sync.yml'
+      - 'projects/titanic-survival-predictor/README.md'
+      - 'projects/customer-segmentation/README.md'
+      - 'public/project-starters/**'
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild source-only archives and check unchanged entries
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, pathlib, runpy, zipfile
+          root = pathlib.Path('public/project-starters')
+          targets = {'titanic-survival': 'titanic-survival-predictor', 'customer-segmentation': 'customer-segmentation'}
+          before = {slug: (root / (slug + '.zip')).read_bytes() for slug in targets}
+          runpy.run_path('scripts/build-project-starters.py', run_name='__main__')
+          manifest = json.loads((root / 'manifest.json').read_text())
+          for slug, directory in targets.items():
+              after = (root / (slug + '.zip')).read_bytes()
+              readme = directory + '/README.md'
+              with zipfile.ZipFile(io.BytesIO(before[slug])) as old, zipfile.ZipFile(io.BytesIO(after)) as new:
+                  assert old.testzip() is None and new.testzip() is None
+                  assert old.namelist() == new.namelist()
+                  for name in old.namelist():
+                      if name != readme:
+                          assert old.read(name) == new.read(name), name
+                  assert new.read(readme) == pathlib.Path('projects', directory, 'README.md').read_bytes()
+                  print('UNCHANGED_NON_README', slug, len(new.namelist()) - 1)
+              entry = next(row for row in manifest if row['project'] == slug)
+              assert entry['sha256'] == hashlib.sha256(after).hexdigest()
+              print('SYNC_MANIFEST', json.dumps(entry, sort_keys=True))
+              # Source-only public download bytes; no credentials or training data.
+              encoded = base64.b64encode(after).decode('ascii')
+              for index in range(0, len(encoded), 120):
+                  print('SYNC_BYTES', slug, index // 120, encoded[index:index+120])
+          PY
