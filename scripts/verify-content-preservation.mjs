@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { migrateDigitEpochLoss } from './digit-epoch-loss-revision.mjs';
+import { migratePhase9StarterReadmes } from './phase9-starter-readme-revision.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { approvedCorrectionRoutes, verifyApprovedCorrection } from './approved-lesson-corrections.mjs';
 import { migrateProjectParagraphs } from './project-paragraph-corrections.mjs';
+import { migrateHomepageCopy } from './homepage-copy-revision.mjs';
 import { createPrerenderServer, loadPages, outputPathForRoute } from './prerender.mjs';
 import {
   extractEducationalContent,
@@ -106,7 +108,7 @@ export async function verifyContentPreservation() {
       `Missing preservation manifest at ${MANIFEST_PATH}. Run 'npm run update:content-preservation' to generate it.`
     );
   }
-  const manifest = await migrateDigitEpochLoss(JSON.parse(manifestRaw));
+  const manifest = migratePhase9StarterReadmes(await migrateDigitEpochLoss(JSON.parse(manifestRaw)));
   const projectParagraphCorrections = JSON.parse(await fs.readFile(new URL('../quality/content-preservation/project-paragraph-corrections.json', import.meta.url), 'utf8'));
   for (const route of Object.keys(projectParagraphCorrections)) {
     if (!manifest.pages[route]) throw new Error('Unknown paragraph correction route: '+route);
@@ -159,7 +161,7 @@ export async function verifyContentPreservation() {
 
       const current = extractEducationalContent(html, route);
       const isApprovedCorrection = approvedRoutes.has(route);
-      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route));
+      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateHomepageCopy(migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route), route));
 
       // Quiz verification for lessons
       if (isApprovedCorrection || (baseline.quizzes && baseline.quizzes.length > 0)) {
