@@ -361,6 +361,14 @@ def main() -> None:
                         ("pca", "Cumulative explained variance: 0.9581", True),
                     ]:
                         check_python_pilot(driver, slug, expected, plot)
+                    for slug, expected in [
+                        ("bagging", "Bagging accuracy: 0.824"),
+                        ("random-forest", "Test accuracy: 0.90"),
+                        ("boosting", "Test accuracy: 95.61%"),
+                        ("adaboost", "Test accuracy: 0.847"),
+                        ("gradient-boosting", "R2: 0.482"),
+                    ]:
+                        check_python_pilot(driver, slug, expected, False)
             finally:
                 driver.quit()
         print("BROWSER QA PASS: all 12 project handbooks at desktop/mobile, all 167 lesson routes at mobile, ZIPs, progress UI, metadata and no horizontal overflow/hydration errors.")

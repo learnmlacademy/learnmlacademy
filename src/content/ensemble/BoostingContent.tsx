@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   Lightbulb,
@@ -383,6 +384,44 @@ predictions = model.predict(X_test)
 print(f"Test accuracy: {accuracy_score(y_test, predictions):.2%}")
 print(confusion_matrix(y_test, predictions))`}</code></pre>
         </div>
+        <PythonCodeRunner code={`from sklearn.ensemble import AdaBoostClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# 1. Load data
+X, y = load_breast_cancer(return_X_y=True)
+
+# 2. Keep the test set separate
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+# 3. A simple base learner: one-split decision tree
+stump = DecisionTreeClassifier(
+    max_depth=1,
+    random_state=42
+)
+
+# 4. Build AdaBoost
+model = AdaBoostClassifier(
+    estimator=stump,
+    n_estimators=50,
+    learning_rate=1.0,
+    random_state=42
+)
+
+# 5. Train and evaluate
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+print(f"Test accuracy: {accuracy_score(y_test, predictions):.2%}")
+print(confusion_matrix(y_test, predictions))`} packages={["scikit-learn"]} title="Run the Boosting example" showCode={false} />
         <div className="bg-slate-900 text-emerald-400 font-mono text-sm sm:text-base leading-relaxed p-4 border-t border-slate-700">
           <p>Test accuracy: 95.61%</p>
           <p>[[38&nbsp;&nbsp;4]</p>
