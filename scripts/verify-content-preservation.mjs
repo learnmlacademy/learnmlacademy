@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { approvedCorrectionRoutes, verifyApprovedCorrection } from './approved-lesson-corrections.mjs';
 import { migrateProjectParagraphs } from './project-paragraph-corrections.mjs';
+import { migrateHomepageCopy } from './homepage-copy-revision.mjs';
 import { createPrerenderServer, loadPages, outputPathForRoute } from './prerender.mjs';
 import {
   extractEducationalContent,
@@ -159,7 +160,7 @@ export async function verifyContentPreservation() {
 
       const current = extractEducationalContent(html, route);
       const isApprovedCorrection = approvedRoutes.has(route);
-      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route));
+      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateHomepageCopy(migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route), route));
 
       // Quiz verification for lessons
       if (isApprovedCorrection || (baseline.quizzes && baseline.quizzes.length > 0)) {
