@@ -92,7 +92,18 @@ self.onmessage = async (event) => {
     if (missingPackages.length > 0) {
       send(id, { type: "status", phase: "loading-packages", packages: missingPackages });
       await pyodide.loadPackage(missingPackages);
-      missingPackages.forEach((name) => loadedPackages.add(name));
+      // Import the fixed scientific modules used by our authored lessons during
+      // bounded initialization, not during the five-second calculation budget.
+      const warmups = {
+        numpy: "import numpy",
+        pandas: "import pandas",
+        "scikit-learn": "import sklearn.datasets, sklearn.cluster, sklearn.linear_model, sklearn.model_selection, sklearn.metrics, sklearn.preprocessing, sklearn.pipeline, sklearn.decomposition, sklearn.neighbors, sklearn.tree",
+        matplotlib: "import matplotlib",
+      };
+      for (const name of missingPackages) {
+        await pyodide.runPythonAsync(warmups[name]);
+        loadedPackages.add(name);
+      }
     }
 
     const wantsMatplotlib = packages.includes("matplotlib");
