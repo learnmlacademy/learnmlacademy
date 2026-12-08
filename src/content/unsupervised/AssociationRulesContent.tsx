@@ -213,6 +213,11 @@ export function AssociationRulesContent() {
           </p>
         </div>
 
+        <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+          <h4 className="font-bold text-indigo-900 mb-3">Same lift, different confidence in each direction</h4>
+          <p>In 100 hypothetical baskets, 20 contain A, 50 contain B and 15 contain both. Joint support is 15 / 100 = 0.15. Confidence for A → B is 15 / 20 = 0.75; confidence for B → A is 15 / 50 = 0.30.</p>
+          <p>Both rules have lift 1.5: 0.75 / 0.50 = 0.30 / 0.20 = 1.5. Leverage is 0.15 − (0.20 × 0.50) = 0.05, or five extra co-occurrences per 100 baskets relative to independence. A rule's direction affects confidence, not lift, and neither proves causation.</p>
+        </div>
         <h3 className="text-2xl font-bold text-slate-800 mb-4">Going Deeper: Other Rule Metrics</h3>
         <p className="text-lg leading-relaxed mb-4 text-slate-800">
           Support, confidence and lift are the best starting point. Libraries may also report metrics such as <strong>leverage</strong>, <strong>conviction</strong>, Jaccard similarity and Zhang&apos;s metric. These provide different views of association strength and should be interpreted according to the analysis goal.
