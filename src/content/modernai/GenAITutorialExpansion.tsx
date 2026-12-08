@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from '../../components/interactive/PythonCodeRunner';
 import type { ComponentType } from 'react';
 import { Callout } from '../../components/content/Callout';
 import { CodeBlock } from '../../components/content/CodeBlock';
@@ -106,6 +107,7 @@ export function GenAIWorkedLab({ topicId }: { topicId: GenAITopic }) {
       <h2>{lesson.labTitle}</h2>
       <p>{lesson.setup}</p>
       <CodeBlock code={lesson.code} language="python" type="runnable" title="Complete Python example" caption="Copy into a .py file and run with Python 3. No third-party packages are required." />
+      <PythonCodeRunner code={lesson.code} title="Run this teaching lab in your browser" showCode={false} />
       {lesson.output && <CodeBlock code={lesson.output} type="output" title="Output from running this example" caption="Captured from this exact code using Python 3.12. Values are from the teaching data above, not commercial-model benchmarks." />}
       <h3 className="text-xl font-bold">What This Run Shows</h3>
       <ol className="list-decimal space-y-3 pl-6">{lesson.notes.map(note=><li key={note}>{note}</li>)}</ol>
