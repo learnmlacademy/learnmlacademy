@@ -378,6 +378,13 @@ export function KNNContent() {
 
       <hr className="border-slate-200 mt-10 mb-10" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h3 className="font-bold text-indigo-900 mb-3">Worked example: when weighting changes the prediction</h3>
+        <p>For K = 3, imagine the nearest labelled examples have distances 1, 3 and 4, with classes A, B and B. Uniform voting gives A one vote and B two votes, so the prediction is B.</p>
+        <p>With inverse-distance weights, A receives 1 / 1 = 1, while B receives 1 / 3 + 1 / 4 = 7 / 12 ≈ 0.583. The weighted prediction is A. Normalizing gives A a vote share of 12 / 19 ≈ 0.632, which is not necessarily a calibrated probability.</p>
+        <p>If a neighbour has exactly zero distance, do not divide by zero: scikit-learn's distance weighting gives influence only to zero-distance neighbours for that query. Choose weighting and K using validation data.</p>
+      </div>
+
       {/* Choosing K */}
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2 flex items-center">
         <Target className="mr-2 text-indigo-600" /> Choosing a Useful Value of K
