@@ -173,6 +173,12 @@ export function BaggingContent() {
 
       <hr className="border-slate-200 mt-10 mb-10" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h3 className="font-bold text-indigo-900 mb-3">Out-of-bag prediction by hand</h3>
+        <p>Use the three bootstrap samples above. Original row 3 is absent from sample 1 but present in samples 2 and 3. Its out-of-bag prediction therefore comes only from model 1, not all three models. Row 5 is absent only from sample 2, so its out-of-bag prediction uses model 2.</p>
+        <p>In a larger ensemble, suppose an observation is left out of three trees and those trees estimate positive-class probabilities of 0.20, 0.70 and 0.60. The average is (0.20 + 0.70 + 0.60) / 3 = 0.50. With a 0.50 positive threshold, this illustrative rule predicts positive. Repeat for eligible training rows and compare their predicted labels with their actual labels to compute accuracy. With too few trees, some rows may have no eligible out-of-bag prediction.</p>
+      </div>
+
       {/* VISUALIZATIONS */}
       <h2 className="text-2xl font-bold mt-10 mb-6 text-slate-800 border-b pb-2 flex items-center">
         <BarChart3 className="mr-2 text-rose-600" /> Visualizing Aggregation

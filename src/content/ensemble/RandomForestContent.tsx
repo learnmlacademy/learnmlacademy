@@ -417,6 +417,12 @@ export function RandomForestContent() {
 
       <hr className="border-slate-200 mt-10 mb-10" />
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h3 className="font-bold text-indigo-900 mb-3">Calculate permutation importance</h3>
+        <p>Imagine a fitted forest scores 0.90 accuracy on 100 held-out examples. Shuffle one feature across those rows, keeping every other column and the target unchanged, then predict again without retraining. If accuracy becomes 0.82, the importance for that shuffle is 0.90 − 0.82 = 0.08, or eight percentage points.</p>
+        <p>Repeat shuffling with different random seeds and report the mean and variability. A small or negative estimate is possible; it does not prove that a feature is useless. Correlated predictors can substitute for each other, masking individual importance. The estimate depends on the fitted model, evaluation data and scoring metric, not causal effects.</p>
+      </div>
+
       {/* WHY RF PERFORMS SO WELL */}
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2 flex items-center">
         <Star className="mr-2 text-amber-500" /> Why Random Forest Performs So Well

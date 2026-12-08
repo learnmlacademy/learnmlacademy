@@ -256,6 +256,12 @@ export function GradientBoostingContent() {
           These values are often called <strong>pseudo-residuals</strong>. For squared-error regression they closely match ordinary residuals; for classification with log loss, the gradient has a different form.
         </p>
 
+        <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+          <h3 className="font-bold text-indigo-900 mb-3">Worked example: binary log-loss gradients</h3>
+          <p>Let F be a raw log-odds score, and let p = 1 / (1 + exp(−F)) be the estimated probability of label 1. For a binary label y, log loss is −[y ln(p) + (1 − y) ln(1 − p)]. Its derivative with respect to F is p − y, so the negative gradient is y − p.</p>
+          <p>For an example with label 1 and p = 0.25, the correction target is 1 − 0.25 = 0.75. For another example with label 0 and p = 0.80, the correction target is 0 − 0.80 = −0.80. A positive correction increases the raw score; a negative correction decreases it. The tree is fitted to these targets, but its final leaf updates can also depend on the loss and optimization procedure. The raw score is updated before converting it back into a probability.</p>
+        </div>
+
         <h3 className="text-xl font-bold text-indigo-800 mb-4">Learning Rate and Number of Trees</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="bg-white border rounded-xl p-5">
