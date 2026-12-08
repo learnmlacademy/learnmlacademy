@@ -185,11 +185,10 @@ def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
         )
 
 
-def check_python_pilot(driver: webdriver.Chrome, scientific: bool = False) -> None:
+def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot: bool = False) -> None:
     """Wait for React hydration before a real click; require genuine worker output."""
     from selenium.common.exceptions import TimeoutException
 
-    slug = "kmeans" if scientific else "what-is-ml"
     driver.get(BASE + "/learn/" + slug)
     ready_selector = '[data-python-runner][data-python-ready="true"]'
     def ready_button(d):
@@ -213,11 +212,10 @@ def check_python_pilot(driver: webdriver.Chrome, scientific: bool = False) -> No
         state = driver.execute_script("return document.querySelector('[data-python-runner]')?.innerText")
         raise AssertionError(f"{slug}: Python output missing; runner={state}; browser={driver.get_log('browser')[-10:]}") from error
     assert not output.find_elements(By.CSS_SELECTOR, "[data-python-error]"), output.text
-    expected = "Number of clusters: 3" if scientific else "Learned decision threshold: 4.0"
     assert expected in output.text, f"{slug}: {output.text}"
-    if scientific:
+    if plot:
         assert output.find_elements(By.CSS_SELECTOR, 'img[src^="data:image/png;base64,"]'), "Missing matplotlib plot"
-    else:
+    if slug == "what-is-ml":
         assert "Predicted result: passed" in output.text
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", output)
     driver.save_screenshot(str(ARTIFACTS / ("python-" + slug + ".png")))
@@ -306,8 +304,15 @@ def main() -> None:
                     print(f"Lesson browser QA PASS: {len(lesson_ids)} curriculum routes at 390px; title/description/canonical, rendered content, no horizontal overflow or React hydration errors.")
                 check_returning_learner_hydration(driver)
                 if not mobile:
-                    check_python_pilot(driver)
-                    check_python_pilot(driver, scientific=True)
+                    for slug, expected, plot in [
+                        ("what-is-ml", "Learned decision threshold: 4.0", False),
+                        ("kmeans", "Number of clusters: 3", True),
+                        ("confusion-matrix", "TN=3, FP=1, FN=1, TP=5", True),
+                        ("roc-auc", "AUC Score: 0.998", True),
+                        ("train-test-split", "Test accuracy: 0.967", False),
+                        ("pca", "Cumulative explained variance: 0.9581", True),
+                    ]:
+                        check_python_pilot(driver, slug, expected, plot)
             finally:
                 driver.quit()
         print("BROWSER QA PASS: all 12 project handbooks at desktop/mobile, all 167 lesson routes at mobile, ZIPs, progress UI, metadata and no horizontal overflow/hydration errors.")
