@@ -38,12 +38,13 @@
     },
     "/learn/polynomial-regression": {
       "path": "src/content/supervised/PolynomialRegressionContent.tsx",
-      "blob": "1f7affceb0296d4d9049df28724182583c61eda2"
+      "blob": "4206804d375a81e90a5ab07c0eb10f1f65f7cda9",
+      "revisionNote": "2026-12-08: exact removal of only the PythonCodeRunner import and additive runner restores prior approved blob 1f7affceb0296d4d9049df28724182583c61eda2; runner code exactly matches the existing displayed program. All structural and quiz checks retained."
     },
     "/learn/ridge-regression": {
       "path": "src/content/supervised/RidgeRegressionContent.tsx",
-      "blob": "2274cc8edd66a478181a6d719daa7c8da31a2631",
-      "revisionNote": "2026-12-08: residual diagnostics addition only; removing the single inserted section restores the previously approved source exactly (788ef4929dbdebf9f9402b28938df9b0c9ad5ff2). All prior structural and quiz safeguards remain."
+      "blob": "90c6be0c9ec4609a9ad0b56847ad43b6f18e21ea",
+      "revisionNote": "2026-12-08: residual diagnostics addition only; removing the single inserted section restores the previously approved source exactly (788ef4929dbdebf9f9402b28938df9b0c9ad5ff2). All prior structural and quiz safeguards remain. 2026-12-08: exact removal of only the PythonCodeRunner import and additive runner restores prior approved blob 2274cc8edd66a478181a6d719daa7c8da31a2631; runner code exactly matches the existing displayed program. All structural and quiz checks retained."
     }
   }
 }
