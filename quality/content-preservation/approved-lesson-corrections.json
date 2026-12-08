@@ -41,7 +41,8 @@
     },
     "/learn/ridge-regression": {
       "path": "src/content/supervised/RidgeRegressionContent.tsx",
-      "blob": "788ef4929dbdebf9f9402b28938df9b0c9ad5ff2"
+      "blob": "2274cc8edd66a478181a6d719daa7c8da31a2631",
+      "revisionNote": "2026-12-08: residual diagnostics addition only; removing the single inserted section restores the previously approved source exactly (788ef4929dbdebf9f9402b28938df9b0c9ad5ff2). All prior structural and quiz safeguards remain."
     }
   }
 }

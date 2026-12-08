@@ -810,6 +810,27 @@ search = GridSearchCV(make_pipeline(StandardScaler(), Ridge()),
 print("Selected alpha:", search.best_params_)
 for model in [linear, search.best_estimator_]:
     print(model.steps[-1][1].coef_, np.sqrt(mean_squared_error(y_test, model.predict(X_test))))`}</code></pre><p>For this seeded example, GridSearchCV selects alpha = 1. OLS coefficients are approximately [1.989, 1.493] and Ridge coefficients [1.738, 1.733] in standardized feature units. Both test RMSE values are about 0.99; the more balanced coefficients illustrate regularization of correlated predictors, not a guaranteed prediction improvement.</p></div>
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 my-6">
+        <h3 className="font-bold">Residual analysis: inspect the errors</h3>
+        <p>A residual is the observed target minus the predicted target: e = y − ŷ. If actual y is 12 and predicted ŷ is 10, the residual is +2 (underprediction). If actual y is 8 and predicted ŷ is 10, the residual is −2 (overprediction). Squaring both errors gives 4 and 4, so the illustrative MSE is 4 and RMSE is 2 target units.</p>
+        <p>Continue the correlated-predictor example above. Once model selection is finished, plot held-out predictions against residuals to inspect the final model. This is a diagnostic, not permission to repeatedly choose alpha on the test set.</p>
+        <pre className="overflow-x-auto"><code>{`import matplotlib.pyplot as plt
+
+ridge_predictions = search.best_estimator_.predict(X_test)
+residuals = y_test - ridge_predictions
+plt.scatter(ridge_predictions, residuals)
+plt.axhline(0, color="gray", linestyle="--")
+plt.xlabel("Predicted target")
+plt.ylabel("Residual (actual - predicted)")
+plt.title("Held-out Ridge residuals")
+plt.show()`}</code></pre>
+        <ul className="list-disc pl-5">
+          <li>A roughly centered cloud around zero without a clear pattern is consistent with an adequate mean fit, but does not prove the model is correct.</li>
+          <li>Curvature can suggest missing nonlinear structure; a widening cloud can suggest changing error variance.</li>
+          <li>Large isolated residuals deserve investigation. Check data quality rather than automatically deleting observations.</li>
+        </ul>
+        <p>If diagnostics motivate a different model, return to development data and use fresh independent evaluation before reporting final performance. Ridge reduces coefficient magnitude; it does not automatically remove systematic residual patterns or guarantee constant error variance.</p>
+      </div>
       <hr className="border-slate-200 mt-8 mb-12" />
 
       {/* Pros Cons Summary */}
