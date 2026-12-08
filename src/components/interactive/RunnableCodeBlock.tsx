@@ -1,5 +1,5 @@
 import React, { useState, useId } from 'react';
-import { Play, RotateCcw, Copy, Check, Terminal, Sliders, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Play, RotateCcw, Copy, Check, Terminal, Sliders, Sparkles } from 'lucide-react';
 
 export interface CodeParameter {
   id: string;
@@ -91,13 +91,10 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
 
   const handleRun = () => {
     setIsRunning(true);
-    // Simulate realistic execution delay (250ms)
+    // Display an illustrative model response, not measured Python execution.
     setTimeout(() => {
       const result = simulateRun(params, code);
-      setOutput({
-        ...result,
-        executionTimeMs: result.executionTimeMs || Math.floor(25 + Math.random() * 30),
-      });
+      setOutput(result);
       setIsRunning(false);
       setActiveTab('output');
     }, 280);
@@ -161,10 +158,14 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
             className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-emerald-950/50 transition hover:bg-emerald-500 active:scale-98 disabled:opacity-50"
           >
             <Play className={`h-3.5 w-3.5 fill-current ${isRunning ? 'animate-pulse' : ''}`} />
-            <span>{isRunning ? 'Running…' : 'Run Code'}</span>
+            <span>{isRunning ? 'Simulating…' : 'Run simulation'}</span>
           </button>
         </div>
       </div>
+
+      <p className="border-b border-slate-800 bg-slate-900 px-5 py-2 text-xs text-slate-300">
+        Teaching simulation: this control illustrates how parameter changes may affect results. It does not execute the displayed Python code or measure training time.
+      </p>
 
       {/* Interactive Parameters Bar (if parameters provided) */}
       {parameters.length > 0 && (
@@ -253,15 +254,10 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4 text-emerald-400" />
               <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                Execution Output ($ python main.py)
+                Illustrative simulation output (not Python execution)
               </span>
             </div>
-            {output.executionTimeMs && (
-              <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
-                <CheckCircle2 className="h-3 w-3" />
-                <span>Finished in {output.executionTimeMs}ms</span>
-              </div>
-            )}
+
           </div>
 
           {/* Metrics Pills (if available) */}
@@ -304,7 +300,7 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
       {/* Prompt to run if not run yet */}
       {!output && (
         <div className="border-t border-slate-800 bg-slate-900/40 px-5 py-3 text-center text-xs text-slate-400">
-          Click <strong className="text-emerald-400">"Run Code"</strong> above to execute this script in the sandbox and inspect live outputs.
+          Click <strong className="text-emerald-400">"Run simulation"</strong> to explore an illustrative result. Copy the Python code to your local environment for actual execution.
         </div>
       )}
     </div>
