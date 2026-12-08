@@ -1,3 +1,4 @@
+import { migrateParameterizedCodeRows } from './parameterized-code-row-corrections.mjs';
 import assert from 'node:assert/strict';
 import { migrateDigitEpochLoss } from './digit-epoch-loss-revision.mjs';
 import { migratePhase9StarterReadmes } from './phase9-starter-readme-revision.mjs';
@@ -161,7 +162,7 @@ export async function verifyContentPreservation() {
 
       const current = extractEducationalContent(html, route);
       const isApprovedCorrection = approvedRoutes.has(route);
-      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateHomepageCopy(migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route), route));
+      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateParameterizedCodeRows(migrateHomepageCopy(migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route), route), route));
 
       // Quiz verification for lessons
       if (isApprovedCorrection || (baseline.quizzes && baseline.quizzes.length > 0)) {

@@ -689,7 +689,7 @@ export function LinearRegressionContent() {
         
         <RunnableCodeBlock
           title="Interactive: Train Linear Regression in Python"
-          description="Adjust the underlying slope and noise level below, then click 'Run Code' to calculate the equivalent least-squares results in the browser for this fixed seeded dataset. Run the Python locally to execute scikit-learn itself."
+          description="Adjust the underlying slope and noise level below, then click 'Run Code' to execute scikit-learn on the fixed seeded dataset inside your browser. The same Python code can also be copied and run locally."
           defaultCode={`import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score, mean_squared_error
@@ -742,6 +742,7 @@ print(f"Mean Squared Error (MSE): {mse}")`}
               description: 'Standard deviation of random noise around the regression line.'
             }
           ]}
+          executionPackages={['numpy', 'scikit-learn']}
           simulateRun={(params) => {
             const slopeParam = Number(params.true_slope) || 3.5;
             const noiseParam = Number(params.noise_level) || 20;

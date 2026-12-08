@@ -222,6 +222,52 @@ def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot:
     print(f"Actual browser Python PASS: {slug}")
 
 
+def check_parameterized_python(driver: webdriver.Chrome) -> None:
+    """Exercise genuine Python with the original parameters, changed controls and reset."""
+    from selenium.webdriver.support.ui import Select
+
+    cases = [
+        ("linear-regression", "Target True Slope: 3.5", "true_slope", "Target True Slope: 5.5", None),
+        ("logistic-regression", "Accuracy: 0.9825", "test_size", "228", None),
+        ("knn", "Nearest Neighbors K = 3", "weights", "Weighting Scheme: distance", "distance"),
+        ("decision-trees", "Splitting Criterion: gini", "criterion", "Splitting Criterion: entropy", "entropy"),
+    ]
+    for slug, original, param, changed, choice in cases:
+        driver.get(BASE + "/learn/" + slug)
+        runner = WebDriverWait(driver, 30).until(
+            lambda d: d.find_element(By.CSS_SELECTOR, '[data-parameterized-python="true"][data-python-ready="true"]')
+        )
+        def run_example():
+            button = runner.find_element(By.XPATH, ".//button[normalize-space()='Run Code']")
+            driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
+            button.click()
+            output = WebDriverWait(driver, 150).until(
+                lambda d: d.find_element(By.CSS_SELECTOR, '[data-parameterized-output="true"]')
+            )
+            assert not output.find_elements(By.CSS_SELECTOR, "[data-python-error]"), output.text
+            return output
+
+        output = run_example()
+        assert original in output.text, f"{slug}: {output.text}"
+        control = runner.find_element(By.CSS_SELECTOR, f'[id$="-{param}"]')
+        driver.execute_script("arguments[0].scrollIntoView({block:'center'})", control)
+        if choice is None:
+            control.send_keys(Keys.END)
+        else:
+            Select(control).select_by_value(choice)
+        WebDriverWait(driver, 10).until(lambda d: not d.find_elements(By.CSS_SELECTOR, '[data-parameterized-output="true"]'))
+        output = run_example()
+        assert changed in output.text, f"{slug}: changed parameter output mismatch: {output.text}"
+        driver.execute_script("arguments[0].scrollIntoView({block:'center'})", output)
+        driver.save_screenshot(str(ARTIFACTS / ("parameterized-python-" + slug + ".png")))
+        reset = runner.find_element(By.CSS_SELECTOR, '[title="Reset to default code"]')
+        driver.execute_script("arguments[0].scrollIntoView({block:'center'})", reset)
+        reset.click()
+        WebDriverWait(driver, 10).until(lambda d: not d.find_elements(By.CSS_SELECTOR, '[data-parameterized-output="true"]'))
+        assert original in run_example().text, f"{slug}: reset did not restore original execution"
+        print(f"Actual parameterized Python PASS: {slug}, changed input, reset")
+
+
 def check_starter_source_parity() -> None:
     """Verify published archives without rebuilding or modifying any protected files."""
     import hashlib
@@ -302,6 +348,8 @@ def main() -> None:
                     for index, topic_id in enumerate(lesson_ids, start=1):
                         check_lesson(driver, topic_id)
                     print(f"Lesson browser QA PASS: {len(lesson_ids)} curriculum routes at 390px; title/description/canonical, rendered content, no horizontal overflow or React hydration errors.")
+                if not mobile:
+                    check_parameterized_python(driver)
                 check_returning_learner_hydration(driver)
                 if not mobile:
                     for slug, expected, plot in [
