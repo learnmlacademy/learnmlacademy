@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from '../../components/interactive/PythonCodeRunner';
 import { Callout } from '../../components/content/Callout';
 import { CodeBlock } from '../../components/content/CodeBlock';
 import { DataTable } from '../../components/content/DataTable';
@@ -38,6 +39,7 @@ export function AgenticWorkedLab({ topicId, title }: { topicId: AgenticTutorialT
         title="Complete Python Exercise"
         caption="Run with Python 3 using only its standard library. No API key, paid service or model download is required. Model proposals and external observations are explicitly simulated; the application logic really executes."
       />
+      {topicId === 'durable-long-running-agents' ? <p className="text-sm text-slate-600">Run this SQLite checkpoint exercise in local Python for now; browser database compatibility has not been verified.</p> : <PythonCodeRunner code={lesson.code} title="Run this teaching lab in your browser" showCode={false} />}
       <CodeBlock
         code={lesson.output}
         type="output"
