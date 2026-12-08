@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -365,6 +366,26 @@ predictions = model.predict(X_test)
 print(f"Accuracy: {accuracy_score(y_test, predictions):.2%}")
 # Output with this split: Accuracy: 100.00%`}</pre>
             </div>
+          <PythonCodeRunner code={`from sklearn.naive_bayes import GaussianNB
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Load dataset (continuous features: sepal/petal length & width)
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train Gaussian NB — automatically estimates μ and σ per class per feature
+model = GaussianNB()
+model.fit(X_train, y_train)
+
+# Class-conditional means learned during training:
+print(model.theta_)   # shape: [n_classes, n_features] → mean per class
+print(model.var_)     # shape: [n_classes, n_features] → variance per class
+
+predictions = model.predict(X_test)
+print(f"Accuracy: {accuracy_score(y_test, predictions):.2%}")
+# Output with this split: Accuracy: 100.00%`} packages={["scikit-learn"]} title="Run Gaussian Naive Bayes" showCode={false} />
           </div>
         </div>
 

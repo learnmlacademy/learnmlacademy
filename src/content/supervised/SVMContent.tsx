@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { 
   Lightbulb, 
@@ -677,6 +678,39 @@ accuracy = accuracy_score(y_test, predictions)
 print(f"Test accuracy: {accuracy * 100:.2f}%")`}</code>
           </pre>
         </div>
+          <PythonCodeRunner code={`from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+# Step 2: Load Dataset
+data = load_breast_cancer()
+X = data.data
+y = data.target
+
+# Step 3: Split Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+# Step 4: Learn scaling from the training data only
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# Step 5: Train an RBF-kernel SVM
+model = SVC(kernel='rbf', C=1, gamma='scale')
+model.fit(X_train_scaled, y_train)
+
+# Step 6: Predictions & Accuracy
+predictions = model.predict(X_test_scaled)
+accuracy = accuracy_score(y_test, predictions)
+
+print(f"Test accuracy: {accuracy * 100:.2f}%")`} packages={["scikit-learn"]} title="Run the support vector classifier" showCode={false} />
         <div className="bg-slate-900 text-emerald-400 font-mono text-sm sm:text-base leading-relaxed p-4 border-t border-slate-700">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-3 h-3 rounded-full bg-rose-500"></div>

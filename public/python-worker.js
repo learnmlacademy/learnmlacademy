@@ -97,12 +97,12 @@ self.onmessage = async (event) => {
       const warmups = {
         numpy: "import numpy",
         pandas: "import pandas",
-        "scikit-learn": "import sklearn.datasets, sklearn.cluster, sklearn.linear_model, sklearn.model_selection, sklearn.metrics, sklearn.preprocessing, sklearn.pipeline, sklearn.decomposition, sklearn.neighbors, sklearn.tree",
+        "scikit-learn": "import sklearn.datasets, sklearn.cluster, sklearn.linear_model, sklearn.model_selection, sklearn.metrics, sklearn.preprocessing, sklearn.pipeline, sklearn.decomposition, sklearn.neighbors, sklearn.tree, sklearn.naive_bayes, sklearn.svm",
         matplotlib: "import matplotlib",
       };
       for (const name of missingPackages) {
         await pyodide.runPythonAsync(warmups[name]);
-        if (name === "scikit-learn") await pyodide.runPythonAsync("import sklearn.ensemble");
+        if (name === "scikit-learn") await pyodide.runPythonAsync("import sklearn.ensemble, sklearn.manifold, scipy.cluster.hierarchy");
         loadedPackages.add(name);
       }
     }

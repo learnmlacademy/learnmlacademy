@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   XAxis,
@@ -918,6 +919,39 @@ cv_model.fit(X_train_scaled, Y_train)
 print("Chosen alpha:", cv_model.alpha_)`}</code>
               </pre>
             </div>
+          <PythonCodeRunner code={`import numpy as np
+import pandas as pd
+from sklearn.linear_model import Lasso, LassoCV
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+# Column 1: Study hours (useful)
+# Column 2: Locker number pattern (not useful here)
+X = np.array([
+    [1, 0], [2, 1], [3, 0], [4, 1], [5, 0],
+    [6, 1], [7, 0], [8, 1], [9, 0], [10, 1]
+], dtype=float)
+Y = np.array([8, 11, 14, 17, 20, 23, 26, 29, 32, 35], dtype=float)
+
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X, Y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+model = Lasso(alpha=0.5, max_iter=10000)
+model.fit(X_train_scaled, Y_train)
+predictions = model.predict(X_test_scaled)
+
+print("Coefficients:", np.round(model.coef_, 3))
+print("Predictions:", np.round(predictions, 2))
+
+# For real projects, choose alpha with cross-validation
+cv_model = LassoCV(cv=5, random_state=42, max_iter=10000)
+cv_model.fit(X_train_scaled, Y_train)
+print("Chosen alpha:", cv_model.alpha_)`} packages={["numpy","pandas","scikit-learn"]} title="Run the Lasso Regression example" showCode={false} />
           </div>
         </div>
       </div>
