@@ -1,9 +1,7 @@
 # Titanic Survival Predictor
 
 Windows project, tested model environment: Python 3.13.16 (64-bit).
-The training notebook and pipeline have been executed. Browser verification of
-JupyterLab and Streamlit is still blocked by this task environment's local
-loopback connectivity. Do not treat this working branch as the published handbook.
+The training notebook and pipeline have been executed. Streamlit browser verification passed in [GitHub Actions run 47760085645](https://github.com/learnmlacademy/learnmlacademy/actions/runs/47760085645) using the public mirror described below. This does not establish separate interactive JupyterLab browser verification.
 
 ## Files
 
@@ -194,3 +192,7 @@ Be prepared to justify:
 ## Production boundary
 
 A real classification service would need stronger group-aware validation, a formal data contract, probability calibration if scores are consumed as probabilities, threshold selection tied to costs, drift monitoring, versioned models, authentication, logging, rollback and human review for consequential use.
+
+## Read the confusion matrix by hand
+
+Rows are actual outcomes and columns are predicted outcomes. For survival as the positive class, TN=100, FP=10, FN=24, TP=45. There are 179 examples. Accuracy = (100+45)/179 = 0.8101; precision = 45/(45+10) = 0.8182; recall = 45/(45+24) = 0.6522; F1 = 2×45/(2×45+10+24) = 0.7258. Precision answers how many predicted survivors actually survived; recall answers how many actual survivors were detected. These are measured reference-run counts, not a promise for another dataset.

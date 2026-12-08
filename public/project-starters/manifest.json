@@ -3,8 +3,8 @@
     "project": "titanic-survival",
     "source_dir": "titanic-survival-predictor",
     "source_files": 13,
-    "bytes": 26322,
-    "sha256": "c7f8c38d21131c0719197a0e3a7228adae47d5518c7e659a25358b7ce2b83b44"
+    "bytes": 26568,
+    "sha256": "ce2067012f18b040f4717df21bc5aa959cdf2eb48fedcb2deb642432061475f8"
   },
   {
     "project": "house-price",
@@ -24,8 +24,8 @@
     "project": "customer-segmentation",
     "source_dir": "customer-segmentation",
     "source_files": 10,
-    "bytes": 14359,
-    "sha256": "8ab1043d329bc8b6219605e2d456063bac4a5d6db3242bde667810cfd618bac8"
+    "bytes": 14774,
+    "sha256": "8a2844a0d0630f3514246809c4d9e12e16d4f1884e60c5ddf9b381c3b8c06a34"
   },
   {
     "project": "retail-forecasting",
