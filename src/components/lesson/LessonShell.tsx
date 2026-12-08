@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { LessonHeader } from './LessonHeader';
 import { useProgress } from '../../context/ProgressContext';
+import { curriculum } from '../../data/curriculum';
 
 type TocItem = {
   id: string;
@@ -397,8 +398,14 @@ export function LessonShell({
   const [copied, setCopied] = useState(false);
   const [tocSheetOpen, setTocSheetOpen] = useState(false);
 
-  const { isCompleted, toggleCompleted } = useProgress();
+  const { isCompleted, toggleCompleted, getCategoryProgress } = useProgress();
   const completed = isCompleted(topicId);
+  const orderedLessons = curriculum.flatMap(item => item.subtopics);
+  const lessonIndex = orderedLessons.findIndex(item => item.id === topicId);
+  const currentModule = curriculum.find(item => item.subtopics.some(topic => topic.id === topicId));
+  const moduleIndex = currentModule?.subtopics.findIndex(item => item.id === topicId) ?? -1;
+  const moduleProgress = currentModule ? getCategoryProgress(currentModule.id) : null;
+  const nextInCurriculum = lessonIndex >= 0 ? orderedLessons[lessonIndex + 1] : undefined;
 
   const handleCopyLink = async () => {
     try {
@@ -545,6 +552,41 @@ export function LessonShell({
               topicId={topicId}
               difficulty={difficulty}
             />
+
+            {currentModule && moduleProgress && lessonIndex >= 0 && (
+              <nav aria-label="Your learning position" data-nosnippet="" className="mb-6 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-violet-900">Lesson {lessonIndex + 1} of {orderedLessons.length}</span>
+                  <Link to="/curriculum" className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-violet-800 hover:underline">
+                    Full curriculum <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+                <p className="mt-1 text-sm font-semibold text-slate-800">{currentModule.title} · Lesson {moduleIndex + 1} of {currentModule.subtopics.length}</p>
+                <p className="mt-2 text-xs text-slate-600">{moduleProgress.completed} of {moduleProgress.total} lessons marked complete in this module</p>
+                <progress className="mt-2 h-2 w-full accent-violet-700" max={moduleProgress.total} value={moduleProgress.completed} aria-label="Module completion" />
+                <details key={currentModule.id} className="mt-3 rounded-xl border border-violet-100 bg-white">
+                  <summary className="cursor-pointer rounded-xl p-3 text-sm font-bold text-violet-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700">View all lessons in this module</summary>
+                  <ol className="space-y-1 px-3 pb-3">
+                    {currentModule.subtopics.map((item, index) => (
+                      <li key={item.id}>
+                        <Link to={`/learn/${item.id}`} aria-current={item.id === topicId ? 'page' : undefined}
+                          className={`flex min-h-10 items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-violet-100 ${item.id === topicId ? 'bg-violet-100 font-bold text-violet-900' : 'text-slate-800'}`}>
+                          <span className="shrink-0 text-xs">{index + 1}.</span>
+                          <span className="flex-1">{item.title}</span>
+                          {item.id === topicId && <span className="text-xs font-semibold text-violet-800">Current</span>}
+                          {isCompleted(item.id) && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-label="Completed" />}
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+                {nextInCurriculum ? (
+                  <Link to={`/learn/${nextInCurriculum.id}`} className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-violet-800 hover:underline">
+                    Next in curriculum: {nextInCurriculum.title} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                ) : <p className="mt-3 text-sm text-slate-700">This is the final lesson in the curriculum.</p>}
+              </nav>
+            )}
 
             {showToc ? (
               <div data-nosnippet="">
