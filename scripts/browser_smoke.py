@@ -359,6 +359,11 @@ def main() -> None:
                         ("roc-auc", "AUC Score: 0.998", True),
                         ("train-test-split", "Test accuracy: 0.967", False),
                         ("pca", "Cumulative explained variance: 0.9581", True),
+                        ("ridge-regression", "Ridge Regression Weights:  [2.7  1.14 6.85]", False),
+                        ("lasso-regression", "Coefficients: [7.578", False),
+                        ("polynomial-regression", "Polynomial Regression Prediction: [88.20]", True),
+                        ("naive-bayes", "Accuracy: 100.00%", False),
+                        ("svm", "Test accuracy: 98.25%", False),
                     ]:
                         check_python_pilot(driver, slug, expected, plot)
             finally:

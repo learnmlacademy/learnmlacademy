@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   XAxis,
@@ -1426,6 +1427,59 @@ print(f"Linear Regression Prediction: [{linear_prediction[0]:.2f}]")
 print(f"Polynomial Regression Prediction: [{poly_prediction[0]:.2f}]")`}</code>
             </pre>
           </div>
+          <PythonCodeRunner code={`import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+
+# 1. Create Dataset
+data = {
+    'Study_Hours': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Exam_Score': [45, 50, 54, 60, 68, 78, 85, 91, 96, 98]
+}
+
+df = pd.DataFrame(data)
+
+# 2. Features and Target
+X = df[['Study_Hours']].values
+y = df['Exam_Score'].values
+
+# 3. Linear Regression Model Training
+linear_model = LinearRegression()
+linear_model.fit(X, y)
+
+# 4. Polynomial Feature Expansion & Model Training
+poly_features = PolynomialFeatures(degree=3, include_bias=False)
+X_poly = poly_features.fit_transform(X)
+
+poly_model = LinearRegression()
+poly_model.fit(X_poly, y)
+
+# 5. Linear Regression Plot
+plt.scatter(X, y, color='blue')
+plt.plot(X, linear_model.predict(X), color='red')
+plt.title('Linear Regression Model')
+plt.xlabel('Study Hours')
+plt.ylabel('Exam Score')
+plt.show()
+
+# 6. Polynomial Regression Plot
+plt.scatter(X, y, color='blue')
+plt.plot(X, poly_model.predict(poly_features.transform(X)), color='red')
+plt.title('Polynomial Regression Model')
+plt.xlabel('Study Hours')
+plt.ylabel('Exam Score')
+plt.show()
+
+# 7. Make Predictions
+new_value = np.array([[7.5]])
+linear_prediction = linear_model.predict(new_value)
+poly_prediction = poly_model.predict(poly_features.transform(new_value))
+
+print(f"Linear Regression Prediction: [{linear_prediction[0]:.2f}]")
+print(f"Polynomial Regression Prediction: [{poly_prediction[0]:.2f}]")`} packages={["numpy","pandas","scikit-learn","matplotlib"]} title="Run the polynomial regression example" showCode={false} />
         </div>
       </div>
 
