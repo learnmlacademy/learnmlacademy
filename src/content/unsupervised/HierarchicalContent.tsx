@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { 
   Target, Layers, Activity, Code, ShieldCheck, Check, X as CloseIcon, 
@@ -761,6 +762,48 @@ plt.title("Agglomerative Clustering Output")
 plt.show()`}</code>
           </pre>
         </div>
+          <PythonCodeRunner code={`# Step 1 — Import Libraries
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.cluster.hierarchy import dendrogram, linkage
+from sklearn.datasets import make_blobs
+from sklearn.cluster import AgglomerativeClustering
+from sklearn.metrics import silhouette_score
+
+# Step 2 — Create a reproducible teaching dataset
+X, _ = make_blobs(
+    n_samples=120,
+    centers=3,
+    cluster_std=0.70,
+    random_state=42
+)
+
+# ==========================================
+# APPROACH 1: Build and plot the hierarchy
+# ==========================================
+linked = linkage(X, method='ward')
+
+plt.figure(figsize=(10, 6))
+dendrogram(linked)
+plt.title("Dendrogram using Ward Linkage")
+plt.ylabel("Linkage distance")
+plt.show()
+
+# ==========================================
+# APPROACH 2: Cut the hierarchy into 3 groups
+# ==========================================
+model = AgglomerativeClustering(
+    n_clusters=3,
+    linkage='ward'
+)
+labels = model.fit_predict(X)
+
+print("Cluster sizes:", np.bincount(labels))
+print("Silhouette score:", round(silhouette_score(X, labels), 3))
+
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap='viridis')
+plt.title("Agglomerative Clustering Output")
+plt.show()`} packages={["numpy","scikit-learn","matplotlib"]} title="Run hierarchical clustering and its dendrogram" showCode={false} />
         <div className="p-6 bg-slate-50 text-slate-700 border-b border-slate-200 text-lg">
           <p className="mb-3"><strong>Understanding the Code:</strong> SciPy's <code>linkage</code> builds the hierarchy used by <code>dendrogram</code>. Scikit-learn's <code>AgglomerativeClustering</code> then returns a flat set of cluster labels for the selected number of groups.</p>
           <div className="bg-slate-900 text-slate-100 rounded-lg p-4 font-mono text-sm">

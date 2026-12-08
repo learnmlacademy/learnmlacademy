@@ -102,6 +102,7 @@ self.onmessage = async (event) => {
       };
       for (const name of missingPackages) {
         await pyodide.runPythonAsync(warmups[name]);
+        if (name === "scikit-learn") await pyodide.runPythonAsync("import sklearn.manifold, scipy.cluster.hierarchy");
         loadedPackages.add(name);
       }
     }

@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { Lightbulb, Code } from 'lucide-react';
 
@@ -492,6 +493,47 @@ plt.scatter(X_scaled[:, 0], X_scaled[:, 1], c=labels, cmap='viridis')
 plt.title("DBSCAN on Two-Moons Data")
 plt.show()`}</code></pre>
             </div>
+          <PythonCodeRunner code={`# Step 1 — Import libraries
+import matplotlib.pyplot as plt
+import numpy as np
+
+from sklearn.cluster import DBSCAN
+from sklearn.datasets import make_moons
+from sklearn.preprocessing import StandardScaler
+
+# Step 2 — Create a curved, unlabeled-looking dataset
+# y_true is kept ONLY for evaluation later; DBSCAN never sees it.
+X, y_true = make_moons(
+    n_samples=300,
+    noise=0.05,
+    random_state=42
+)
+
+# Step 3 — Scale because DBSCAN is distance-based
+X_scaled = StandardScaler().fit_transform(X)
+
+# Step 4 — Fit DBSCAN
+db = DBSCAN(
+    eps=0.20,
+    min_samples=5
+)
+labels = db.fit_predict(X_scaled)
+
+# In Scikit-learn, label -1 means noise.
+n_clusters = len(set(labels)) - (1 if -1 in labels else 0)
+n_noise = np.sum(labels == -1)
+n_core = len(db.core_sample_indices_)
+n_border = len(X_scaled) - n_core - n_noise
+
+print("Clusters:", n_clusters)
+print("Noise points:", n_noise)
+print("Core points:", n_core)
+print("Border points:", n_border)
+
+# Step 5 — Visualize
+plt.scatter(X_scaled[:, 0], X_scaled[:, 1], c=labels, cmap='viridis')
+plt.title("DBSCAN on Two-Moons Data")
+plt.show()`} packages={["numpy","scikit-learn","matplotlib"]} title="Run DBSCAN clustering" showCode={false} />
           </div>
           <div className="bg-slate-50 border-t border-slate-200 p-4">
             <p className="font-mono text-sm mb-2 text-slate-800"><strong>Output Interpretation:</strong></p>

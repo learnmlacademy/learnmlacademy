@@ -215,6 +215,14 @@ def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot:
     assert expected in output.text, f"{slug}: {output.text}"
     if plot:
         assert output.find_elements(By.CSS_SELECTOR, 'img[src^="data:image/png;base64,"]'), "Missing matplotlib plot"
+    if slug == "hierarchical":
+        assert len(output.find_elements(By.CSS_SELECTOR, 'img[src^="data:image/png;base64,"]')) == 2
+        assert "Silhouette score: 0.892" in output.text
+    if slug == "dbscan":
+        assert "Noise points: 2" in output.text
+    if slug == "tsne":
+        assert "Original shape: (300, 64)" in output.text
+        assert "Final KL divergence:" in output.text
     if slug == "what-is-ml":
         assert "Predicted result: passed" in output.text
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", output)
@@ -350,6 +358,12 @@ def main() -> None:
                     print(f"Lesson browser QA PASS: {len(lesson_ids)} curriculum routes at 390px; title/description/canonical, rendered content, no horizontal overflow or React hydration errors.")
                 if not mobile:
                     check_parameterized_python(driver)
+                    for slug, expected in [
+                        ("hierarchical", "Cluster sizes: [40 40 40]"),
+                        ("dbscan", "Clusters: 2"),
+                        ("tsne", "t-SNE shape: (300, 2)"),
+                    ]:
+                        check_python_pilot(driver, slug, expected, True)
                 check_returning_learner_hydration(driver)
                 if not mobile:
                     for slug, expected, plot in [

@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { Lightbulb, Code, Layers, Eye, Calculator, AlertTriangle } from 'lucide-react';
 
@@ -380,6 +381,55 @@ plt.scatter(
 plt.title("t-SNE Visualization of Handwritten Digits")
 plt.show()`}</code></pre>
           </div>
+          <PythonCodeRunner code={`import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import load_digits
+from sklearn.decomposition import PCA
+from sklearn.manifold import TSNE
+from sklearn.preprocessing import StandardScaler
+
+# 1. Load data
+digits = load_digits()
+indices = np.random.default_rng(42).choice(len(digits.data), 300, replace=False)
+X = digits.data[indices]  # 300 samples, 64 features
+y = digits.target[indices]  # used only for plot colors
+
+# 2. Put numerical features on a comparable scale
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 3. Optional pre-reduction before t-SNE
+pca = PCA(n_components=40, random_state=42)
+X_reduced = pca.fit_transform(X_scaled)
+
+# 4. Build a 2D t-SNE embedding
+tsne = TSNE(
+    n_components=2,
+    perplexity=30,
+    init="pca",
+    learning_rate="auto",
+    max_iter=350,
+    random_state=42
+)
+X_tsne = tsne.fit_transform(X_reduced)
+
+print("Original shape:", X.shape)
+print("After PCA:", X_reduced.shape)
+print("t-SNE shape:", X_tsne.shape)
+print("Final KL divergence:", round(tsne.kl_divergence_, 3))
+
+# 5. Visualize
+plt.figure(figsize=(10, 8))
+plt.scatter(
+    X_tsne[:, 0],
+    X_tsne[:, 1],
+    c=y,
+    cmap="tab10",
+    s=12
+)
+plt.title("t-SNE Visualization of Handwritten Digits")
+plt.show()`} packages={["numpy","scikit-learn","matplotlib"]} title="Run a smaller t-SNE browser example" description="The full 1,797-sample example above is unchanged. This browser variant displays its own code and uses 300 reproducibly sampled digits and 350 iterations to fit the bounded runtime; the embedding and KL divergence are not directly comparable to the full example." />
         </div>
 
         <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-5 mb-8">
