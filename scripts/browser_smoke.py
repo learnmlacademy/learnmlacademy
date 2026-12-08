@@ -185,6 +185,45 @@ def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
         )
 
 
+def check_python_pilot(driver: webdriver.Chrome, scientific: bool = False) -> None:
+    """Wait for React hydration before a real click; require genuine worker output."""
+    from selenium.common.exceptions import TimeoutException
+
+    slug = "kmeans" if scientific else "what-is-ml"
+    driver.get(BASE + "/learn/" + slug)
+    ready_selector = '[data-python-runner][data-python-ready="true"]'
+    def ready_button(d):
+        runners = d.find_elements(By.CSS_SELECTOR, ready_selector)
+        if not runners:
+            return False
+        buttons = runners[0].find_elements(By.XPATH, ".//button[normalize-space()='Run Code']")
+        return buttons[0] if buttons and buttons[0].is_enabled() and buttons[0].is_displayed() else False
+
+    # Use a native click after the effect-driven readiness flag, not a click
+    # on inert prerendered HTML. Analytics consent has already been declined.
+    button = WebDriverWait(driver, 30).until(ready_button)
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
+    button.click()
+    try:
+        output = WebDriverWait(driver, 150).until(
+            lambda d: d.find_elements(By.CSS_SELECTOR, "[data-python-output]") and
+            d.find_element(By.CSS_SELECTOR, "[data-python-output]")
+        )
+    except TimeoutException as error:
+        state = driver.execute_script("return document.querySelector('[data-python-runner]')?.innerText")
+        raise AssertionError(f"{slug}: Python output missing; runner={state}; browser={driver.get_log('browser')[-10:]}") from error
+    assert not output.find_elements(By.CSS_SELECTOR, "[data-python-error]"), output.text
+    expected = "Number of clusters: 3" if scientific else "Learned decision threshold: 4.0"
+    assert expected in output.text, f"{slug}: {output.text}"
+    if scientific:
+        assert output.find_elements(By.CSS_SELECTOR, 'img[src^="data:image/png;base64,"]'), "Missing matplotlib plot"
+    else:
+        assert "Predicted result: passed" in output.text
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", output)
+    driver.save_screenshot(str(ARTIFACTS / ("python-" + slug + ".png")))
+    print(f"Actual browser Python PASS: {slug}")
+
+
 def check_starter_source_parity() -> None:
     """Verify published archives without rebuilding or modifying any protected files."""
     import hashlib
@@ -240,6 +279,11 @@ def main() -> None:
         wait_for_server()
         with urllib.request.urlopen(BASE + "/projects", timeout=15) as response:
             assert response.status == 200
+        with urllib.request.urlopen(BASE + "/python-worker.js", timeout=15) as response:
+            assert response.status == 200
+            policy = response.headers.get("Content-Security-Policy", "")
+            assert "default-src 'none'" in policy and "connect-src https://cdn.jsdelivr.net" in policy
+            assert b"PYODIDE_BASE_URL" in response.read()
         check_starter_source_parity()
         for project in PROJECTS:
             with urllib.request.urlopen(BASE + "/project-starters/" + project + ".zip", timeout=15) as response:
@@ -261,6 +305,9 @@ def main() -> None:
                         check_lesson(driver, topic_id)
                     print(f"Lesson browser QA PASS: {len(lesson_ids)} curriculum routes at 390px; title/description/canonical, rendered content, no horizontal overflow or React hydration errors.")
                 check_returning_learner_hydration(driver)
+                if not mobile:
+                    check_python_pilot(driver)
+                    check_python_pilot(driver, scientific=True)
             finally:
                 driver.quit()
         print("BROWSER QA PASS: all 12 project handbooks at desktop/mobile, all 167 lesson routes at mobile, ZIPs, progress UI, metadata and no horizontal overflow/hydration errors.")

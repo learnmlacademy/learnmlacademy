@@ -8,7 +8,21 @@ const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'python-worker-preview-policy',
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url?.split('?')[0] === '/python-worker.js') {
+            res.setHeader('Content-Security-Policy', "default-src 'none'; script-src https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'");
+          }
+          next();
+        });
+      },
+    },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(configDir, '.'),
