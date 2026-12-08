@@ -1,0 +1,64 @@
+name: Modern AI browser Python execution
+
+on:
+  pull_request:
+    paths:
+      - "src/content/modernai/**"
+      - "src/components/interactive/PythonCodeRunner.tsx"
+      - "src/hooks/usePyodideWorker.ts"
+      - "public/python-worker.js"
+      - "scripts/browser_modern_ai.py"
+      - "scripts/browser_smoke.py"
+      - "vite.config.ts"
+      - "vercel.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/modern-ai-browser-python.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/content/modernai/**"
+      - "src/components/interactive/PythonCodeRunner.tsx"
+      - "src/hooks/usePyodideWorker.ts"
+      - "public/python-worker.js"
+      - "scripts/browser_modern_ai.py"
+      - ".github/workflows/modern-ai-browser-python.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modern-ai-python-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-labs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and verify complete site
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+      - name: Install Chrome test client
+        run: python -m pip install selenium==4.36.0
+      - name: Execute every browser-enabled Modern AI lab
+        run: python scripts/browser_modern_ai.py
+      - name: Retain genuine Chrome evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-ai-browser-python-evidence
+          path: browser-quality-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
