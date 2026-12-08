@@ -255,6 +255,11 @@ export function XGBoostContent() {
           <div className="bg-white border rounded p-4 text-center font-serif text-xl text-indigo-800">w* = -G / (H + λ)</div>
           <p><strong>Example:</strong> if <code>G = -6</code>, <code>H = 4</code>, and <code>λ = 2</code>:</p>
           <div className="font-mono bg-white border p-3 rounded">w* = -(-6) / (4 + 2) = 6 / 6 = 1</div>
+          <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+            <h4 className="font-bold text-indigo-900 mb-2">Worked split-gain example</h4>
+            <p>For a proposed split, let G-left = −6, H-left = 4, G-right = 2 and H-right = 2. Then G-parent = −4 and H-parent = 6. Set L2 penalty λ = 2, L1 penalty = 0 and split penalty γ = 0.5. The textbook gain is one half of [G-left² / (H-left + λ) + G-right² / (H-right + λ) − G-parent² / (H-parent + λ)] minus γ.</p>
+            <p>Substituting gives 0.5 × [36 / 6 + 4 / 4 − 16 / 8] − 0.5 = 0.5 × (6 + 1 − 2) − 0.5 = 2.0. This positive gain favors the split under these assumptions, provided other constraints such as minimum child weight and tree depth permit it. The formula is for the stated simplified second-order objective; implementation-specific score conventions may differ.</p>
+          </div>
           <p className="mb-0">
             If the learning rate is <code>0.1</code>, this tree's contribution is then shrunk before being added to the ensemble. This is more precise than saying XGBoost always “fits raw residuals.”
           </p>
