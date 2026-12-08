@@ -75,7 +75,12 @@ export const RunnableCodeBlock: React.FC<RunnableCodeBlockProps> = ({
         if (literal === null) throw new Error('Invalid Python parameter value');
         const assignment = new RegExp('^(' + key + '[ \\t]*=[ \\t]*)([^\\r\\n#]+)([ \\t]*#.*)?$', 'gm');
         if (Array.from(updated.matchAll(assignment)).length !== 1) throw new Error('Expected one assignment: ' + key);
-        updated = updated.replace(assignment, (_match, prefix, _old, comment) => prefix + literal + (comment ? ' ' + comment.trimStart() : ''));
+        updated = updated.replace(assignment, (match, prefix, oldValue, comment) => {
+          const original = oldValue.trim();
+          // Keep the default authored code byte-for-byte when the literal matches.
+          if (original === literal || (typeof val === 'string' && original === "'" + val + "'")) return match;
+          return prefix + literal + (comment ? ' ' + comment.trimStart() : '');
+        });
       }
       return updated;
     }
