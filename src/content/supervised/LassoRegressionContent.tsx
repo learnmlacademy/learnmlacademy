@@ -922,6 +922,25 @@ print("Chosen alpha:", cv_model.alpha_)`}</code>
         </div>
       </div>
 
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+        <h3 className="font-bold text-indigo-900 mb-3">Tune alpha without preprocessing leakage</h3>
+        <p>The earlier fixed-alpha model correctly fits its scaler on the training split. The LassoCV illustration scales the full training split before internal cross-validation, so the scaler has already seen each internal validation fold. For a leakage-safe alpha search, place the scaler and model inside a pipeline and cross-validate that entire pipeline.</p>
+        <pre className="overflow-x-auto"><code>{`from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import mean_absolute_error
+
+search = GridSearchCV(
+    make_pipeline(StandardScaler(), Lasso(max_iter=10000)),
+    {"lasso__alpha": [0.01, 0.1, 0.5, 1.0]},
+    cv=5,
+    scoring="neg_mean_absolute_error"
+)
+search.fit(X_train, Y_train)
+print("Selected alpha:", search.best_params_["lasso__alpha"])
+print("Test MAE:", mean_absolute_error(Y_test, search.predict(X_test)))`}</code></pre>
+        <p>Use the original unscaled arrays from the assembled example. The scaler learns separate statistics inside each training fold; GridSearchCV selects alpha by validation MAE and refits on the training split. The untouched test split estimates final error. With only ten observations this is a workflow demonstration, not a reliable performance estimate.</p>
+      </div>
+
       <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 mb-10">
         <h3 className="font-bold text-lg text-slate-800 mb-3">What should you notice?</h3>
         <div className="bg-white border border-slate-200 rounded p-4 font-mono text-sm text-slate-800 mb-3">
