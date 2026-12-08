@@ -1,3 +1,5 @@
+import { GenAIWorkedLab } from "../modernai/GenAITutorialExpansion";
+import tutorials from "../modernai/genaiTutorialLabs.json";
 import { lazy, type ComponentType } from "react";
 import { GenericContent } from "../GenericContent";
 
@@ -32,7 +34,7 @@ const contentMap: Record<string, ComponentType> = {
 
 export default function LessonCategoryRegistry({ topicId, title }: RegistryProps) {
   const Content = contentMap[topicId];
-  return Content ? <Content /> : <GenericContent title={title} />;
+  return Content ? <><Content />{Object.prototype.hasOwnProperty.call(tutorials, topicId) && <GenAIWorkedLab topicId={topicId as keyof typeof tutorials} />}</> : <GenericContent title={title} />;
 }
 
 
