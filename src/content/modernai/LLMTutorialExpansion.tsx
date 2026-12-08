@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from '../../components/interactive/PythonCodeRunner';
 import { Callout } from '../../components/content/Callout';
 import { CodeBlock } from '../../components/content/CodeBlock';
 import { DataTable } from '../../components/content/DataTable';
@@ -26,6 +27,7 @@ export function LLMWorkedLab({ topicId }: { topicId: LLMTutorialTopic }) {
       <ol className="list-decimal space-y-3 pl-6">{lesson.steps.map(step=><li key={step}>{step}</li>)}</ol>
       <LLMTutorialDiagram topicId={topicId}/>
       <CodeBlock code={lesson.code} language="python" type="runnable" title="Complete Python Example" caption="Copy into a .py file and run with Python 3. No API key, model download, or third-party package is required."/>
+      {topicId === 'vector-databases' ? <p className="text-sm text-slate-600">Run this SQLite exercise in local Python for now; browser database compatibility has not been verified.</p> : <PythonCodeRunner code={lesson.code} title="Run this teaching lab in your browser" showCode={false} />}
       <CodeBlock code={lesson.output} type="output" title="Output from This Exact Program" caption="Captured by running the code with Python 3.12. These are teaching examples, not commercial-model benchmarks."/>
       <h3 className="text-xl font-bold text-[var(--lma-text-primary)]">What This Run Shows</h3>
       <ol className="list-decimal space-y-3 pl-6">{lesson.notes.map(note=><li key={note}>{note}</li>)}</ol>
