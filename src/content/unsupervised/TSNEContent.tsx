@@ -246,6 +246,11 @@ Final Visualization`}
           Gradient-based optimization repeatedly changes the low-dimensional coordinates to reduce this objective. Because the objective is non-convex, different initializations or random seeds can end at different local solutions.
         </p>
 
+        <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
+          <h4 className="font-bold text-indigo-900 mb-3">Why missing a neighbor matters</h4>
+          <p>Consider simplified normalized distributions P = (0.8, 0.2) and Q = (0.4, 0.6) over two alternatives. KL(P || Q) = 0.8 ln(2) + 0.2 ln(1/3) ≈ 0.5545 − 0.2197 = 0.3348. Individual contributions can be negative, but the full divergence is nonnegative.</p>
+          <p>If Q matches P exactly, both log ratios are ln(1) = 0 and the divergence is zero. The actual t-SNE objective uses normalized probabilities over many point pairs; this small distribution only illustrates the mismatch penalty.</p>
+        </div>
         <h3 className="text-2xl font-bold text-slate-800 mb-4">Understanding perplexity</h3>
         <p className="text-lg leading-relaxed mb-4 text-slate-800">
           Perplexity is related to the effective neighborhood size t-SNE considers. It is <strong>not</strong> simply “the number of clusters” and it does not directly tell t-SNE how many groups to create.
