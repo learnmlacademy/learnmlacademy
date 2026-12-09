@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   Code,
@@ -486,6 +487,26 @@ Selected training shape: (160, 5)
 Selected test shape: (40, 5)
 # Selected indexes are printed by the code and may vary by version.`}
       />
+      <PythonCodeRunner code={`from sklearn.datasets import make_classification
+from sklearn.feature_selection import SelectKBest, mutual_info_classif
+from sklearn.model_selection import train_test_split
+from functools import partial
+
+X, y = make_classification(
+    n_samples=200,
+    n_features=10,
+    n_informative=5,
+    random_state=42
+)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+selector = SelectKBest(score_func=partial(mutual_info_classif, random_state=42), k=5)
+X_selected = selector.fit_transform(X_train, y_train)
+X_test_selected = selector.transform(X_test)
+print("Original training shape:", X_train.shape)
+print("Selected training shape:", X_selected.shape)
+print("Selected test shape:", X_test_selected.shape)
+print("Selected columns:", selector.get_support(indices=True))`} packages={["scikit-learn"]} title="Run training-only feature selection" showCode={false} />
 
       <CodeBlock
         title="variance_threshold.py"

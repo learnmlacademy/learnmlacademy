@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { Code, AlertTriangle, BookOpen } from "lucide-react";
 
@@ -346,6 +347,15 @@ print(scaled)`}
  [0.52380952]
  [1.        ]]`}
       />
+      <PythonCodeRunner code={`from sklearn.preprocessing import MinMaxScaler
+import pandas as pd
+
+data = pd.DataFrame({'Age': [18, 25, 40, 60]})
+
+scaler = MinMaxScaler()
+scaled = scaler.fit_transform(data)
+
+print(scaled)`} packages={["pandas","scikit-learn"]} title="Run Min-Max scaling" showCode={false} />
 
       <div className="grid md:grid-cols-2 gap-4 text-sm mt-4">
         <div>

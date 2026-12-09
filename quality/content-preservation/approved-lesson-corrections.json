@@ -21,11 +21,11 @@
     },
     "/learn/feature-scaling": {
       "path": "src/content/preprocessing/FeatureScalingContent.tsx",
-      "blob": "96d1c80e6c78288fa4af83a091f4e256fc4c4dbf"
+      "blob": "77f9a2bdae832b6cc9aae57c5cf2557aeb258c88"
     },
     "/learn/feature-selection": {
       "path": "src/content/preprocessing/FeatureSelectionContent.tsx",
-      "blob": "36d61d7e8959c47eaa163c40c94d6719dfb4b5e4"
+      "blob": "af2063007007d8fc9f5433a2d6fb45b6ad9af237"
     },
     "/learn/regression-intro": {
       "path": "src/content/supervised/RegressionIntroContent.tsx",

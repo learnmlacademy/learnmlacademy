@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { AlertTriangle, Code } from "lucide-react";
 
@@ -602,6 +603,24 @@ dtype: int64
 3  30.0  61000.000000
 4  28.0  52666.666667`}
       />
+      <PythonCodeRunner code={`import pandas as pd
+import numpy as np
+
+data = {
+    'Age': [22, 25, np.nan, 30, 28],
+    'Salary': [45000, np.nan, 52000, 61000, np.nan]
+}
+
+df = pd.DataFrame(data)
+print("--- Missing Values Count ---")
+print(df.isnull().sum())
+
+# Impute Operations
+df['Age'] = df['Age'].fillna(df['Age'].median())
+df['Salary'] = df['Salary'].fillna(df['Salary'].mean())
+
+print("\\n--- Dataset After Handling Missing Values ---")
+print(df)`} packages={["pandas","numpy"]} title="Run the missing value imputation example" showCode={false} />
       <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 my-5 not-prose">
         <p className="m-0 text-sm text-slate-700">
           <strong>For a real ML project:</strong> split the data first. Calculate the
