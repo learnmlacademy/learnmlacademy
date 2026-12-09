@@ -476,6 +476,9 @@ def main() -> None:
                         ("rnn-lstm", "Time 2: hidden state = 0.551", False, 0),
                         ("rnn-lstm", "New hidden state: 0.394", False, 1),
                         ("rnn-lstm", "Update gate 0.75: hidden state = 0.50", False, 2),
+                        ("attention-transformers-deep-learning", "Context vector: [7.358, 3.981]", False, 0),
+                        ("transformers-deep-learning", "Future weights zero: True", False, 0),
+                        ("transformers-deep-learning", "Features per head: 32", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
