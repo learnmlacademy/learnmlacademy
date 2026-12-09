@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function VisionTasksFigure() {
@@ -74,6 +75,68 @@ export function DetectionSegmentationContent() {
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Grad-CAM Explains a Class Score With a Coarse Heatmap</h2><p className="text-lg leading-relaxed">A classifier gives a label but no box. <strong>Grad-CAM</strong> uses gradients of one selected class score with respect to a convolutional feature tensor. It averages those gradients to assign one importance weight to each feature channel, combines the channel maps, and applies ReLU so positive support remains.</p><GradCamFigure /><div className="not-prose rounded-2xl bg-slate-950 p-5 text-white md:p-6"><p className="text-xs font-extrabold uppercase tracking-[0.15em] text-cyan-300">Grad-CAM for class c</p><p className="mt-2 overflow-x-auto whitespace-nowrap font-mono text-lg font-bold">α<sub>k</sub><sup>c</sup> = (1/Z) Σ<sub>i,j</sub> ∂y<sup>c</sup>/∂A<sub>i,j</sub><sup>k</sup> &nbsp;&nbsp; L<sup>c</sup> = ReLU(Σ<sub>k</sub> α<sub>k</sub><sup>c</sup>A<sup>k</sup>)</p><p className="mt-3 text-sm leading-relaxed text-slate-200"><strong>A<sup>k</sup></strong> is feature map k produced by the model, <strong>y<sup>c</sup></strong> is the selected class logit, <strong>Z</strong> is the calculated number of spatial cells, and α is that map&apos;s average sensitivity for class c. Division by Z turns a sum over locations into an average so channel weights remain comparable across the map.</p></div><div className="not-prose mt-5 rounded-2xl border border-violet-200 bg-violet-50 p-5 md:p-6"><h3 className="text-xl font-bold text-violet-950">Two 2 × 2 feature maps</h3><p className="mt-2 text-slate-700">We manually choose the two small feature maps so every cell is visible. Backpropagation would calculate four class-score gradients per map; averaging those four gradients produces α₁=0.5 and α₂=−0.25 for this teaching example.</p><p className="mt-3 overflow-x-auto font-mono text-sm leading-8 text-slate-800">A₁=[[1,2],[0,1]], A₂=[[0,1],[2,1]]<br />weight and add matching cells: 0.5A₁−0.25A₂<br />= [[0.50,0.75],[−0.50,0.25]]<br />keep positive support with ReLU: <strong>Lᶜ=[[0.50,0.75],[0,0.25]]</strong></p><p className="mt-3 text-sm leading-relaxed text-slate-700"><strong>Interpretation:</strong> the top-right cell provides the strongest positive support for class c in this coarse map. A negative combined cell becomes zero; Grad-CAM is showing supporting evidence, not a pixel-accurate object mask.</p></div></section>
 
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Evaluate the Whole Detection System</h2><p className="text-lg leading-relaxed">Detection evaluation must match predicted boxes to ground truth at an IoU threshold. <strong>Precision</strong> asks how many reported detections were correct; <strong>recall</strong> asks how many labelled objects were found. Varying the confidence threshold creates a precision–recall curve. <strong>Average Precision (AP)</strong> summarizes that curve for a class under a specified evaluation protocol; <strong>mAP</strong> averages AP across classes and sometimes across multiple IoU thresholds.</p><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[950px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Failure</th><th className="p-3 text-left">What it changes</th><th className="p-3 text-left">What to inspect</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{[["Correct class, poor box","IoU and localization AP fall","Box annotation consistency; small-object resolution; regression loss"],["Many duplicate boxes","Precision falls","NMS threshold, class-aware suppression and score calibration"],["Missed small objects","Recall and small-object AP fall","Input resolution, feature pyramid, label quality and cropping"],["Good masks, rough boundaries","Boundary quality weak despite acceptable region IoU","Annotation resolution, decoder detail, loss and post-processing"],["Grad-CAM highlights background","Possible shortcut learning","Background diversity, occlusion tests and counterfactual data—not heatmap alone"]].map(([failure, effect, inspect]) => <tr key={failure}><td className="p-3 font-bold text-slate-900">{failure}</td><td className="p-3 text-rose-800">{effect}</td><td className="p-3 text-indigo-800">{inspect}</td></tr>)}</tbody></table></div></section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run detection and segmentation calculations in Python</h2>
+        <PythonCodeRunner title="Calculate bounding box IoU" description="Reproduce the lesson's box coordinates using continuous-coordinate areas. Nonoverlapping boxes have zero intersection; touching edges have zero area." code={`def area(box):
+    x1,y1,x2,y2 = box
+    return max(0,x2-x1)*max(0,y2-y1)
+
+def iou(a,b):
+    overlap = (max(a[0],b[0]),max(a[1],b[1]),
+               min(a[2],b[2]),min(a[3],b[3]))
+    intersection = area(overlap)
+    union = area(a)+area(b)-intersection
+    return intersection,union,intersection/union if union else 0.0
+
+a = (10,10,50,50)
+b = (30,20,70,60)
+intersection,union,score = iou(a,b)
+print("Intersection:", intersection)
+print("Union:", union)
+print(f"Box IoU: {score:.3f}")
+print("Matches at IoU 0.5:", score >= 0.5)`} />
+        <PythonCodeRunner title="Remove duplicate boxes using class-aware NMS" description="Use illustrative scored detections. Sort by confidence, keep the best remaining detection and suppress overlapping lower-scoring candidates of the same class. The threshold is chosen for demonstration." code={`def iou(a,b):
+    w = max(0,min(a[2],b[2])-max(a[0],b[0]))
+    h = max(0,min(a[3],b[3])-max(a[1],b[1]))
+    intersection = w*h
+    union = (a[2]-a[0])*(a[3]-a[1]) + (b[2]-b[0])*(b[3]-b[1])-intersection
+    return intersection/union if union else 0.0
+
+# id, class, confidence, box
+detections = [
+    ("A","car",0.95,(10,10,50,50)),
+    ("B","car",0.80,(12,12,52,52)),
+    ("C","car",0.75,(80,80,120,120)),
+    ("D","truck",0.70,(12,12,52,52)),
+]
+kept = []
+for candidate in sorted(detections,key=lambda d:d[2],reverse=True):
+    if any(candidate[1]==k[1] and iou(candidate[3],k[3])>0.5 for k in kept):
+        print("Suppressed:",candidate[0])
+    else:
+        kept.append(candidate)
+print("Kept IDs:",[d[0] for d in kept])`} />
+        <PythonCodeRunner title="Evaluate a binary segmentation mask" description="Build actual binary masks reproducing 60 correctly marked pixels, 20 missed pixels and 10 extra pixels. Calculate the confusion counts directly from the masks before calculating IoU and Dice." code={`truth = [1]*80 + [0]*20
+prediction = [1]*60 + [0]*20 + [1]*10 + [0]*10
+tp = sum(a==1 and b==1 for a,b in zip(truth,prediction))
+fp = sum(a==0 and b==1 for a,b in zip(truth,prediction))
+fn = sum(a==1 and b==0 for a,b in zip(truth,prediction))
+tn = sum(a==0 and b==0 for a,b in zip(truth,prediction))
+print(f"TP={tp}, FP={fp}, FN={fn}, TN={tn}")
+print(f"Pixel IoU: {tp/(tp+fp+fn):.3f}")
+print(f"Dice: {2*tp/(2*tp+fp+fn):.3f}")`} />
+        <PythonCodeRunner title="Compute a toy Grad-CAM heatmap" description="Use the exact feature maps and illustrative gradient averages in the lesson. This reproduces the weighted sum and ReLU, not backpropagation through a real classifier." code={`a1 = [[1,2],[0,1]]
+a2 = [[0,1],[2,1]]
+grad1 = [[0.5,0.5],[0.5,0.5]]
+grad2 = [[-0.25,-0.25],[-0.25,-0.25]]
+alpha1 = sum(map(sum,grad1))/4
+alpha2 = sum(map(sum,grad2))/4
+heatmap = [[max(0.0,alpha1*a1[i][j]+alpha2*a2[i][j])
+            for j in range(2)] for i in range(2)]
+print("Channel weights:",alpha1,alpha2)
+print("Grad-CAM:",heatmap)`} />
+      </section>
 
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Run a Pretrained Detector Before Training One</h2><p className="text-lg leading-relaxed">This PyTorch example loads both pretrained weights and their matching preprocessing. A detector expects a list of C × H × W image tensors and returns one dictionary per image.</p><div className="not-prose overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="bg-slate-800 px-4 py-2 font-mono text-xs text-slate-300">detect.py</div><pre className="overflow-x-auto bg-[#1e1e1e] p-5 font-mono text-sm leading-relaxed text-[#d4d4d4]">{`import torch
 from torchvision.io import decode_image
