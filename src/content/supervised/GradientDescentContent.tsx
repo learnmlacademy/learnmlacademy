@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, ScatterChart, Scatter, LabelList, Cell, ZAxis, BarChart, Bar, Legend, ComposedChart, Line, LineChart } from 'recharts';
 import { Target, TrendingUp, AlertTriangle, Lightbulb, BookOpen, Calculator, Code, Layers, ArrowRight, ArrowDown } from 'lucide-react';
@@ -954,6 +955,25 @@ print(f"Stuck at local min x = {x_stuck:.2f}")  # Output: ~1.00
 for _ in range(epochs): x_good = x_good - lr * gradient(x_good)
 print(f"Reached global min x = {x_good:.2f}")  # Output: ~-1.30`}</code></pre>
             </div>
+            <PythonCodeRunner title="Run gradient descent from two starting points" description="The actual two minima are approximately x = 1.13 and x = -1.30; the positive minimum is not the global minimum." code={`import numpy as np
+
+# Loss function: y = x^4 - 3x^2 + x 
+# It has two valleys: one lower (global) and one higher (local).
+def gradient(x):
+    return 4*(x**3) - 6*x + 1
+
+x_stuck = 1.5      # Starting near local min
+x_good = -2.0      # Starting near global min
+lr = 0.05
+epochs = 20
+
+# Doing GD from x_stuck
+for _ in range(epochs): x_stuck = x_stuck - lr * gradient(x_stuck)
+print(f"Stuck at local min x = {x_stuck:.2f}")  # Output: ~1.00
+
+# Doing GD from x_good
+for _ in range(epochs): x_good = x_good - lr * gradient(x_good)
+print(f"Reached global min x = {x_good:.2f}")  # Output: ~-1.30`} packages={["numpy"]} showCode={false} />
           </div>
         </div>
 
@@ -992,6 +1012,20 @@ for _ in range(5):
 # Output shows gradient getting infinitely small.
 # GD takes forever to cross x=0. Advanced optimizers like Momentum fix this.`}</code></pre>
             </div>
+            <PythonCodeRunner title="Run the stationary-point example" description="The function x³ has a stationary inflection at zero; these iterations approach zero from the positive side. Momentum can help in some flat regions but does not guarantee escape." code={`# Loss function y = x^3. Saddle point is at x = 0
+def gradient(x): return 3*(x**2)
+
+x = 0.5
+lr = 0.1
+
+print(f"Start: {x:.2f}")
+for _ in range(5):
+    grad = gradient(x)
+    x = x - lr * grad
+    print(f"Step: {x:.4f}, Grad: {grad:.4f}")
+    
+# Output shows gradient getting infinitely small.
+# GD takes forever to cross x=0. Advanced optimizers like Momentum fix this.`} packages={[]} showCode={false} />
           </div>
         </div>
 
@@ -1023,6 +1057,18 @@ for i, deriv in enumerate(layer_gradients):
 # Fix: Use ReLU activation instead of Sigmoid.
 `}</code></pre>
             </div>
+            <PythonCodeRunner title="Calculate vanishing gradients" description="The gradient remains nonzero in this example, but becomes very small. ReLU can mitigate sigmoid saturation; it is not a guaranteed cure." code={`# Deep network simulation backpropagating a Sigmoid derivative
+# Sigmoid derivative maxes at 0.25
+layer_gradients = [0.25, 0.25, 0.25, 0.25, 0.25] 
+
+gradient = 1.0 # Error at end
+for i, deriv in enumerate(layer_gradients):
+    gradient = gradient * deriv
+    print(f"Layer {5-i} Gradient: {gradient:.5f}")
+
+# Reaches 0.00097 at Layer 1. The first layer will not update its weights!
+# Fix: Use ReLU activation instead of Sigmoid.
+`} packages={[]} showCode={false} />
           </div>
         </div>
 
@@ -1052,6 +1098,24 @@ try:
 except OverflowError:
     print("Gradient Exploded to Infinity!")`}</code></pre>
             </div>
+            <PythonCodeRunner title="Calculate exploding gradients and clipping" description="This toy example clips a positive scalar. Real gradient clipping may limit the norm of a whole gradient vector." code={`# Weights > 1 multiplied over 10 layers (e.g. RNNs)
+layer_weights = [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+
+gradient = 1.0
+import math
+
+try:
+    for i, w in enumerate(layer_weights):
+        gradient = gradient * w
+        print(f"Layer {i+1} Gradient: {gradient:.2f}")
+    # Gradient quickly blows up to ~57.66
+    
+    # Fix: Gradient Clipping
+    # Prevent gradient from exceeding 5.0
+    gradient = min(gradient, 5.0) 
+    print(f"Clipped Gradient safe: {gradient}")
+except OverflowError:
+    print("Gradient Exploded to Infinity!")`} packages={[]} showCode={false} />
           </div>
         </div>
       </div>
@@ -1086,6 +1150,7 @@ except OverflowError:
 
       <p className="text-xl font-bold text-slate-800 mb-4 mt-8">Python Implementation Example</p>
       <RunnableCodeBlock
+        executionPackages={["numpy"]}
         title="Interactive: From-Scratch Gradient Descent Loop"
         description="Tune the learning rate (step size) and training epochs to observe the weight updates and loss minimization."
         defaultCode={`import numpy as np
