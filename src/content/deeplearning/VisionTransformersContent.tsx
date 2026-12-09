@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function PatchSequenceFigure() {
@@ -88,6 +89,48 @@ export function VisionTransformersContent() {
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Smaller Patches Preserve Detail but Make Attention Expensive</h2><p className="text-lg leading-relaxed">Standard global self-attention compares every token with every token, creating an N × N score matrix per head. Halving patch width gives four times as many 2D patches and roughly sixteen times as many token-pair scores.</p><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[760px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Patch size on 224×224</th><th className="p-3 text-left">Patch tokens N</th><th className="p-3 text-left">Attention score pairs N²</th><th className="p-3 text-left">Trade-off</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{[["32×32","49","2,401","Cheaper, but coarse patches can hide small details"],["16×16","196","38,416","Common balance for standard ViT"],["8×8","784","614,656","More local detail, much larger global-attention matrix"]].map(([p,n,n2,t])=><tr key={p}><td className="p-3 font-bold text-indigo-800">{p}</td><td className="p-3 font-mono">{n}</td><td className="p-3 font-mono">{n2}</td><td className="p-3 text-slate-700">{t}</td></tr>)}</tbody></table></div><p className="mt-4 text-sm leading-relaxed text-slate-600">The table omits [CLS], batch, head and embedding dimensions, but accurately shows the quadratic token relationship. Hierarchical/windowed designs such as Swin restrict attention regions to reduce cost for high-resolution vision.</p></section>
 
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">CNN and ViT Encode Different Starting Assumptions</h2><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[940px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Question</th><th className="p-3 text-left">Typical CNN</th><th className="p-3 text-left">Plain ViT</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{comparisonRows.map(([q,cnn,vit])=><tr key={q} className="align-top"><td className="p-3 font-bold text-slate-900">{q}</td><td className="p-3 text-blue-800">{cnn}</td><td className="p-3 text-violet-800">{vit}</td></tr>)}</tbody></table></div><p className="mt-5 text-lg leading-relaxed">“ViT sees globally” does not mean it automatically understands every long-range relationship, and “CNN is local” does not mean later CNN layers cannot represent global context. Architecture, scale, pretraining, augmentation and optimization all matter. For a modest dataset, comparing pretrained models is more useful than repeating universal claims.</p></section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the Vision Transformer mathematics</h2>
+        <PythonCodeRunner title="Turn an image into patch embeddings" description="Extract nonoverlapping 2 by 2 patches from a toy grayscale image, flatten each patch, and multiply by a manually supplied projection matrix. Prepend a toy class token and add illustrative position embeddings. No pretrained model is loaded." code={`import numpy as np
+
+image = np.arange(1,17).reshape(4,4)
+p = 2
+patches = np.array([image[r:r+p,c:c+p].flatten()
+                    for r in range(0,4,p)
+                    for c in range(0,4,p)])
+print("First patch:", patches[0].tolist())
+print("Flattened patches:", patches.tolist())
+W = np.array([[1.,0.],[0.,1.],[1.,0.],[0.,1.]])/2
+embeddings = patches @ W
+cls = np.array([[0.,0.]])
+tokens = np.vstack([cls,embeddings])
+positions = np.arange(len(tokens)).reshape(-1,1)*np.array([[0.1,0.2]])
+tokens += positions
+print("Patch embeddings:", embeddings.tolist())
+print("Token sequence shape:", tokens.shape)
+print("First image token with position:", tokens[1].round(2).tolist())`} packages={["numpy"]} />
+        <PythonCodeRunner title="Calculate attention between three image patches" description="Reproduce the existing worked example using full precision until display. Query, key and value vectors are supplied rather than learned." code={`from math import sqrt, exp
+
+q = [1,0]
+keys = [[1,0],[0,1],[1,1]]
+values = [[2,0],[0,2],[1,1]]
+scores = [sum(a*b for a,b in zip(q,k))/sqrt(len(q)) for k in keys]
+e = [exp(s-max(scores)) for s in scores]
+weights = [v/sum(e) for v in e]
+context = [sum(w*v[j] for w,v in zip(weights,values))
+           for j in range(len(values[0]))]
+print("Attention weights:", [round(w,3) for w in weights])
+print("Context:", [round(v,3) for v in context])
+print(f"Weight sum: {sum(weights):.3f}")`} packages={[]} />
+        <PythonCodeRunner title="Compare patch size and global attention cost" description="Calculate the 224 by 224 image examples. Patch-only score counts match the lesson table; a separate column includes one class token. These counts are not complete memory or runtime estimates." code={`height = width = 224
+for p in [32,16,8]:
+    n = (height//p)*(width//p)
+    print(f"Patch {p}: {n} patches, {n*n} scores, {n+1} tokens with CLS")
+    print("Scores including CLS:", (n+1)**2)
+print("RGB patch values at P=16:",16*16*3)
+print("ViT-Base head width:",768//12)`} packages={[]} />
+      </section>
 
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Use the Preprocessing Bundled With Pretrained Weights</h2><p className="text-lg leading-relaxed">A pretrained ViT expects the resolution, scaling and normalization used during its training. Torchvision weight objects provide matching transforms and class metadata, reducing silent preprocessing mismatch.</p><div className="not-prose overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="bg-slate-800 px-4 py-2 font-mono text-xs text-slate-300">vit_inference_and_finetuning.py</div><pre className="overflow-x-auto bg-[#1e1e1e] p-5 font-mono text-sm leading-relaxed text-[#d4d4d4]">{`import torch
 from torch import nn
