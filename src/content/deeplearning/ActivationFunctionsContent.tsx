@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 type GraphKind = "step" | "sigmoid" | "tanh" | "relu" | "leaky" | "linear" | "elu" | "selu" | "softplus" | "gelu" | "silu";
@@ -648,6 +649,48 @@ stable_scores = scores - scores.max()
 softmax = np.exp(stable_scores) / np.exp(stable_scores).sum()
 print("Softmax:   ", np.round(softmax, 3))
 # [0.659 0.242 0.099]`}</pre>
+          <PythonCodeRunner title="Compare activation function outputs" code={`import numpy as np
+
+x = np.array([-3.0, -1.0, 0.0, 1.0, 3.0])
+
+step = (x >= 0).astype(int)
+sigmoid = 1 / (1 + np.exp(-x))
+tanh = np.tanh(x)
+relu = np.maximum(0, x)
+leaky_relu = np.where(x > 0, x, 0.01 * x)
+linear = x
+elu = np.where(x > 0, x, np.exp(x) - 1)
+
+# SELU's standard constants
+selu_alpha, selu_scale = 1.67326324, 1.05070098
+selu = selu_scale * np.where(
+    x > 0, x, selu_alpha * (np.exp(x) - 1)
+)
+
+softplus = np.logaddexp(0, x)  # stable log(1 + exp(x))
+gelu = 0.5 * x * (
+    1 + np.tanh(np.sqrt(2 / np.pi) * (x + 0.044715 * x**3))
+)
+silu = x * sigmoid
+
+print("Step:      ", step)
+print("Sigmoid:   ", np.round(sigmoid, 3))
+print("Tanh:      ", np.round(tanh, 3))
+print("ReLU:      ", relu)
+print("Leaky ReLU:", leaky_relu)
+print("Linear:    ", linear)
+print("ELU:       ", np.round(elu, 3))
+print("SELU:      ", np.round(selu, 3))
+print("Softplus:  ", np.round(softplus, 3))
+print("GELU:      ", np.round(gelu, 3))
+print("SiLU:      ", np.round(silu, 3))
+
+# Softmax works on a group of class scores.
+scores = np.array([2.0, 1.0, 0.1])
+stable_scores = scores - scores.max()
+softmax = np.exp(stable_scores) / np.exp(stable_scores).sum()
+print("Softmax:   ", np.round(softmax, 3))
+# [0.659 0.242 0.099]`} packages={["numpy"]} showCode={false} />
         </div>
 
         <h3 className="text-xl font-bold text-slate-900 mt-7 mb-3">Using them in Keras</h3>
