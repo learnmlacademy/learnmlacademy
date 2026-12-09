@@ -491,6 +491,10 @@ def main() -> None:
                         ("state-space-models", "State=0.6500, output=0.7500", False, 0),
                         ("state-space-models", "Outputs agree: True", False, 1),
                         ("state-space-models", "Final selected state: 1.055", False, 2),
+                        ("object-detection", "Box IoU: 0.231", False, 0),
+                        ("object-detection", "Kept IDs: [\'A\', \'C\', \'D\']", False, 1),
+                        ("object-detection", "Dice: 0.800", False, 2),
+                        ("object-detection", "Grad-CAM: [[0.5, 0.75], [0.0, 0.25]]", False, 3),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
