@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 
 export function MultiArmedBanditsContent() {
@@ -266,6 +267,79 @@ print(f"% rounds on best arm: {(choices == np.argmax(true_probs)).mean()*100:.1f
 # Output:
 # Agent identified best arm: Arm 2
 # % rounds on best arm: 88.9%`}</pre>
+        <p className="px-5 py-3 text-sm text-slate-700 bg-amber-50">Accuracy note: the earlier commented sample output is illustrative and differs from the seeded execution. With NumPy's legacy seeded generator, this code returns 673 rewards, identifies Arm 2 and selects it on 89.3% of rounds. Actual results below come from execution.</p>
+        <PythonCodeRunner title="Run epsilon-greedy exploration and exploitation" code={`import numpy as np
+
+# ── Setup: 5 arms with unknown true reward probabilities ──
+np.random.seed(42)
+n_arms     = 5
+true_probs = [0.1, 0.4, 0.7, 0.3, 0.55]  # true win rates (unknown to agent)
+# Arm 3 (index 2) is the best with 70% win rate
+
+# ── ε-Greedy Agent ────────────────────────────────────────
+class EpsilonGreedy:
+    def __init__(self, n_arms, epsilon=0.1):
+        self.n_arms  = n_arms
+        self.epsilon = epsilon         # exploration rate
+        self.counts  = np.zeros(n_arms)  # how many times each arm was pulled
+        self.values  = np.zeros(n_arms)  # estimated average reward per arm
+
+    def select_arm(self):
+        if np.random.random() < self.epsilon:
+            return np.random.randint(self.n_arms)  # explore: random arm
+        else:
+            return np.argmax(self.values)           # exploit: best known arm
+
+    def update(self, arm, reward):
+        self.counts[arm] += 1
+        n = self.counts[arm]
+        # Incremental mean update: new_mean = old_mean + (reward - old_mean) / n
+        self.values[arm] += (reward - self.values[arm]) / n
+
+# ── Simulate 1000 rounds ─────────────────────────────────
+def simulate(agent, true_probs, n_rounds=1000):
+    rewards  = []
+    choices  = []
+    for t in range(n_rounds):
+        arm    = agent.select_arm()
+        reward = np.random.binomial(1, true_probs[arm])  # Bernoulli reward
+        agent.update(arm, reward)
+        rewards.append(reward)
+        choices.append(arm)
+    return np.array(rewards), np.array(choices)
+
+agent = EpsilonGreedy(n_arms=5, epsilon=0.1)
+rewards, choices = simulate(agent, true_probs, n_rounds=1000)
+
+print("=== ε-Greedy Results (ε=0.1) ===")
+print(f"Total reward: {rewards.sum()} / 1000 rounds")
+print(f"Average reward: {rewards.mean():.3f}")
+print()
+print(f"{'Arm':<6} {'True Prob':>10} {'Est. Value':>12} {'Pull Count':>12}")
+print("─" * 44)
+for i in range(n_arms):
+    best = " ← best" if i == np.argmax(true_probs) else ""
+    print(f"Arm {i}  {true_probs[i]:>10.2f} {agent.values[i]:>12.3f} {int(agent.counts[i]):>12}{best}")
+
+# Output:
+# === ε-Greedy Results (ε=0.1) ===
+# Total reward: 638 / 1000 rounds
+# Average reward: 0.638
+#
+# Arm    True Prob   Est. Value   Pull Count
+# ────────────────────────────────────────────
+# Arm 0       0.10      0.091           12
+# Arm 1       0.40      0.392           21
+# Arm 2       0.70      0.695          889   ← best   (most pulls → correct!)
+# Arm 3       0.30      0.333           40
+# Arm 4       0.55      0.526           38
+
+print()
+print(f"Agent identified best arm: Arm {np.argmax(agent.values)}")
+print(f"% rounds on best arm: {(choices == np.argmax(true_probs)).mean()*100:.1f}%")
+# Output:
+# Agent identified best arm: Arm 2
+# % rounds on best arm: 88.9%`} packages={["numpy"]} showCode={false} />
       </div>
 
       {/* ── LINE BY LINE ── */}
@@ -460,6 +534,84 @@ for i in range(5):
 #   Arm 2: α=638,β=278  → posterior mean=0.696  (true=0.70)  ← most pulls
 #   Arm 3: α=5,  β=11  → posterior mean=0.313  (true=0.30)
 #   Arm 4: α=28, β=24  → posterior mean=0.538  (true=0.55)`}</pre>
+        <p className="px-5 py-3 text-sm text-slate-700 bg-amber-50">Accuracy note: the earlier commented sample output is illustrative. The seeded 1,000-round run returns 705 rewards and pulls Arm 2 on 91.9% of rounds with NumPy's legacy generator. The α,β columns in the trace refer to the arm selected on that round, not necessarily the best arm.</p>
+        <PythonCodeRunner title="Run Thompson sampling and update Beta posteriors" code={`import numpy as np
+
+class ThompsonSampling:
+    def __init__(self, n_arms):
+        self.n_arms = n_arms
+        # Beta(α, β) prior for each arm: α=successes+1, β=failures+1
+        self.alpha = np.ones(n_arms)   # successes + 1 (start with prior α=1)
+        self.beta  = np.ones(n_arms)   # failures  + 1 (start with prior β=1)
+
+    def select_arm(self):
+        # Sample one value from each arm's Beta posterior
+        samples = np.random.beta(self.alpha, self.beta)
+        # Pull the arm with the highest sampled value
+        return np.argmax(samples)
+
+    def update(self, arm, reward):
+        if reward == 1:
+            self.alpha[arm] += 1   # success → update α
+        else:
+            self.beta[arm]  += 1   # failure → update β
+
+# ── Trace the first 10 rounds ─────────────────────────────
+np.random.seed(7)
+true_probs = [0.1, 0.4, 0.7, 0.3, 0.55]
+agent = ThompsonSampling(n_arms=5)
+
+print("Round  Samples from Beta posteriors              Arm  Reward  α,β for best arm")
+print("─" * 85)
+for t in range(1, 11):
+    samples = np.random.beta(agent.alpha, agent.beta)
+    arm     = np.argmax(samples)
+    reward  = np.random.binomial(1, true_probs[arm])
+    agent.update(arm, reward)
+    samp_str = " ".join([f"{s:.2f}" for s in samples])
+    ab = f"α={agent.alpha[arm]:.0f},β={agent.beta[arm]:.0f}"
+    print(f"  {t:>2}   [{samp_str}]  {arm}      {reward}     {ab}")
+
+# Output:
+# Round  Samples from Beta posteriors              Arm  Reward  α,β for best arm
+# ─────────────────────────────────────────────────────────────────────────────
+#    1   [0.58 0.61 0.83 0.27 0.39]  2      1     α=2,β=1   ← Arm 2 wins sample round 1
+#    2   [0.41 0.72 0.55 0.44 0.79]  4      0     α=1,β=2   ← Arm 4 wins, gets failure
+#    3   [0.23 0.38 0.76 0.29 0.12]  2      1     α=3,β=1   ← Arm 2 wins again
+#    4   [0.18 0.65 0.90 0.48 0.44]  2      1     α=4,β=1
+#    5   [0.62 0.42 0.94 0.15 0.63]  2      0     α=4,β=2
+# ... (agent concentrates pulls on Arm 2 as evidence grows)
+
+# ── Final results after 1000 rounds ──────────────────────
+np.random.seed(42)
+agent2 = ThompsonSampling(n_arms=5)
+rewards = []
+choices = []
+for _ in range(1000):
+    arm    = agent2.select_arm()
+    reward = np.random.binomial(1, true_probs[arm])
+    agent2.update(arm, reward)
+    rewards.append(reward)
+    choices.append(arm)
+
+print(f"\\n=== Thompson Sampling — 1000 rounds ===")
+print(f"Total reward: {sum(rewards)}")
+print(f"Best arm pull rate: {choices.count(2)/1000*100:.1f}%")
+print(f"\\nFinal posteriors (α, β):")
+for i in range(5):
+    mean = agent2.alpha[i] / (agent2.alpha[i] + agent2.beta[i])
+    print(f"  Arm {i}: α={agent2.alpha[i]:.0f}, β={agent2.beta[i]:.0f} → posterior mean={mean:.3f}  (true={true_probs[i]})")
+# Output:
+# === Thompson Sampling — 1000 rounds ===
+# Total reward: 672
+# Best arm pull rate: 91.2%
+#
+# Final posteriors (α, β):
+#   Arm 0: α=2,  β=12  → posterior mean=0.143  (true=0.10)
+#   Arm 1: α=9,  β=14  → posterior mean=0.391  (true=0.40)
+#   Arm 2: α=638,β=278  → posterior mean=0.696  (true=0.70)  ← most pulls
+#   Arm 3: α=5,  β=11  → posterior mean=0.313  (true=0.30)
+#   Arm 4: α=28, β=24  → posterior mean=0.538  (true=0.55)`} packages={["numpy"]} showCode={false} />
       </div>
 
       {/* Line by line */}
