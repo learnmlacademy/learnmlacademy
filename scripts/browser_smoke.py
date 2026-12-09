@@ -400,6 +400,9 @@ def main() -> None:
                         ("feature-engineering", "Is_Weekend", False, 3),
                         ("data-visualization", "Actual Python output", True, 0),
                         ("data-visualization", "Actual Python output", True, 1),
+                        ("eda", "Mean: 70.8", True, 0),
+                        ("eda", "Pearson correlation: 0.9924", True, 1),
+                        ("eda", "Correlation matrix shape: (4, 4)", True, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
