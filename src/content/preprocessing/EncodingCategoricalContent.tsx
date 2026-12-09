@@ -789,6 +789,9 @@ print(result)`}
 2        1        1`}
       />
 
+      <p className="text-sm">This browser-friendly demonstration builds the mapping explicitly using pandas and Python instead of the separate category_encoders package. It illustrates how integer category IDs become binary digits, not a replacement for the library's unknown-category handling.</p>
+      <PythonCodeRunner title="Explore binary encoding step by step" code={"import pandas as pd\n\ncolors = pd.Series([\"Red\", \"Blue\", \"Green\"])\n# Learn a fixed mapping from the training categories.\nmapping = {color: i + 1 for i, color in enumerate(colors.unique())}\nwidth = max(mapping.values()).bit_length()\nbits = [format(mapping[color], f\"0{width}b\") for color in colors]\nprint(pd.DataFrame({\"Color\": colors, \"Code\": colors.map(mapping), \"Binary\": bits}))\n\n# Reuse the training mapping; do not assign a new ID at prediction time.\nnew_color = \"Yellow\"\nprint(\"Unknown category:\", new_color not in mapping)"} packages={["pandas"]} />
+
       <h3 className="text-xl font-bold mt-10 mb-2">5. Frequency Encoding</h3>
       <p>
         Categories are replaced with their occurrence frequency. It is efficient
