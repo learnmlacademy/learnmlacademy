@@ -531,6 +531,20 @@ print(X_new)`}
  [5 1]]
 # Column B is removed because its variance is below 0.2.`}
       />
+      <PythonCodeRunner code={`from sklearn.feature_selection import VarianceThreshold
+import pandas as pd
+
+# Creating a dataset where feature 'B' has very low variance (mostly 1s)
+data = pd.DataFrame({
+    'A': [1, 2, 3, 4, 5],
+    'B': [1, 1, 1, 1, 0],
+    'C': [5, 4, 3, 2, 1]
+})
+
+selector = VarianceThreshold(threshold=0.2)
+X_new = selector.fit_transform(data)
+
+print(X_new)`} packages={["pandas","scikit-learn"]} title="Run variance threshold selection" showCode={false} />
 
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 my-6">
         <p className="font-bold text-blue-900 mb-2">A tiny variance example</p>
@@ -579,6 +593,20 @@ print("Which columns were selected?", rfe.support_)`}
 New shape: (100, 5)
 Which columns were selected? [ True  True  True  True False False  True False False False]`}
       />
+      <PythonCodeRunner code={`from sklearn.feature_selection import RFE
+from sklearn.linear_model import LogisticRegression
+from sklearn.datasets import make_classification
+
+X, y = make_classification(n_samples=100, n_features=10, random_state=42)
+
+model = LogisticRegression(max_iter=1000)
+# Select top 5 features out of 10
+rfe = RFE(model, n_features_to_select=5)
+X_rfe = rfe.fit_transform(X, y)
+
+print("Original shape:", X.shape)
+print("New shape:", X_rfe.shape)
+print("Which columns were selected?", rfe.support_)`} packages={["scikit-learn"]} title="Run recursive feature elimination" showCode={false} />
 
       <h3 className="text-xl font-bold mt-10 mb-2">3. Embedded Methods</h3>
       <p>
@@ -734,6 +762,29 @@ Compressed Shape: (8, 2)
 Variance Captured (%): [97.31  1.76]
 Total captured (%): 99.06`}
           />
+          <PythonCodeRunner code={`from sklearn.decomposition import PCA
+import numpy as np
+
+# A small fixed dataset with 4 numeric features
+X = np.array([
+    [1, 2, 1, 4],
+    [2, 4, 2, 3],
+    [3, 5, 3, 5],
+    [4, 7, 4, 6],
+    [5, 8, 6, 7],
+    [6, 10, 5, 9],
+    [7, 11, 7, 8],
+    [8, 13, 9, 11]
+], dtype=float)
+
+# Reduce 4 original features to 2 new components
+pca = PCA(n_components=2)
+X_compressed = pca.fit_transform(X)
+
+print("Original Data Shape:", X.shape)
+print("Compressed Shape:", X_compressed.shape)
+print("Variance Captured (%):", np.round(pca.explained_variance_ratio_ * 100, 2))
+print("Total captured (%):", round(pca.explained_variance_ratio_.sum() * 100, 2))`} packages={["numpy","scikit-learn"]} title="Run PCA feature extraction" showCode={false} />
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-900 mt-4">
             <strong>Scaling note:</strong> PCA centers features, but it does not
             automatically scale every feature to the same variance. If features use
