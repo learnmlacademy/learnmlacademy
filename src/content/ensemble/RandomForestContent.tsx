@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { 
   Lightbulb, 
@@ -560,6 +561,42 @@ print(f"OOB score: {model.oob_score_:.2f}")
 print("Feature importances:", model.feature_importances_.round(3))`}</code>
           </pre>
         </div>
+        <PythonCodeRunner code={`from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+
+# Step 1: Load dataset
+data = load_iris()
+X = data.data
+y = data.target
+
+# Step 2: Create an untouched test set
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+# Step 3: Train 100 randomized trees
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42,
+    oob_score=True
+)
+model.fit(X_train, y_train)
+
+# Step 4: Predict unseen test examples
+predictions = model.predict(X_test)
+
+# Step 5: Evaluate
+accuracy = accuracy_score(y_test, predictions)
+print(f"Test accuracy: {accuracy:.2f}")
+print(f"OOB score: {model.oob_score_:.2f}")
+
+# Step 6: Inspect impurity-based feature importance
+print("Feature importances:", model.feature_importances_.round(3))`} packages={["scikit-learn"]} title="Run the Random Forest classifier" showCode={false} />
         <div className="bg-slate-900 text-emerald-400 font-mono text-sm sm:text-base leading-relaxed p-4 border-t border-slate-700">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-3 h-3 rounded-full bg-rose-500"></div>

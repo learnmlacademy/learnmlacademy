@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { AdaBoostWeightDiagram } from '../../components/diagrams/EnsembleDiagrams';
 import { 
@@ -540,6 +541,41 @@ print(f"Test accuracy: {accuracy_score(y_test, predictions):.3f}")
 print("First 5 estimator errors:", model.estimator_errors_[:5].round(3))
 print("First 5 estimator weights:", model.estimator_weights_[:5].round(3))`}</code></pre>
         </div>
+        <PythonCodeRunner code={`from sklearn.ensemble import AdaBoostClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+X, y = make_classification(
+    n_samples=1000,
+    n_features=20,
+    n_classes=2,
+    random_state=42
+)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.3,
+    random_state=42,
+    stratify=y
+)
+
+stump = DecisionTreeClassifier(max_depth=1, random_state=42)
+
+model = AdaBoostClassifier(
+    estimator=stump,
+    n_estimators=50,
+    learning_rate=1.0,
+    random_state=42
+)
+
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+print(f"Test accuracy: {accuracy_score(y_test, predictions):.3f}")
+print("First 5 estimator errors:", model.estimator_errors_[:5].round(3))
+print("First 5 estimator weights:", model.estimator_weights_[:5].round(3))`} packages={["scikit-learn"]} title="Run the AdaBoost classifier" showCode={false} />
         <div className="bg-slate-900 text-emerald-400 font-mono text-sm sm:text-base leading-relaxed p-4 border-t border-slate-700">
           <p className="mb-1">Test accuracy: 0.847</p>
           <p className="mb-1">First 5 estimator errors: [0.116 0.342 0.433 0.415 0.433]</p>

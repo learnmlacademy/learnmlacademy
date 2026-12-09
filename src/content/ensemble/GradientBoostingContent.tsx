@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   Activity,
@@ -359,6 +360,46 @@ print(f"MSE: {mse:.2f}")
 print(f"RMSE: {rmse:.2f}")
 print(f"R2: {r2:.3f}")`}</code></pre>
         </div>
+        <PythonCodeRunner code={`from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 1. Load a built-in regression dataset
+data = load_diabetes()
+X = data.data
+y = data.target
+
+# 2. Keep the test set untouched during training
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# 3. Create the model
+model = GradientBoostingRegressor(
+    n_estimators=100,
+    learning_rate=0.05,
+    max_depth=2,
+    random_state=42
+)
+
+# 4. Train
+model.fit(X_train, y_train)
+
+# 5. Predict unseen test rows
+predictions = model.predict(X_test)
+
+# 6. Evaluate
+mse = mean_squared_error(y_test, predictions)
+rmse = mse ** 0.5
+r2 = r2_score(y_test, predictions)
+
+print(f"MSE: {mse:.2f}")
+print(f"RMSE: {rmse:.2f}")
+print(f"R2: {r2:.3f}")`} packages={["scikit-learn"]} title="Run the Gradient Boosting regressor" showCode={false} />
         <div className="bg-slate-900 text-emerald-400 font-mono text-sm sm:text-base leading-relaxed p-4 border-t border-slate-700">
           <p>MSE: 2742.88</p>
           <p>RMSE: 52.37</p>

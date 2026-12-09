@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { BaggingDiagram } from '../../components/diagrams/EnsembleDiagrams';
 import { 
@@ -336,6 +337,51 @@ print(f"Bagging accuracy: {accuracy_score(y_test, bag_pred):.3f}")
 print(f"OOB score: {bag_model.oob_score_:.3f}")`}</code>
           </pre>
         </div>
+        <PythonCodeRunner code={`from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import BaggingClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Reproducible toy classification data
+X, y = make_classification(
+    n_samples=500,
+    n_features=6,
+    n_informative=4,
+    n_redundant=1,
+    class_sep=1.0,
+    flip_y=0.05,
+    random_state=42
+)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=42,
+    stratify=y
+)
+
+# One tree
+single_tree = DecisionTreeClassifier(random_state=42)
+single_tree.fit(X_train, y_train)
+
+# Many trees trained on bootstrap samples
+bag_model = BaggingClassifier(
+    estimator=DecisionTreeClassifier(random_state=42),
+    n_estimators=50,
+    bootstrap=True,
+    oob_score=True,
+    random_state=42,
+    n_jobs=-1
+)
+bag_model.fit(X_train, y_train)
+
+single_pred = single_tree.predict(X_test)
+bag_pred = bag_model.predict(X_test)
+
+print(f"Single tree accuracy: {accuracy_score(y_test, single_pred):.3f}")
+print(f"Bagging accuracy: {accuracy_score(y_test, bag_pred):.3f}")
+print(f"OOB score: {bag_model.oob_score_:.3f}")`} packages={["scikit-learn"]} title="Run the Bagging classifier" showCode={false} />
         <div className="bg-slate-900 text-emerald-400 font-mono text-sm sm:text-base leading-relaxed p-4 border-t border-slate-700">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-3 h-3 rounded-full bg-rose-500"></div>
