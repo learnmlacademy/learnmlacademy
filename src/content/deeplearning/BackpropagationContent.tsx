@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { Backprop2DDiagram } from "../../components/diagrams/Backprop2DDiagram";
 
@@ -109,6 +110,32 @@ print(new_loss.item())      # about 0.5
 # another independent training step.
 w.grad.zero_()
 b.grad.zero_()`}</code></pre></div></section>
+
+    <section className="not-prose space-y-4"><h2 className="text-2xl font-bold text-indigo-800">Run the chain rule calculation</h2><PythonCodeRunner title="Calculate gradients and update a weight and bias" description="This dependency-free example explicitly computes the derivatives from the worked example instead of using PyTorch automatic differentiation." code={`x, y = 2.0, 4.0
+w, b, lr = 0.5, 1.0, 0.1
+
+# Forward pass
+prediction = w * x + b
+loss = 0.5 * (prediction - y)**2
+print(f"Initial loss: {loss:.1f}")
+
+# Backward pass: chain rule
+d_prediction = prediction - y
+dw = d_prediction * x
+db = d_prediction
+print(f"Weight gradient: {dw:.1f}")
+print(f"Bias gradient: {db:.1f}")
+
+# Optimizer update (both gradients use the old parameters)
+w -= lr * dw
+b -= lr * db
+print(f"Updated weight: {w:.1f}, bias: {b:.1f}")
+
+# Verify by running a fresh forward pass
+prediction = w * x + b
+loss = 0.5 * (prediction - y)**2
+print(f"New prediction: {prediction:.1f}")
+print(f"New loss: {loss:.1f}")`} /></section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Read the PyTorch Example Line by Line</h2><div className="not-prose grid gap-4 md:grid-cols-2">{[["requires_grad=True","Marks w and b as trainable values whose gradients should be stored."],["y_hat = w * x + b","Runs the same forward prediction calculated by hand."],["loss = 0.5 * ...","Creates one scalar objective from prediction and target."],["loss.backward()","Traverses the recorded operations backward and accumulates gradients in w.grad and b.grad."],["with torch.no_grad()","Changes parameters without recording the update itself as part of the next gradient graph."],["w -= 0.1 * w.grad","Performs the explicit gradient-descent update using the chosen learning rate 0.1."],["new_loss","Runs a second forward calculation and verifies that loss fell from 2 to about 0.5."],["grad.zero_()","Clears accumulated gradients before another independent step; optimizers commonly provide zero_grad() for all parameters."]].map(([code,meaning])=><div key={code} className="rounded-xl border border-slate-200 bg-white p-4"><p className="font-mono font-bold text-indigo-800">{code}</p><p className="mt-2 text-sm leading-relaxed text-slate-600">{meaning}</p></div>)}</div></section>
 

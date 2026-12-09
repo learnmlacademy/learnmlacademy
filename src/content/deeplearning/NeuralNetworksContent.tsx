@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 
 type TermCardProps = {
@@ -628,6 +629,28 @@ print("Z1:", Z1)  # [[0.63 0.09]]
 print("A1:", A1)  # [[0.63 0.09]]
 print("Z2:", Z2)  # [[0.44]]
 print("A2:", A2)  # [[0.60825903]]`}</pre>
+          <PythonCodeRunner title="Execute the two-layer neural network forward pass" code={`import numpy as np
+
+X = np.array([[0.8, 0.9, 0.7]])
+W1 = np.array([[ 0.5, -0.4],
+               [ 0.3,  0.6],
+               [-0.2,  0.1]])
+b1 = np.array([0.1, -0.2])
+
+Z1 = X @ W1 + b1
+A1 = np.maximum(0, Z1)       # ReLU
+
+W2 = np.array([[0.8],
+               [0.4]])
+b2 = np.array([-0.1])
+
+Z2 = A1 @ W2 + b2
+A2 = 1 / (1 + np.exp(-Z2))   # sigmoid
+
+print("Z1:", Z1)  # [[0.63 0.09]]
+print("A1:", A1)  # [[0.63 0.09]]
+print("Z2:", Z2)  # [[0.44]]
+print("A2:", A2)  # [[0.60825903]]`} packages={["numpy"]} showCode={false} />
         </div>
         <div className="not-prose rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm leading-relaxed text-emerald-950"><strong>How the values were chosen:</strong> X reuses the three teaching inputs. W1, b1, W2 and b2 are manually chosen example parameters; a real network initializes parameters and then learns them. Z means the value before activation, A means the value after activation, and the layer number is written as 1 or 2. The final 0.608 is produced by the model—not supplied as a label—and means an estimated 60.8% pass probability under this toy setup.</div>
       </section>
@@ -659,6 +682,28 @@ print(round(weighted_sum, 2))  # 0.69
 print(round(probability, 2))   # 0.67
 print(f"Estimated pass chance: {probability:.0%}")
 # Estimated pass chance: 67%`}</pre>
+          <PythonCodeRunner title="Calculate one neuron's sigmoid output" code={`import math
+
+# One student's input values (scaled between 0 and 1)
+study = 0.8
+attendance = 0.9
+sleep = 0.7
+
+# Example weights and bias
+weighted_sum = (
+    study * 0.7
+    + attendance * 0.8
+    + sleep * 0.3
+    - 0.8
+)
+
+# Sigmoid changes the raw score into a value from 0 to 1
+probability = 1 / (1 + math.exp(-weighted_sum))
+
+print(round(weighted_sum, 2))  # 0.69
+print(round(probability, 2))   # 0.67
+print(f"Estimated pass chance: {probability:.0%}")
+# Estimated pass chance: 67%`} packages={[]} showCode={false} />
         </div>
 
         <h3 className="text-xl font-bold text-slate-900 mb-3">Now connect neurons with Keras</h3>

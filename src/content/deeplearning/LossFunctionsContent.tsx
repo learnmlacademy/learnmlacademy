@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 type CurveKind = "mse" | "mae" | "huber" | "bce";
@@ -270,7 +271,23 @@ bce = -(true_label * np.log(p)
         + (1 - true_label) * np.log(1 - p))
 
 print(mse, mae, rmse, bce)
-# 0.375 0.5 0.612372... 0.223143...`}</code></pre></div>
+# 0.375 0.5 0.612372... 0.223143...`}</code></pre>
+          <PythonCodeRunner title="Calculate regression and binary classification losses" code={`import numpy as np
+
+y = np.array([3.0, -0.5, 2.0, 7.0])
+y_hat = np.array([2.5, 0.0, 2.0, 8.0])
+
+mse = np.mean((y - y_hat) ** 2)
+mae = np.mean(np.abs(y - y_hat))
+rmse = np.sqrt(mse)
+
+true_label = 1
+p = 0.8
+bce = -(true_label * np.log(p)
+        + (1 - true_label) * np.log(1 - p))
+
+print(mse, mae, rmse, bce)
+# 0.375 0.5 0.612372... 0.223143...`} packages={["numpy"]} showCode={false} /></div>
         <div className="not-prose mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-5"><p className="mb-2 font-extrabold text-emerald-950">Three checks before training</p><ol className="m-0 space-y-2 pl-5 text-sm leading-relaxed text-slate-700"><li>Print one target and one raw model output. Confirm their shapes and meanings match.</li><li>Confirm whether the library loss expects raw logits or already-converted probabilities.</li><li>Report a human-readable metric beside the training loss; a small loss number has no universal unit.</li></ol></div>
       </section>
 
