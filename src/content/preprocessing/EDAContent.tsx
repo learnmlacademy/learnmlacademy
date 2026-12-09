@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   Search,
@@ -210,6 +211,7 @@ plt.tight_layout()
 plt.savefig('univariate.png', dpi=120)
 plt.show()`}
       />
+      <PythonCodeRunner title="Explore the distribution of exam scores" description="This browser-compatible alternative uses the same exam scores and shows a histogram and boxplot. Compare their shapes with the summary statistics." code={"import pandas as pd\nimport matplotlib.pyplot as plt\n\nscores = pd.Series([45, 52, 67, 72, 58, 89, 74, 63, 91, 55,\n                    78, 83, 69, 77, 84, 61, 93, 48, 71, 86])\nprint(\"Count:\", scores.count())\nprint(\"Mean:\", round(scores.mean(), 2))\nprint(\"Median:\", scores.median())\nprint(\"Sample standard deviation:\", round(scores.std(), 2))\n\nfig, axes = plt.subplots(1, 2, figsize=(8, 3))\naxes[0].hist(scores, bins=8, edgecolor=\"white\")\naxes[0].set_xlabel(\"Exam score\")\naxes[0].set_ylabel(\"Count\")\naxes[0].set_title(\"Distribution\")\naxes[1].boxplot(scores)\naxes[1].set_ylabel(\"Exam score\")\naxes[1].set_title(\"Median and spread\")\nplt.tight_layout()\nplt.show()"} packages={["pandas","matplotlib"]} />
 
       {/* Bivariate */}
       <h3 className="text-xl font-bold mt-8 mb-4 text-emerald-800">2. Bivariate Analysis — Relationships Between Two Variables</h3>
@@ -260,6 +262,7 @@ plt.tight_layout()
 plt.savefig('bivariate.png', dpi=120)
 plt.show()`}
       />
+      <PythonCodeRunner title="Explore study hours and exam scores" description="This browser alternative focuses on the two numerical variables from the original dataset. A strong correlation is not proof of causation." code={"import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({\n    \"Study_Hours\": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],\n    \"Exam_Score\": [52, 58, 64, 70, 75, 82, 88, 91, 94, 97]\n})\ncorrelation = df[\"Study_Hours\"].corr(df[\"Exam_Score\"])\nprint(f\"Pearson correlation: {correlation:.4f}\")\n\nplt.figure(figsize=(6, 4))\nplt.scatter(df[\"Study_Hours\"], df[\"Exam_Score\"])\nplt.xlabel(\"Study hours\")\nplt.ylabel(\"Exam score\")\nplt.title(\"Study time vs exam score\")\nplt.tight_layout()\nplt.show()"} packages={["pandas","matplotlib"]} />
 
       <CodeBlock
         title=""
@@ -308,6 +311,7 @@ plt.suptitle('Pair Plot — All Feature Combinations', y=1.02)
 plt.savefig('pairplot.png', dpi=120)
 plt.show()`}
       />
+      <PythonCodeRunner title="Explore correlations across four Iris features" description="This browser alternative uses Matplotlib to build a heatmap from the same Iris dataset. Compare positive and negative correlations between features." code={"import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_iris\n\niris = load_iris()\ndf = pd.DataFrame(iris.data, columns=iris.feature_names)\ncorr = df.corr()\nprint(\"Correlation matrix shape:\", corr.shape)\nprint(corr.round(2))\n\nfig, ax = plt.subplots(figsize=(7, 5))\nimage = ax.imshow(corr, vmin=-1, vmax=1, cmap=\"coolwarm\")\nlabels = [\"Sepal length\", \"Sepal width\", \"Petal length\", \"Petal width\"]\nax.set_xticks(range(4), labels, rotation=30, ha=\"right\")\nax.set_yticks(range(4), labels)\nfor i in range(4):\n    for j in range(4):\n        ax.text(j, i, f\"{corr.iloc[i, j]:.2f}\", ha=\"center\", va=\"center\")\nfig.colorbar(image, ax=ax, label=\"Pearson correlation\")\nax.set_title(\"Iris feature correlations\")\nplt.tight_layout()\nplt.show()"} packages={["pandas","scikit-learn","matplotlib"]} />
 
       <CodeBlock
         title=""
