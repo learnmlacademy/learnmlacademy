@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { Car, Bot, Gamepad2, Activity, Target, Zap, PlaySquare, ArrowRight, Compass, Trophy } from 'lucide-react';
 import { XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip, AreaChart, Area } from 'recharts';
@@ -317,6 +318,65 @@ episodes = <span className="text-amber-300">1000</span>
       </div>
 
       <hr className="border-slate-200 mt-8 mb-10" />
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Practice with real Python</h2>
+        <p className="text-slate-700 bg-amber-50 rounded-lg p-4">The code outline above requires a defined environment and start state. Training for 1,000 episodes does not guarantee optimal values for every state. The complete example below defines both, avoids bootstrapping at terminal states, limits episode length, and evaluates the learned policy without exploration.</p>
+        <PythonCodeRunner title="Calculate a single Q-learning update" description="Follow the lesson's numerical example: target, prediction error and updated Q-value." code={`q, reward, best_next = 10, 5, 20
+alpha, gamma = 0.1, 0.9
+target = reward + gamma * best_next
+error = target - q
+print(f"Target: {target:.1f}")
+print(f"Prediction error: {error:.1f}")
+print(f"Updated Q-value: {q + alpha * error:.1f}")`} />
+        <PythonCodeRunner title="Train and evaluate a complete maze agent" description="The agent starts at the top-left corner of an empty 5 by 5 grid and learns from rewards. A move costs one point except reaching the goal, which earns ten. The seeded greedy evaluation tests the learned policy from the start." code={`import random
+
+rng = random.Random(42)
+size = 5
+start, goal = (0, 0), (4, 4)
+moves = [(0, -1), (0, 1), (-1, 0), (1, 0)]
+q = {(r, c): [0.0] * 4
+     for r in range(size) for c in range(size)}
+
+def step(state, action):
+    r, c = state
+    dr, dc = moves[action]
+    nxt = (max(0, min(size - 1, r + dr)),
+           max(0, min(size - 1, c + dc)))
+    done = nxt == goal
+    return nxt, 10 if done else -1, done
+
+alpha, gamma, epsilon = 0.1, 0.9, 0.2
+for episode in range(1000):
+    state = start
+    for _ in range(100):
+        if rng.random() < epsilon:
+            action = rng.randrange(4)
+        else:
+            action = max(range(4), key=lambda a: q[state][a])
+        nxt, reward, done = step(state, action)
+        target = reward if done else reward + gamma * max(q[nxt])
+        q[state][action] += alpha * (target - q[state][action])
+        state = nxt
+        if done:
+            break
+
+# Evaluate without exploration or further updates.
+state, total = start, 0
+path = [state]
+for _ in range(25):
+    action = max(range(4), key=lambda a: q[state][a])
+    state, reward, done = step(state, action)
+    total += reward
+    path.append(state)
+    if done:
+        break
+
+print("Learned path:", path)
+print("Goal reached:", state == goal)
+print("Steps:", len(path) - 1)
+print("Total reward:", total)`} />
+      </section>
 
       <h2 className="text-2xl font-bold text-indigo-800 mb-4 border-b pb-2">Advantages & Disadvantages</h2>
       
