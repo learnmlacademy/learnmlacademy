@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function GraphAnatomyFigure() {
@@ -50,6 +51,45 @@ export function GraphNeuralNetworksContent() {
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">The Output Can Belong to a Node, Edge or Whole Graph</h2><GraphTasksFigure /><p className="text-lg leading-relaxed">In semi-supervised node classification, message passing can use the graph and features for all nodes while the loss is calculated only on labelled training nodes. Validation and test labels must remain outside the training loss, and the evaluation protocol must state whether their features/edges were visible.</p></section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">GCN, GraphSAGE and GAT Change the Neighborhood Rule</h2><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[1020px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Model family</th><th className="p-3 text-left">How neighbors contribute</th><th className="p-3 text-left">Reasonable starting situation</th><th className="p-3 text-left">Important limitation</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{modelRows.map(([model,rule,use,limit])=><tr key={model} className="align-top"><td className="p-3 font-bold text-indigo-800">{model}</td><td className="p-3">{rule}</td><td className="p-3 text-emerald-800">{use}</td><td className="p-3 text-rose-800">{limit}</td></tr>)}</tbody></table></div><p className="mt-5 text-lg leading-relaxed">Choose from graph properties and deployment. GCN-style smoothing often fits <strong>homophily</strong>, where connected nodes tend to share labels/features. Fraud or biological graphs can be <strong>heterophilous</strong>, where unlike nodes connect; blindly averaging neighbors may erase the distinction you need.</p></section>
+
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run graph neural network calculations in Python</h2>
+      <PythonCodeRunner title="Aggregate neighbor messages and update a node" description="Reproduce the three-node scalar example. The weight and bias are supplied for teaching, not learned. Reverse the neighbor order to check that mean aggregation is unchanged." code={`features = {"A": 2, "B": 4, "C": 8}
+neighbors = ["A", "C"]
+def update(neighbors):
+    values = [features["B"]] + [features[n] for n in neighbors]
+    mean = sum(values)/len(values)
+    return mean, max(0, 0.5*mean+0.1)
+mean, result = update(neighbors)
+print(f"Mean aggregation: {mean:.3f}")
+print(f"Updated B: {result:.3f}")
+print("Order independent:", update(neighbors[::-1]) == (mean,result))`} packages={[]} />
+      <PythonCodeRunner title="Compute one normalized graph convolution" description="Build the undirected A–B–C graph, add self-loops and apply the symmetric degree normalization in the lesson. A supplied scalar weight of 0.5 mixes the single feature before ReLU. This is a forward pass, not training." code={`import numpy as np
+
+A = np.array([[0.,1.,0.],[1.,0.,1.],[0.,1.,0.]])
+H = np.array([[2.],[4.],[8.]])
+A_self = A + np.eye(3)
+degree = A_self.sum(axis=1)
+D_inv = np.diag(1/np.sqrt(degree))
+normalized = D_inv @ A_self @ D_inv
+W = np.array([[0.5]])
+out = np.maximum(0,normalized @ H @ W)
+print("Degrees with self-loops:", degree.astype(int).tolist())
+print("Normalized adjacency:")
+print(normalized.round(3))
+print("Updated features:", out.ravel().round(3).tolist())`} packages={["numpy"]} />
+      <PythonCodeRunner title="Observe repeated neighborhood averaging" description="On a connected four-node chain, repeatedly average the current features including each node itself. Use simultaneous updates, fixed identity weights and no activation. This simplified diffusion demonstrates one mechanism behind over-smoothing, not a universal result for all GNNs." code={`adj = [[0,1],[0,1,2],[1,2,3],[2,3]]
+h = [0.,0.,0.,8.]
+def spread(values):
+    return max(values)-min(values)
+print(f"Initial feature spread: {spread(h):.3f}")
+for step in range(1,51):
+    h = [sum(h[j] for j in neighbors)/len(neighbors)
+         for neighbors in adj]
+    if step in [1,5,20,50]:
+        print(f"Step {step}: spread = {spread(h):.3f}")
+print("Final features:", [round(v,3) for v in h])`} packages={[]} />
+    </section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">A Two-Layer Node Classifier With PyTorch Geometric</h2><p className="text-lg leading-relaxed">x stores one feature vector per node as [num_nodes, num_features]. edge_index stores source and destination node IDs as [2, num_edges]. The model produces one logit vector per node, but cross-entropy is calculated only on the training mask.</p><div className="not-prose overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="bg-slate-800 px-4 py-2 font-mono text-xs text-slate-300">gcn_node_classifier.py</div><pre className="overflow-x-auto bg-[#1e1e1e] p-5 font-mono text-sm leading-relaxed text-[#d4d4d4]">{`import torch
 from torch import nn
