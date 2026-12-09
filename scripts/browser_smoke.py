@@ -386,6 +386,10 @@ def main() -> None:
                         ("boosting", "Test accuracy: 95.61%"),
                         ("adaboost", "Test accuracy: 0.847"),
                         ("gradient-boosting", "R2: 0.482"),
+                        ("handling-missing-data", "52666.666667"),
+                        ("feature-scaling", "0.52380952"),
+                        ("encoding-categorical", "[1 0 1 1]"),
+                        ("feature-selection", "Selected training shape: (160, 5)"),
                     ]:
                         check_python_pilot(driver, slug, expected, False)
             finally:
