@@ -403,6 +403,18 @@ def main() -> None:
                         ("eda", "Mean: 70.8", True, 0),
                         ("eda", "Pearson correlation: 0.9924", True, 1),
                         ("eda", "Correlation matrix shape: (4, 4)", True, 2),
+                        ("feature-scaling", "-1.34164079", False, 1),
+                        ("feature-scaling", "1245.875", False, 2),
+                        ("feature-scaling", "[[0.6 0.8]]", False, 3),
+                        ("feature-scaling", "[0 1]", False, 4),
+                        ("encoding-categorical", "Scikit-Learn OneHotEncoder:", False, 1),
+                        ("encoding-categorical", "[2.]", False, 2),
+                        ("encoding-categorical", "[3 2 3 1 3 2]", False, 3),
+                        ("encoding-categorical", "(5, 1)", False, 4),
+                        ("feature-selection", "[5 1]]", False, 1),
+                        ("feature-selection", "New shape: (100, 5)", False, 2),
+                        ("feature-selection", "Compressed Shape: (8, 2)", False, 3),
+                        ("feature-engineering", "'learning' 'love' 'machine'", False, 4),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
