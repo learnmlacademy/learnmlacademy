@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { Code, BrainCircuit } from "lucide-react";
 
@@ -724,6 +725,15 @@ print(df)`}
 0  1200         3             400.0
 1  1500         5             300.0`}
       />
+      <PythonCodeRunner code={`import pandas as pd
+
+df = pd.DataFrame({
+    'Area': [1200, 1500],
+    'Bedrooms': [3, 5]
+})
+
+df['Area_per_Bedroom'] = df['Area'] / df['Bedrooms']
+print(df)`} packages={["pandas"]} title="Run ratio feature creation" showCode={false} />
       <p className="text-sm">
         Interaction features can also combine variables by multiplication or other domain-based rules. Create them only when the relationship makes sense and validate whether they help.
       </p>
@@ -753,6 +763,15 @@ print(df)`}
 3   60  41-100
 4   22    0-25`}
       />
+      <PythonCodeRunner code={`import pandas as pd
+
+df = pd.DataFrame({'Age': [19, 28, 45, 60, 22]})
+
+df['Group'] = pd.cut(df['Age'],
+       bins=[0, 25, 40, 100], include_lowest=True,
+       labels=['0-25', '26-40', '41-100'])
+       
+print(df)`} packages={["pandas"]} title="Run age binning" showCode={false} />
 
       <h3 className="text-xl font-bold mt-8 mb-2">6. Log Transformation</h3>
       <p>
@@ -788,6 +807,13 @@ print(df)`}
 1     5000    8.517393
 2  1000000   13.815512`}
       />
+      <PythonCodeRunner code={`import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({'Income': [1000, 5000, 1000000]})
+df['Log_Income'] = np.log1p(df['Income'])
+
+print(df)`} packages={["numpy","pandas"]} title="Run log transformation" showCode={false} />
 
       <h3 className="text-xl font-bold mt-8 mb-2">
         7. Date-Time Feature Engineering
@@ -816,6 +842,15 @@ print(df)`}
 0 2026-05-16      5        5        True
 1 2026-12-25     12        4       False`}
       />
+      <PythonCodeRunner code={`import pandas as pd
+
+df = pd.DataFrame({'Date': pd.to_datetime(['2026-05-16', '2026-12-25'])})
+
+df['Month'] = df['Date'].dt.month
+df['Weekday'] = df['Date'].dt.weekday
+df['Is_Weekend'] = df['Weekday'] >= 5
+
+print(df)`} packages={["pandas"]} title="Run date-time feature extraction" showCode={false} />
 
       <h3 className="text-xl font-bold mt-8 mb-2">
         8. Text Feature Engineering
@@ -839,6 +874,14 @@ print(X.toarray())`}
 [[0.         0.50154891 0.70490949 0.50154891 0.        ]
  [0.57615236 0.40993715 0.         0.40993715 0.57615236]]`}
       />
+      <PythonCodeRunner code={`from sklearn.feature_extraction.text import TfidfVectorizer
+
+texts = ["I love Machine Learning", "Machine Learning is powerful"]
+vectorizer = TfidfVectorizer()
+
+X = vectorizer.fit_transform(texts)
+print(vectorizer.get_feature_names_out())
+print(X.toarray())`} packages={["scikit-learn"]} title="Run TF-IDF text feature extraction" showCode={false} />
 
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
         Feature Engineering vs Feature Extraction vs Feature Selection

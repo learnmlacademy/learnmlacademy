@@ -644,6 +644,19 @@ Scikit-Learn OneHotEncoder:
  [1. 0. 0.]
  [0. 1. 0.]]`}
       />
+      <PythonCodeRunner code={`import pandas as pd
+from sklearn.preprocessing import OneHotEncoder
+
+df = pd.DataFrame({'Color': ['Red', 'Blue', 'Green']})
+
+# Pandas Method
+encoded_pd = pd.get_dummies(df['Color'], dtype=int)
+print("Pandas get_dummies:\\n", encoded_pd, "\\n")
+
+# Scikit-Learn Method
+encoder = OneHotEncoder(sparse_output=False, handle_unknown='ignore')
+result = encoder.fit_transform(df[['Color']])
+print("Scikit-Learn OneHotEncoder:\\n", result)`} packages={["pandas","scikit-learn"]} title="Run one-hot encoding" showCode={false} />
 
       <div className="bg-slate-50 border border-slate-200 p-4 rounded-lg my-6">
         <h4 className="font-bold text-slate-800 mt-0">
@@ -705,6 +718,15 @@ print(encoded)`}
  [1.]
  [2.]]`}
       />
+      <PythonCodeRunner code={`from sklearn.preprocessing import OrdinalEncoder
+
+data = [['Small'], ['Medium'], ['Large']]
+
+# Tell the encoder the real order
+encoder = OrdinalEncoder(categories=[['Small', 'Medium', 'Large']])
+
+encoded = encoder.fit_transform(data)
+print(encoded)`} packages={["scikit-learn"]} title="Run ordinal encoding" showCode={false} />
 
       <h3 className="text-xl font-bold mt-10 mb-2">4. Binary Encoding</h3>
       <p>
@@ -809,6 +831,16 @@ dtype: int64
 Encoded Data:
  [3 2 3 1 3 2]`}
       />
+      <PythonCodeRunner code={`import pandas as pd
+
+data = pd.Series(['Red', 'Blue', 'Red', 'Green', 'Red', 'Blue'])
+
+freq = data.value_counts()
+print("Frequencies:\\n", freq)
+
+# Map the frequencies back to original data
+encoded = data.map(freq)
+print("\\nEncoded Data:\\n", encoded.to_numpy())`} packages={["pandas"]} title="Run frequency encoding" showCode={false} />
 
       <h3 className="text-xl font-bold mt-10 mb-2">6. Target Encoding</h3>
       <p>
@@ -856,6 +888,20 @@ print(encoded_city.shape)`}
         output={`(5, 1)
 # The encoded values are learned using cross-fitting and smoothing.`}
       />
+      <PythonCodeRunner code={`import pandas as pd
+from sklearn.preprocessing import TargetEncoder
+
+df = pd.DataFrame({
+    'City': ['Delhi', 'Mumbai', 'Delhi', 'Chennai', 'Mumbai'],
+    'Purchased': [1, 0, 1, 1, 0]
+})
+
+encoder = TargetEncoder(cv=2)
+
+# fit_transform uses cross-fitting on the training data
+encoded_city = encoder.fit_transform(df[['City']], df['Purchased'])
+
+print(encoded_city.shape)`} packages={["pandas","scikit-learn"]} title="Run cross-fitted target encoding" showCode={false} />
 
       <p className="text-sm text-slate-600">
         Target Encoding is an advanced choice. It can be useful for high-cardinality

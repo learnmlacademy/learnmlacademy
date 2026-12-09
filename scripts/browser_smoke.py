@@ -185,7 +185,7 @@ def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
         )
 
 
-def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot: bool = False) -> None:
+def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot: bool = False, runner_index: int = 0) -> None:
     """Wait for React hydration before a real click; require genuine worker output."""
     from selenium.common.exceptions import TimeoutException
 
@@ -193,20 +193,21 @@ def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot:
     ready_selector = '[data-python-runner][data-python-ready="true"]'
     def ready_button(d):
         runners = d.find_elements(By.CSS_SELECTOR, ready_selector)
-        if not runners:
+        if len(runners) <= runner_index:
             return False
-        buttons = runners[0].find_elements(By.XPATH, ".//button[normalize-space()='Run Code']")
+        buttons = runners[runner_index].find_elements(By.XPATH, ".//button[normalize-space()='Run Code']")
         return buttons[0] if buttons and buttons[0].is_enabled() and buttons[0].is_displayed() else False
 
     # Use a native click after the effect-driven readiness flag, not a click
     # on inert prerendered HTML. Analytics consent has already been declined.
     button = WebDriverWait(driver, 30).until(ready_button)
+    runner = driver.find_elements(By.CSS_SELECTOR, ready_selector)[runner_index]
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
     button.click()
     try:
         output = WebDriverWait(driver, 150).until(
-            lambda d: d.find_elements(By.CSS_SELECTOR, "[data-python-output]") and
-            d.find_element(By.CSS_SELECTOR, "[data-python-output]")
+            lambda d: runner.find_elements(By.CSS_SELECTOR, "[data-python-output]") and
+            runner.find_element(By.CSS_SELECTOR, "[data-python-output]")
         )
     except TimeoutException as error:
         state = driver.execute_script("return document.querySelector('[data-python-runner]')?.innerText")
@@ -226,7 +227,7 @@ def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot:
     if slug == "what-is-ml":
         assert "Predicted result: passed" in output.text
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", output)
-    driver.save_screenshot(str(ARTIFACTS / ("python-" + slug + ".png")))
+    driver.save_screenshot(str(ARTIFACTS / ("python-" + slug + (f"-{runner_index}" if runner_index else "") + ".png")))
     print(f"Actual browser Python PASS: {slug}")
 
 
@@ -392,6 +393,30 @@ def main() -> None:
                         ("feature-selection", "Selected training shape: (160, 5)"),
                     ]:
                         check_python_pilot(driver, slug, expected, False)
+                    for slug, expected, plot, runner_index in [
+                        ("feature-engineering", "400.0", False, 0),
+                        ("feature-engineering", "41-100", False, 1),
+                        ("feature-engineering", "13.815512", False, 2),
+                        ("feature-engineering", "Is_Weekend", False, 3),
+                        ("data-visualization", "ACTUAL PYTHON OUTPUT", True, 0),
+                        ("data-visualization", "ACTUAL PYTHON OUTPUT", True, 1),
+                        ("eda", "Mean: 70.8", True, 0),
+                        ("eda", "Pearson correlation: 0.9924", True, 1),
+                        ("eda", "Correlation matrix shape: (4, 4)", True, 2),
+                        ("feature-scaling", "-1.34164079", False, 1),
+                        ("feature-scaling", "1245.875", False, 2),
+                        ("feature-scaling", "[[0.6 0.8]]", False, 3),
+                        ("feature-scaling", "[0 1]", False, 4),
+                        ("encoding-categorical", "Scikit-Learn OneHotEncoder:", False, 1),
+                        ("encoding-categorical", "[2.]", False, 2),
+                        ("encoding-categorical", "[3 2 3 1 3 2]", False, 3),
+                        ("encoding-categorical", "(5, 1)", False, 4),
+                        ("feature-selection", "[5 1]]", False, 1),
+                        ("feature-selection", "New shape: (100, 5)", False, 2),
+                        ("feature-selection", "Compressed Shape: (8, 2)", False, 3),
+                        ("feature-engineering", "'learning' 'love' 'machine'", False, 4),
+                    ]:
+                        check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
                 driver.quit()
         print("BROWSER QA PASS: all 12 project handbooks at desktop/mobile, all 167 lesson routes at mobile, ZIPs, progress UI, metadata and no horizontal overflow/hydration errors.")

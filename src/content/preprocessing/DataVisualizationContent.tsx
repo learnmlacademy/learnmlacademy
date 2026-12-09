@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   Code,
@@ -652,6 +653,20 @@ plt.show()`}
             </div>
           }
         />
+        <PythonCodeRunner code={`import matplotlib.pyplot as plt
+
+days = [1, 2, 3, 4, 5, 6]
+sales = [15, 12, 18, 25, 23, 30]
+
+# Create a scatter plot representing Sales over Days
+plt.figure(figsize=(6, 4))
+plt.scatter(days, sales, color='#3b82f6', s=100, alpha=0.8)
+
+plt.title("Daily Sales Comparison")
+plt.xlabel("Day")
+plt.ylabel("Sales")
+plt.grid(True, linestyle='--', alpha=0.5)
+plt.show()`} packages={["matplotlib"]} title="Generate the scatter plot" showCode={false} />
       </div>
 
       {/* 2. Line Chart */}
@@ -838,6 +853,18 @@ plt.show()`}
             </div>
           }
         />
+        <PythonCodeRunner code={`import matplotlib.pyplot as plt
+
+months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+temperature = [20, 22, 25, 28, 30, 32]
+
+plt.figure(figsize=(6, 4))
+plt.plot(months, temperature, color='#ef4444', marker='o', linewidth=2)
+
+plt.title("Monthly Temperature Trend")
+plt.xlabel("Month")
+plt.ylabel("Temperature (C)")
+plt.show()`} packages={["matplotlib"]} title="Generate the line chart" showCode={false} />
       </div>
 
       {/* 3. Bar Chart */}

@@ -414,6 +414,15 @@ print(scaled)`}
  [ 0.4472136 ]
  [ 1.34164079]]`}
       />
+      <PythonCodeRunner code={`from sklearn.preprocessing import StandardScaler
+import pandas as pd
+
+data = pd.DataFrame({'Salary': [20000, 30000, 40000, 50000]})
+
+scaler = StandardScaler()
+scaled = scaler.fit_transform(data)
+
+print(scaled)`} packages={["scikit-learn","pandas"]} title="Run standardization" showCode={false} />
 
       <p>
         Standardization is commonly useful for SVM, PCA, many linear/logistic
@@ -454,6 +463,13 @@ print("Robust:", np.round(RobustScaler().fit_transform(data).ravel(), 3).tolist(
         output={`Standard: [-0.356, -0.355, -0.355, -0.354, -0.353, -0.353, -0.352, -0.351, 2.828]
 Robust: [-1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1245.875]`}
       />
+      <PythonCodeRunner code={`from sklearn.preprocessing import RobustScaler, StandardScaler
+import numpy as np
+
+data = np.array([25000, 27000, 29000, 31000, 33000,
+                 35000, 37000, 39000, 10000000]).reshape(-1, 1)
+print("Standard:", np.round(StandardScaler().fit_transform(data).ravel(), 3).tolist())
+print("Robust:", np.round(RobustScaler().fit_transform(data).ravel(), 3).tolist())`} packages={["scikit-learn","numpy"]} title="Compare robust and standard scaling" showCode={false} />
 
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
         4. Unit Vector Scaling
@@ -481,6 +497,11 @@ normalizer = Normalizer()
 print(normalizer.fit_transform(X))`}
         output={`[[0.6 0.8]]`}
       />
+      <PythonCodeRunner code={`from sklearn.preprocessing import Normalizer
+
+X = [[3, 4]]
+normalizer = Normalizer()
+print(normalizer.fit_transform(X))`} packages={["scikit-learn"]} title="Run unit vector scaling" showCode={false} />
 
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
         Feature Scaling vs Normalization vs Standardization
@@ -577,6 +598,20 @@ pipeline.fit(X_train, y_train)
 print(pipeline.predict(X_test))`}
         output={`[0 1]`}
       />
+      <PythonCodeRunner code={`from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('model', LogisticRegression())
+])
+
+X_train = [[1000, 1], [1500, 2], [2200, 3], [2800, 4]]
+y_train = [0, 0, 1, 1]
+X_test = [[1800, 2], [2600, 4]]
+pipeline.fit(X_train, y_train)
+print(pipeline.predict(X_test))`} packages={["scikit-learn"]} title="Run the scaling and prediction pipeline" showCode={false} />
       <div className="bg-slate-50 p-4 border rounded shadow-sm text-sm">
         <strong>Why Pipelines Matter:</strong> They help keep preprocessing
         consistent and reduce the risk of data leakage during training,
