@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { TransformerBlockDiagram } from "../../components/diagrams/TransformerBlockDiagram";
 
@@ -45,6 +46,23 @@ export function AttentionTransformersContent({ focus = "sequence" }: { focus?: "
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Attention Is a Weighted Lookup</h2><p className="text-lg leading-relaxed">Modern dot-product attention gives every item three learned views. If one token representation is x, the model calculates q=xW<sub>Q</sub>, k=xW<sub>K</sub> and v=xW<sub>V</sub>. The token representation comes from the previous layer; the three W matrices are initialized and then learned during training; Q, K and V are recalculated from the current input on every forward pass.</p><p className="text-lg leading-relaxed">A <strong>query</strong> states what the current position needs. A <strong>key</strong> advertises what a candidate position contains. A <strong>value</strong> carries the information to retrieve. Query–key similarity determines how much of each value enters the result.</p><div className="not-prose rounded-2xl bg-slate-950 p-5 text-white md:p-6"><p className="text-xs font-extrabold uppercase tracking-[0.15em] text-fuchsia-300">Scaled dot-product attention</p><p className="mt-2 overflow-x-auto whitespace-nowrap font-mono text-xl font-bold">Attention(Q,K,V) = softmax(QKᵀ / √d<sub>k</sub>)V</p><div className="mt-4 grid gap-3 md:grid-cols-4"><p className="rounded-lg bg-slate-800 p-3 text-xs leading-relaxed"><strong className="text-fuchsia-300">1. Multiply QKᵀ</strong><br />Dot products measure each query–key match.</p><p className="rounded-lg bg-slate-800 p-3 text-xs leading-relaxed"><strong className="text-fuchsia-300">2. Divide by √d<sub>k</sub></strong><br />Scaling controls score size as vector width grows.</p><p className="rounded-lg bg-slate-800 p-3 text-xs leading-relaxed"><strong className="text-fuchsia-300">3. Apply softmax</strong><br />Exponentiate and divide by the row sum to get positive weights totalling 1.</p><p className="rounded-lg bg-slate-800 p-3 text-xs leading-relaxed"><strong className="text-fuchsia-300">4. Multiply by V</strong><br />Scale each value by its weight and add the results.</p></div></div><div className="not-prose mt-5 rounded-2xl border border-indigo-200 bg-indigo-50 p-5 md:p-6"><h3 className="text-xl font-bold text-indigo-950">One query chooses between two source values</h3><p className="mt-2 text-slate-700">For a calculation we can see completely, manually choose q=[1,0], k₁=[1,0], k₂=[0,1], v₁=[10,2] and v₂=[2,8]. Their two components make d<sub>k</sub>=2; it is calculated from vector width, not chosen separately.</p><div className="mt-4 grid gap-3 md:grid-cols-3"><p className="rounded-lg bg-white p-4 font-mono text-sm leading-7"><strong>1. Scores</strong><br />q·k₁=1×1+0×0=1<br />q·k₂=1×0+0×1=0<br />scaled=[1/√2,0]=[0.707,0]</p><p className="rounded-lg bg-white p-4 font-mono text-sm leading-7"><strong>2. Softmax</strong><br />e⁰·⁷⁰⁷≈2.028, e⁰=1<br />sum=3.028<br />weights≈[0.67,0.33]</p><p className="rounded-lg bg-white p-4 font-mono text-sm leading-7"><strong>3. Retrieve</strong><br />[6.70,1.34]+[0.66,2.64]<br />≈ <strong>[7.36,3.98]</strong></p></div><p className="mt-4 text-sm leading-relaxed text-slate-700"><strong>Interpretation:</strong> the query matches key 1 more strongly, so the output resembles v₁ while still mixing in v₂. Real q, k and v vectors are model-produced; the values—not the keys—are what get averaged.</p></div></section>
 
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the attention mathematics in Python</h2>
+      <PythonCodeRunner title="Compute scaled dot-product attention step by step" description="Use the exact query, keys and values from the hand calculation. Python retains full precision until display, so the final values differ slightly from the rounded intermediate arithmetic above." code={`from math import sqrt, exp
+
+q = [1, 0]
+keys = [[1, 0], [0, 1]]
+values = [[10, 2], [2, 8]]
+scores = [sum(a*b for a,b in zip(q,k))/sqrt(len(q)) for k in keys]
+e = [exp(s-max(scores)) for s in scores]
+weights = [v/sum(e) for v in e]
+context = [sum(w*v[j] for w,v in zip(weights,values))
+           for j in range(len(values[0]))]
+print("Scaled scores:", [round(s,3) for s in scores])
+print("Attention weights:", [round(w,3) for w in weights])
+print("Context vector:", [round(c,3) for c in context])`} packages={[]} />
+    </section>
+
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">A Short Bridge to Transformer Attention</h2><p className="text-lg leading-relaxed"><strong>Self-attention</strong> lets positions within one sequence exchange information: queries, keys and values come from that same sequence. <strong>Cross-attention</strong> connects two sequences: decoder queries retrieve keys and values created by the encoder. Attention removes the fixed-context bottleneck; the next lesson shows what happens when attention becomes the main architecture.</p></section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">What to Carry Into the Next Lesson</h2><div className="not-prose rounded-2xl border border-violet-200 bg-violet-50 p-6"><ol className="m-0 space-y-2 pl-5 text-violet-950"><li>Seq2seq learning transforms one ordered sequence into another, possibly with a different length.</li><li>A recurrent encoder summarizes source information and a decoder predicts target tokens from source context and target history.</li><li>One final encoder state can become a bottleneck for long or detailed inputs.</li><li>Attention forms a new weighted source summary for each decoder step.</li><li>Self-attention and cross-attention extend the same weighted-lookup idea; the next lesson shows how Transformers organize them into a full architecture.</li></ol></div></section>
@@ -66,6 +84,39 @@ export function AttentionTransformersContent({ focus = "sequence" }: { focus?: "
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Training Is Parallel; Generation Is Autoregressive</h2><div className="not-prose grid gap-4 md:grid-cols-2"><div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5"><p className="text-xs font-extrabold uppercase tracking-wide text-emerald-700">Training with teacher forcing</p><ol className="mt-3 space-y-2 pl-5 text-sm text-emerald-950"><li>Feed all shifted correct target tokens.</li><li>Apply the causal mask.</li><li>Predict every next-token distribution together.</li><li>Compute cross-entropy against the target IDs.</li></ol></div><div className="rounded-xl border border-fuchsia-200 bg-fuchsia-50 p-5"><p className="text-xs font-extrabold uppercase tracking-wide text-fuchsia-700">Autoregressive generation</p><ol className="mt-3 space-y-2 pl-5 text-sm text-fuchsia-950"><li>Begin with the start token or prompt.</li><li>Predict a distribution for the next token.</li><li>Select/sample one token and append it.</li><li>Repeat until an end token or length limit.</li></ol></div></div><p className="mt-5 text-lg leading-relaxed">The mismatch matters: training conditions on correct previous targets, while inference conditions on its own generated history. Search/decoding choices such as greedy decoding, beam search and sampling change outputs without retraining the model.</p></section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Choose the Transformer Family From the Output You Need</h2><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[920px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Family</th><th className="p-3 text-left">Context rule</th><th className="p-3 text-left">Output</th><th className="p-3 text-left">Typical use</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{modelFamilyRows.map(([family,context,output,use])=><tr key={family} className="align-top"><td className="p-3 font-bold text-indigo-800">{family}</td><td className="p-3">{context}</td><td className="p-3">{output}</td><td className="p-3 text-emerald-800">{use}</td></tr>)}</tbody></table></div><p className="mt-5 text-lg leading-relaxed">These families are architectural patterns, not guarantees. A pretrained model matched to the language, domain, context length, licence, accuracy needs and hardware is usually a better starting point than training a Transformer from scratch.</p></section>
+
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the attention mathematics in Python</h2>
+      <PythonCodeRunner title="Compute a causal self-attention matrix" description="Use toy Q, K and V matrices from a three-token sequence. Mask future keys before softmax, so each row has access only to its own and earlier tokens. The supplied projections are illustrative, not trained." code={`import numpy as np
+
+Q = K = np.array([[1.,0.],[0.,1.],[1.,1.]])
+V = np.array([[10.,2.],[2.,8.],[4.,4.]])
+scores = Q @ K.T / np.sqrt(Q.shape[1])
+mask = np.triu(np.ones(scores.shape,dtype=bool),k=1)
+scores = np.where(mask,-np.inf,scores)
+e = np.exp(scores-scores.max(axis=1,keepdims=True))
+weights = e/e.sum(axis=1,keepdims=True)
+output = weights @ V
+print("Attention matrix:")
+print(weights.round(3))
+print("Context vectors:")
+print(output.round(3))
+print("Future weights zero:", bool(np.all(weights[mask] == 0)))
+print("Row sums:", weights.sum(axis=1).round(6).tolist())`} packages={["numpy"]} />
+      <PythonCodeRunner title="Calculate positional encodings and attention head dimensions" description="Reproduce the original sinusoidal position example and the usual equal-width four-head split. These are architectural calculations, not a full Transformer model." code={`from math import sin, cos
+
+position, width = 1, 4
+encoding = []
+for i in range(width//2):
+    angle = position/10000**(2*i/width)
+    encoding.extend([sin(angle),cos(angle)])
+print("Position encoding:", [round(x,3) for x in encoding])
+
+model_width, heads = 128, 4
+assert model_width % heads == 0
+print("Features per head:", model_width//heads)
+print("Concatenated width:", heads*(model_width//heads))`} packages={[]} />
+    </section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Code the Masks Deliberately</h2><p className="text-lg leading-relaxed">PyTorch&apos;s reference Transformer expects embedded source and target tensors. The code below shows the important shape and mask relationship; a complete production system also needs tokenization, position encoding, an output vocabulary layer and a training loop.</p><div className="not-prose overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="bg-slate-800 px-4 py-2 font-mono text-xs text-slate-300">transformer_shapes_and_masks.py</div><pre className="overflow-x-auto bg-[#1e1e1e] p-5 font-mono text-sm leading-relaxed text-[#d4d4d4]">{`import torch
 from torch import nn
