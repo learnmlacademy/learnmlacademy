@@ -454,6 +454,11 @@ def main() -> None:
                         ("reinforcement-learning-intro", "Q-learning target: 5.0", False, 0),
                         ("reinforcement-learning-adv", "Updated Q-value: 11.3", False, 0),
                         ("reinforcement-learning-adv", "Steps: 8", False, 1),
+                        ("neural-networks", "0.60825903", False, 0),
+                        ("neural-networks", "Estimated pass chance: 67%", False, 1),
+                        ("activation-functions", "[0.659 0.242 0.099]", False, 0),
+                        ("loss-functions-deep-learning", "0.375 0.5", False, 0),
+                        ("backpropagation", "New loss: 0.5", False, 0),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
