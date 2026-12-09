@@ -427,6 +427,10 @@ def main() -> None:
                         ("feature-engineering", "25.666667", False, 0),
                         ("feature-engineering", "Blue", False, 1),
                         ("feature-engineering", "Held-out salary: [[0.0]]", False, 2),
+                        ("cost-functions", "Log Loss: 1.3562", False, 0),
+                        ("grid-random-search", "Random candidates: 4", False, 0),
+                        ("association-rules", "Beer -> Diapers: support=0.375, confidence=1.000, lift=2.000", False, 0),
+                        ("apriori", "Frequent itemsets: 6", False, 0),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
