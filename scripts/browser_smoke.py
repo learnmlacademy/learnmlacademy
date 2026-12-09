@@ -240,6 +240,7 @@ def check_parameterized_python(driver: webdriver.Chrome) -> None:
         ("logistic-regression", "Accuracy: 0.9825", "test_size", "228", None),
         ("knn", "Nearest Neighbors K = 3", "weights", "Weighting Scheme: distance", "distance"),
         ("decision-trees", "Splitting Criterion: gini", "criterion", "Splitting Criterion: entropy", "entropy"),
+        ("gradient-descent", "Final MSE Loss: 0.001074", "learning_rate", "Final MSE Loss: 0.000000", None),
     ]
     for slug, original, param, changed, choice in cases:
         driver.get(BASE + "/learn/" + slug)
@@ -431,6 +432,10 @@ def main() -> None:
                         ("grid-random-search", "Random candidates: 4", False, 0),
                         ("association-rules", "Beer -> Diapers: support=0.375, confidence=1.000, lift=2.000", False, 0),
                         ("apriori", "Frequent itemsets: 6", False, 0),
+                        ("gradient-descent", "Stuck at local min x = 1.13", False, 0),
+                        ("gradient-descent", "Step: 0.2705, Grad: 0.2646", False, 1),
+                        ("gradient-descent", "Layer 1 Gradient: 0.00098", False, 2),
+                        ("gradient-descent", "Clipped Gradient safe: 5.0", False, 3),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
