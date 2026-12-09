@@ -459,6 +459,9 @@ def main() -> None:
                         ("activation-functions", "[0.659 0.242 0.099]", False, 0),
                         ("loss-functions-deep-learning", "0.375 0.5", False, 0),
                         ("backpropagation", "New loss: 0.5", False, 0),
+                        ("deep-learning-optimizers", "Step 2: SGD=3.750, momentum=3.615", False, 0),
+                        ("deep-learning-optimizers", "AdamW weight: 3.896", False, 1),
+                        ("deep-learning-optimizers", "Final loss: 0.000053", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
