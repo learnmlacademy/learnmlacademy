@@ -444,6 +444,8 @@ def main() -> None:
                         ("online-learning", "[30.]", False, 0),
                         ("online-learning", "Streamed samples: 1000", False, 1),
                         ("semi-supervised", "Test accuracy: 0.889", False, 0),
+                        ("multi-armed-bandits", "Total reward: 673 / 1000 rounds", False, 0),
+                        ("multi-armed-bandits", "Total reward: 705", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
