@@ -449,6 +449,8 @@ def main() -> None:
                         ("exponential-smoothing", "SES next forecast: 113.58", False, 0),
                         ("exponential-smoothing", "Holt next 3: [168.18, 176.78, 185.38]", False, 1),
                         ("exponential-smoothing", "Holt-Winters next 3: [182.0, 186.5, 192.0]", False, 2),
+                        ("arima", "MA forecast: 18.0", False, 0),
+                        ("arima", "Held-out forecasts: [115.5, 115.75]", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
