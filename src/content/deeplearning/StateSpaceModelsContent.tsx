@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function StateUpdateFigure() {
@@ -55,6 +56,45 @@ export function StateSpaceModelsContent() {
         <h2 className="mb-4 text-2xl font-bold text-indigo-800">From Classical to Selective SSMs</h2>
         <p className="text-lg leading-relaxed">Structured SSMs parameterize the state update so long sequences can be processed efficiently. Selective variants make parts of the update depend on the current input, allowing the model to preserve or suppress information conditionally. These architectures need task-specific evidence: compare quality, latency, memory, tooling and long-context behavior with recurrent and attention baselines.</p>
       </section>
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run state-space model calculations in Python</h2>
+        <PythonCodeRunner title="Calculate state updates and output readings" description="Reproduce the scalar example with A=0.9, B=0.2 and the supplied initial state. Choose C=1.0 and D=0.1 to illustrate the readout and direct input path. These are teaching parameters, not fitted weights." code={`A, B, C, D = 0.9, 0.2, 1.0, 0.1
+state = 0.5
+for t, x in enumerate([1.0, 0.0, 2.0], 1):
+    retained = A * state
+    written = B * x
+    state = retained + written
+    y = C * state + D * x
+    print(f"Step {t}: retained={retained:.4f}, written={written:.4f}")
+    print(f"State={state:.4f}, output={y:.4f}")`} />
+        <PythonCodeRunner title="Compare recurrent processing and convolution" description="For fixed scalar A, B, C and D and zero initial state, a linear time-invariant discrete SSM has an equivalent causal convolution. Calculate the impulse-response coefficients and verify both methods on the same input." code={`from math import isclose
+A, B, C, D = 0.9, 0.2, 1.0, 0.1
+x = [1., 0., 2., 0.]
+state = 0.0
+recurrent = []
+for value in x:
+    state = A * state + B * value
+    recurrent.append(C * state + D * value)
+
+kernel = [C * B * A**k for k in range(len(x))]
+kernel[0] += D
+convolution = [sum(kernel[k] * x[t-k] for k in range(t+1))
+               for t in range(len(x))]
+print("Impulse response:", [round(v, 4) for v in kernel])
+print("Recurrent output:", [round(v, 4) for v in recurrent])
+print("Convolution output:", [round(v, 4) for v in convolution])
+print("Outputs agree:", all(isclose(a,b) for a,b in zip(recurrent,convolution)))`} />
+        <PythonCodeRunner title="Illustrate input-dependent memory selection" description="Compare a fixed recurrence with a manually designed input-dependent write gate on a synthetic stream. This is an analogy for selective state updates, not an implementation of Mamba or a trained selective SSM." code={`readings = [1., 100., 2., 100., 3.]
+# For this toy sensor, 100 is a known invalid reading.
+fixed = selected = 0.0
+for x in readings:
+    fixed = 0.9 * fixed + 0.2 * x
+    gate = 0.0 if x == 100.0 else 1.0
+    selected = 0.9 * selected + gate * 0.2 * x
+    print(f"Input={x:.0f}, gate={gate:.0f}, fixed={fixed:.3f}, selected={selected:.3f}")
+print(f"Final selected state: {selected:.3f}")`} />
+      </section>
+
       <section>
         <h2 className="mb-4 border-b pb-2 text-2xl font-bold text-indigo-800">Related Learning</h2>
         <div className="not-prose mb-10 grid gap-4 md:grid-cols-2">
