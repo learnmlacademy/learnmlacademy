@@ -394,10 +394,10 @@ def main() -> None:
                     ]:
                         check_python_pilot(driver, slug, expected, False)
                     for slug, expected, plot, runner_index in [
-                        ("feature-engineering", "400.0", False, 0),
-                        ("feature-engineering", "41-100", False, 1),
-                        ("feature-engineering", "13.815512", False, 2),
-                        ("feature-engineering", "Is_Weekend", False, 3),
+                        ("feature-engineering", "400.0", False, 3),
+                        ("feature-engineering", "41-100", False, 4),
+                        ("feature-engineering", "13.815512", False, 5),
+                        ("feature-engineering", "Is_Weekend", False, 6),
                         ("data-visualization", "ACTUAL PYTHON OUTPUT", True, 0),
                         ("data-visualization", "ACTUAL PYTHON OUTPUT", True, 1),
                         ("eda", "Mean: 70.8", True, 0),
@@ -409,12 +409,12 @@ def main() -> None:
                         ("feature-scaling", "[0 1]", False, 4),
                         ("encoding-categorical", "Scikit-Learn OneHotEncoder:", False, 1),
                         ("encoding-categorical", "[2.]", False, 2),
-                        ("encoding-categorical", "[3 2 3 1 3 2]", False, 3),
-                        ("encoding-categorical", "(5, 1)", False, 4),
+                        ("encoding-categorical", "[3 2 3 1 3 2]", False, 4),
+                        ("encoding-categorical", "(5, 1)", False, 5),
                         ("feature-selection", "[5 1]]", False, 1),
                         ("feature-selection", "New shape: (100, 5)", False, 2),
                         ("feature-selection", "Compressed Shape: (8, 2)", False, 3),
-                        ("feature-engineering", "'learning' 'love' 'machine'", False, 4),
+                        ("feature-engineering", "'learning' 'love' 'machine'", False, 7),
                         ("regression-intro", "Random Forest RMSE: 3.24", False, 0),
                         ("classification-intro", "Predicted class: Pass", False, 0),
                         ("naive-bayes", "Prediction for 'free money now': spam", False, 1),
@@ -423,6 +423,10 @@ def main() -> None:
                         ("overfitting-underfitting", "test MSE = 0.022", False, 0),
                         ("hyperparameter-tuning", "Candidates evaluated: 4", False, 0),
                         ("handling-missing-data", "Median imputation", False, 1),
+                        ("encoding-categorical", "Unknown category: True", False, 3),
+                        ("feature-engineering", "25.666667", False, 0),
+                        ("feature-engineering", "Blue", False, 1),
+                        ("feature-engineering", "Held-out salary: [[0.0]]", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
