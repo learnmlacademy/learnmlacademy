@@ -488,6 +488,9 @@ def main() -> None:
                         ("graph-neural-networks", "Updated B: 2.433", False, 0),
                         ("graph-neural-networks", "Degrees with self-loops: [2, 3, 2]", False, 1),
                         ("graph-neural-networks", "Step 50: spread = 0.000", False, 2),
+                        ("state-space-models", "State=0.6500, output=0.7500", False, 0),
+                        ("state-space-models", "Outputs agree: True", False, 1),
+                        ("state-space-models", "Final selected state: 1.055", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
