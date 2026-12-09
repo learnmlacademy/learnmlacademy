@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   AlertTriangle,
@@ -258,6 +259,17 @@ batch_2 = [[40], [50]]
 scaler.partial_fit(batch_2)
 print(scaler.mean_)`}</code></pre>
       </div>
+        <PythonCodeRunner title="Update scaling statistics incrementally" code={`from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+batch_1 = [[10], [20], [30]]
+scaler.partial_fit(batch_1)
+print(scaler.mean_)
+
+batch_2 = [[40], [50]]
+scaler.partial_fit(batch_2)
+print(scaler.mean_)`} packages={["scikit-learn"]} showCode={false} />
 
       <div className="grid md:grid-cols-2 gap-5 mb-10 not-prose">
         <div className="bg-white border border-slate-200 rounded-xl p-5">
@@ -362,6 +374,63 @@ print("Streamed samples:", seen)
 print("First 3 batch accuracies:", [round(s, 3) for s in batch_scores[:3]])
 print("Prequential accuracy:", round(correct / seen, 3))`}</code></pre>
       </div>
+        <PythonCodeRunner title="Run test-then-train streaming evaluation" code={`import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+
+X, y = make_classification(
+    n_samples=1200,
+    n_features=10,
+    n_informative=6,
+    n_redundant=2,
+    class_sep=1.2,
+    flip_y=0.03,
+    random_state=42,
+)
+
+warmup = 200
+batch_size = 100
+classes = np.array([0, 1])
+
+# Use only historical data to learn scaling statistics.
+scaler = StandardScaler().fit(X[:warmup])
+
+model = SGDClassifier(
+    loss="log_loss",
+    learning_rate="constant",
+    eta0=0.01,
+    alpha=0.0001,
+    random_state=42,
+)
+
+# First incremental update.
+X0 = scaler.transform(X[:warmup])
+model.partial_fit(X0, y[:warmup], classes=classes)
+
+correct = 0
+seen = 0
+batch_scores = []
+
+for start in range(warmup, len(X), batch_size):
+    stop = min(start + batch_size, len(X))
+    X_batch = scaler.transform(X[start:stop])
+    y_batch = y[start:stop]
+
+    # 1. TEST FIRST: predict before learning this batch.
+    y_pred = model.predict(X_batch)
+    batch_scores.append(accuracy_score(y_batch, y_pred))
+    correct += (y_pred == y_batch).sum()
+    seen += len(y_batch)
+
+    # 2. THEN TRAIN on the newly labelled batch.
+    model.partial_fit(X_batch, y_batch)
+
+print("Warm-up samples:", warmup)
+print("Streamed samples:", seen)
+print("First 3 batch accuracies:", [round(s, 3) for s in batch_scores[:3]])
+print("Prequential accuracy:", round(correct / seen, 3))`} packages={["numpy","scikit-learn"]} showCode={false} />
 
       <div className="bg-white border border-slate-200 rounded-xl p-5 mb-10 not-prose">
         <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Expected output</p>

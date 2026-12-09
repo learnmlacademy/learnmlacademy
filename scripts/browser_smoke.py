@@ -436,6 +436,14 @@ def main() -> None:
                         ("gradient-descent", "Step: 0.2705, Grad: 0.2646", False, 1),
                         ("gradient-descent", "Layer 1 Gradient: 0.00098", False, 2),
                         ("gradient-descent", "Clipped Gradient safe: 5.0", False, 3),
+                        ("moving-average", "Next-period 3-value forecast: 60.0", False, 0),
+                        ("forecasting-basics", "MAE=9.60 RMSE=9.60", False, 0),
+                        ("forecasting-basics", "MAPE: 2.43%", False, 1),
+                        ("forecasting-basics", "validation=[10, 11]", False, 2),
+                        ("forecasting-basics", "Train rows: 60 | Test rows: 12", False, 3),
+                        ("online-learning", "[30.]", False, 0),
+                        ("online-learning", "Streamed samples: 1000", False, 1),
+                        ("semi-supervised", "Test accuracy: 0.889", False, 0),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:

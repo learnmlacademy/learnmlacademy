@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 
 export function ForecastingBasicsContent() {
@@ -294,6 +295,50 @@ print("Test: ", test.index[0].date(), "to", test.index[-1].date())
 # Train: 2021-01-01 to 2023-12-01
 # Test:  2024-01-01 to 2024-12-01`}</pre>
         </div>
+        <PythonCodeRunner title="Compare naive and seasonal-naive forecasts" code={`import numpy as np
+import pandas as pd
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+# Same 4-year monthly teaching series
+dates = pd.date_range("2021-01-01", periods=48, freq="MS")
+t = np.arange(48)
+seasonal_pattern = np.array([
+    -12, -8, -4, 0, 5, 10,
+     14,  9,  4, -2, -7, -9
+])
+
+sales = 100 + 0.8 * t + np.tile(seasonal_pattern, 4)
+ts = pd.Series(sales, index=dates, name="sales")
+
+# Hold out the final 12 months
+train = ts.iloc[:-12]
+test = ts.iloc[-12:]
+
+# Baseline 1: repeat the last observed value
+naive = pd.Series(train.iloc[-1], index=test.index)
+
+# Baseline 2: repeat the previous 12-month seasonal cycle
+seasonal_naive = pd.Series(
+    train.iloc[-12:].to_numpy(),
+    index=test.index
+)
+
+for name, preds in [
+    ("Naive", naive),
+    ("Seasonal naive", seasonal_naive)
+]:
+    mae = mean_absolute_error(test, preds)
+    rmse = mean_squared_error(test, preds) ** 0.5
+    print(f"{name:<15} MAE={mae:.2f} RMSE={rmse:.2f}")
+
+print("Train:", train.index[0].date(), "to", train.index[-1].date())
+print("Test: ", test.index[0].date(), "to", test.index[-1].date())
+
+# Output:
+# Naive           MAE=14.57 RMSE=16.74
+# Seasonal naive  MAE=9.60 RMSE=9.60
+# Train: 2021-01-01 to 2023-12-01
+# Test:  2024-01-01 to 2024-12-01`} packages={["numpy","pandas","scikit-learn"]} showCode={false} />
 
         <div className="not-prose rounded-xl border border-amber-200 bg-amber-50 p-5">
           <p className="font-bold text-amber-900">Do not memorize “seasonal naive is best.”</p>
@@ -396,6 +441,24 @@ print(f"MAPE: {mape:.2f}%")
 # RMSE: 3.35
 # MAPE: 2.43%`}</pre>
         </div>
+        <PythonCodeRunner title="Calculate forecast error metrics" code={`import numpy as np
+
+actual = np.array([120, 135, 128, 142, 130], dtype=float)
+predicted = np.array([118, 140, 125, 145, 133], dtype=float)
+
+errors = actual - predicted
+mae = np.mean(np.abs(errors))
+rmse = np.sqrt(np.mean(errors ** 2))
+mape = np.mean(np.abs(errors / actual)) * 100
+
+print(f"MAE:  {mae:.2f}")
+print(f"RMSE: {rmse:.2f}")
+print(f"MAPE: {mape:.2f}%")
+
+# Output:
+# MAE:  3.20
+# RMSE: 3.35
+# MAPE: 2.43%`} packages={["numpy"]} showCode={false} />
 
         <div className="not-prose rounded-xl border border-rose-200 bg-rose-50 p-5">
           <p className="font-bold text-rose-900">MAPE warning</p>
@@ -441,6 +504,22 @@ for i, (train_idx, valid_idx) in enumerate(cv.split(X), start=1):
 # Fold 2: train=[0, 1, 2, 3, 4, 5, 6, 7] validation=[8, 9]
 # Fold 3: train=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] validation=[10, 11]`}</pre>
         </div>
+        <PythonCodeRunner title="Run chronological validation splits" code={`import numpy as np
+from sklearn.model_selection import TimeSeriesSplit
+
+X = np.arange(12)
+cv = TimeSeriesSplit(n_splits=3, test_size=2)
+
+for i, (train_idx, valid_idx) in enumerate(cv.split(X), start=1):
+    print(
+        f"Fold {i}: train={train_idx.tolist()} "
+        f"validation={valid_idx.tolist()}"
+    )
+
+# Output:
+# Fold 1: train=[0, 1, 2, 3, 4, 5] validation=[6, 7]
+# Fold 2: train=[0, 1, 2, 3, 4, 5, 6, 7] validation=[8, 9]
+# Fold 3: train=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] validation=[10, 11]`} packages={["numpy","scikit-learn"]} showCode={false} />
 
         <div className="not-prose rounded-xl border border-amber-200 bg-amber-50 p-5">
           <p className="font-bold text-amber-900">Match the folds to the business horizon.</p>
@@ -534,6 +613,62 @@ print("First 3 model forecasts:", np.round(pred[:3], 2).tolist())
 # Gradient Boosting one-step MAE: 4.38
 # First 3 model forecasts: [144.02, 154.19, 155.89]`}</pre>
         </div>
+        <PythonCodeRunner title="Train a lag-feature forecast and compare the baseline" code={`import numpy as np
+import pandas as pd
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.metrics import mean_absolute_error
+
+rng = np.random.default_rng(42)
+dates = pd.date_range("2019-01-01", periods=84, freq="MS")
+t = np.arange(84)
+
+sales = (
+    100
+    + 0.7 * t
+    + 12 * np.sin(2 * np.pi * t / 12)
+    + rng.normal(0, 2, 84)
+)
+
+df = pd.DataFrame({"sales": sales}, index=dates)
+df["lag_1"] = df["sales"].shift(1)
+df["lag_2"] = df["sales"].shift(2)
+df["lag_12"] = df["sales"].shift(12)
+df["month"] = df.index.month
+df = df.dropna()
+
+features = ["lag_1", "lag_2", "lag_12", "month"]
+
+# Last 12 target months are evaluated chronologically
+train = df.iloc[:-12]
+test = df.iloc[-12:]
+
+model = GradientBoostingRegressor(
+    n_estimators=100,
+    max_depth=2,
+    learning_rate=0.05,
+    random_state=42
+)
+model.fit(train[features], train["sales"])
+
+pred = model.predict(test[features])
+naive_pred = test["lag_1"].to_numpy()
+
+print("Train rows:", len(train), "| Test rows:", len(test))
+print(
+    "Naive one-step MAE:",
+    round(mean_absolute_error(test["sales"], naive_pred), 2)
+)
+print(
+    "Gradient Boosting one-step MAE:",
+    round(mean_absolute_error(test["sales"], pred), 2)
+)
+print("First 3 model forecasts:", np.round(pred[:3], 2).tolist())
+
+# Output:
+# Train rows: 60 | Test rows: 12
+# Naive one-step MAE: 4.58
+# Gradient Boosting one-step MAE: 4.38
+# First 3 model forecasts: [144.02, 154.19, 155.89]`} packages={["numpy","pandas","scikit-learn"]} showCode={false} />
 
         <div className="not-prose rounded-xl border border-indigo-200 bg-indigo-50 p-5">
           <p className="font-bold text-indigo-950">What exactly did this ML example evaluate?</p>

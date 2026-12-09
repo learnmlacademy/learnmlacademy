@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   AlertTriangle,
@@ -301,6 +302,53 @@ print("Unlabeled training samples:", unlabeled_count)
 print("Held-out test samples:", len(y_test))
 print("Test accuracy:", round(accuracy_score(y_test, predictions), 3))`}</pre>
       </div>
+        <PythonCodeRunner title="Train label spreading with twelve known labels" code={`import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.semi_supervised import LabelSpreading
+from sklearn.metrics import accuracy_score
+
+X, y = load_iris(return_X_y=True)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.30,
+    random_state=42,
+    stratify=y
+)
+
+rng = np.random.default_rng(42)
+y_semi = np.full_like(y_train, -1)
+
+# Keep only 4 known labels from each class.
+for class_id in np.unique(y_train):
+    class_rows = np.where(y_train == class_id)[0]
+    labeled_rows = rng.choice(class_rows, size=4, replace=False)
+    y_semi[labeled_rows] = y_train[labeled_rows]
+
+labeled_count = np.sum(y_semi != -1)
+unlabeled_count = np.sum(y_semi == -1)
+
+model = make_pipeline(
+    StandardScaler(),
+    LabelSpreading(
+        kernel="knn",
+        n_neighbors=7,
+        alpha=0.2,
+        max_iter=100
+    )
+)
+
+model.fit(X_train, y_semi)
+predictions = model.predict(X_test)
+
+print("Labeled training samples:", labeled_count)
+print("Unlabeled training samples:", unlabeled_count)
+print("Held-out test samples:", len(y_test))
+print("Test accuracy:", round(accuracy_score(y_test, predictions), 3))`} packages={["numpy","scikit-learn"]} showCode={false} />
 
       <div className="bg-slate-900 rounded-xl p-5 mb-5 not-prose">
         <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Expected output</p>
