@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function AugmentationGalleryFigure() {
@@ -191,6 +192,27 @@ export function DataAugmentationContent() {
         <MixupFigure />
         <p className="text-lg leading-relaxed">For a transparent hand calculation, choose λ = 0.7. In real Mixup training, software usually samples λ from a Beta distribution whose shape is controlled by a developer-chosen hyperparameter. The cat and dog inputs come from the batch; their class IDs produce one-hot targets [1, 0, 0] and [0, 1, 0]. Because A contributes 0.7, B must contribute the remaining 1 − 0.7 = 0.3. Therefore the new target is 0.7[1,0,0] + 0.3[0,1,0] = <strong>[0.7, 0.3, 0]</strong>. The input pixels are blended with exactly the same two proportions, and the loss must accept soft targets. <strong>CutMix</strong> uses a patch from another image instead of blending every pixel, and weights the target according to the retained area. Both methods should be validated for the task; a visually strange mixture may not help specialized domains.</p>
       </section>
+
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the practical calculations in Python</h2>
+      <PythonCodeRunner title="Transform an image and its segmentation mask together" description="Use an illustrative grayscale image and binary mask. Horizontal reflection is applied to both arrays so pixel labels stay aligned; brightness changes only the image. These transformations must be appropriate for the actual task." code={`image = [[10,30,80],[20,40,90]]
+mask = [[0,0,1],[0,0,1]]
+flipped_image = [row[::-1] for row in image]
+flipped_mask = [row[::-1] for row in mask]
+bright = [[min(255,round(pixel*1.2)) for pixel in row]
+          for row in flipped_image]
+print("Flipped image:",flipped_image)
+print("Flipped mask:",flipped_mask)
+print("Brightened image:",bright)`} />
+      <PythonCodeRunner title="Mix inputs and soft labels" description="Use the lesson's lambda of 0.7 and two one-hot targets. Blend toy pixel arrays and labels with exactly the same weights." code={`lam = 0.7
+a,b = [0.2,0.8],[0.9,0.1]
+ya,yb = [1,0,0],[0,1,0]
+mix = lambda u,v: [round(lam*i+(1-lam)*j,3) for i,j in zip(u,v)]
+print("Mixed pixels:",mix(a,b))
+print("Mixed target:",mix(ya,yb))
+print("Training presentations:",1000*20)
+print("Independent stored images:",1000)`} />
+    </section>
 
       <section>
         <h2 className="mb-4 text-2xl font-bold text-indigo-800">Build Separate Training and Validation Pipelines</h2>
