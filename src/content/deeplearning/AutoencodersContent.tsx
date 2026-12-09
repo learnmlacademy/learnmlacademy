@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function AutoencoderArchitectureFigure() {
@@ -53,6 +54,44 @@ export function AutoencodersContent() {
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">A Variational Autoencoder Learns a Distribution</h2><p className="text-lg leading-relaxed">An ordinary autoencoder maps each input to one code. Empty regions between training codes may decode unpredictably, so arbitrary sampling is not guaranteed to produce plausible data. A Variational Autoencoder (VAE) asks the encoder for parameters of a distribution—commonly mean μ and diagonal variance σ²—then samples a latent z for the decoder.</p><VAEFigure /><div className="not-prose rounded-2xl bg-slate-950 p-5 text-white md:p-6"><p className="text-xs font-extrabold uppercase tracking-[0.15em] text-fuchsia-300">VAE objective for one example</p><p className="mt-2 overflow-x-auto whitespace-nowrap font-mono text-lg font-bold">L = L<sub>reconstruction</sub> + β D<sub>KL</sub>(q<sub>φ</sub>(z|x) ‖ p(z))</p><p className="mt-3 text-sm leading-relaxed text-slate-200">The reconstruction term rewards explaining x from z. The KL term measures how far the encoder&apos;s distribution q<sub>φ</sub> is from a chosen prior p(z), often N(0,I); adding it discourages isolated, irregular latent regions. β is a developer-chosen hyperparameter that multiplies this regularization before addition. β=1 gives the usual VAE objective; larger or smaller values change the reconstruction–regularity trade-off.</p></div></section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Sampling and KL Divergence With Numbers</h2><div className="not-prose rounded-2xl border border-fuchsia-200 bg-fuchsia-50 p-5 md:p-6"><h3 className="text-xl font-bold text-fuchsia-950">One latent dimension</h3><p className="mt-2 text-slate-700">For a visible calculation, assume the encoder produced μ=0.5 and σ=0.8, then use one illustrative random draw ε=0.25 from N(0,1). In real training μ and σ are network outputs for each input, while ε is freshly sampled by the framework.</p><div className="mt-4 grid gap-3 md:grid-cols-2"><div className="rounded-lg bg-white p-4"><p className="font-bold text-fuchsia-900">Reparameterized sample</p><p className="mt-2 font-mono text-sm leading-7">z=μ+σε<br />=0.5+(0.8×0.25)<br />=<strong>0.70</strong></p><p className="mt-2 text-xs leading-relaxed text-slate-600">Multiply to scale unit noise, then add μ to shift its centre.</p></div><div className="rounded-lg bg-white p-4"><p className="font-bold text-fuchsia-900">KL to N(0,1)</p><p className="mt-2 font-mono text-sm leading-7">KL=½(μ²+σ²−1−ln σ²)<br />=½(0.25+0.64−1−ln 0.64)<br />≈½(0.336)=<strong>0.168</strong></p><p className="mt-2 text-xs leading-relaxed text-slate-600">This closed form compares the shifted, scaled encoder distribution with the unit-normal prior.</p></div></div><p className="mt-4 text-sm leading-relaxed text-slate-700"><strong>Interpretation:</strong> z remains random, but gradients can flow through μ and σ because ε contains the sampling randomness. The positive KL cost reflects that N(0.5,0.8²) differs from the unit-normal prior.</p></div></section>
+
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the autoencoder mathematics in Python</h2>
+      <PythonCodeRunner title="Calculate reconstruction error" description="Reproduce the three-feature reconstruction example using the supplied input and hypothetical decoder output." code={`x = [1.0, 0.5, 0.0]
+reconstruction = [0.8, 0.4, 0.1]
+errors = [a-b for a,b in zip(x,reconstruction)]
+squared = [e**2 for e in errors]
+print("Errors:", [round(e,2) for e in errors])
+print("Squared errors:", [round(e,2) for e in squared])
+print(f"Reconstruction MSE: {sum(squared)/len(x):.2f}")`} packages={[]} />
+      <PythonCodeRunner title="Train a small linear autoencoder" description="Train a two-input, one-latent-unit linear encoder and decoder using gradient descent on synthetic paired features. This toy model demonstrates a learned bottleneck, not a production denoising network." code={`import numpy as np
+X = np.array([[-2.,-2.],[-1.,-1.],[1.,1.],[2.,2.]])
+encoder = np.array([[0.2],[0.3]])
+decoder = np.array([[0.3,0.2]])
+lr = 0.05
+def mse():
+    return np.mean((X @ encoder @ decoder-X)**2)
+print(f"Initial MSE: {mse():.6f}")
+for _ in range(300):
+    z = X @ encoder
+    reconstruction = z @ decoder
+    grad = 2*(reconstruction-X)/X.size
+    d_decoder = z.T @ grad
+    d_encoder = X.T @ (grad @ decoder.T)
+    encoder -= lr*d_encoder
+    decoder -= lr*d_decoder
+print("Latent shape:", (X @ encoder).shape)
+print(f"Final MSE: {mse():.6f}")
+held_out = np.array([[1.5,1.5]])
+print("Held-out reconstruction:", (held_out @ encoder @ decoder).round(3).tolist())`} packages={["numpy"]} />
+      <PythonCodeRunner title="Calculate VAE sampling and KL divergence" description="Use the supplied encoder mean and standard deviation and a fixed illustrative noise draw. The KL term uses natural logarithms and a standard normal prior." code={`from math import log
+mu, sigma, epsilon = 0.5, 0.8, 0.25
+z = mu + sigma*epsilon
+variance = sigma**2
+kl = 0.5*(mu**2 + variance - 1 - log(variance))
+print(f"Sampled latent value: {z:.2f}")
+print(f"KL divergence: {kl:.3f}")`} packages={[]} />
+    </section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">A Small Denoising Autoencoder in PyTorch</h2><p className="text-lg leading-relaxed">This example assumes 28×28 grayscale inputs scaled to [0,1]. Gaussian noise creates x̃; the clean batch x is the target. The final sigmoid matches the chosen [0,1] output range, while MSE measures pixel reconstruction.</p><div className="not-prose overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="bg-slate-800 px-4 py-2 font-mono text-xs text-slate-300">denoising_autoencoder.py</div><pre className="overflow-x-auto bg-[#1e1e1e] p-5 font-mono text-sm leading-relaxed text-[#d4d4d4]">{`import torch
 from torch import nn
