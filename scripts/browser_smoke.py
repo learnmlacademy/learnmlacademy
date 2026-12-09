@@ -485,6 +485,9 @@ def main() -> None:
                         ("vision-transformers", "Token sequence shape: (5, 2)", False, 0),
                         ("vision-transformers", "Context: [1.203, 0.797]", False, 1),
                         ("vision-transformers", "Patch 8: 784 patches, 614656 scores, 785 tokens with CLS", False, 2),
+                        ("graph-neural-networks", "Updated B: 2.433", False, 0),
+                        ("graph-neural-networks", "Degrees with self-loops: [2, 3, 2]", False, 1),
+                        ("graph-neural-networks", "Step 50: spread = 0.000", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
