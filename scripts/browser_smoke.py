@@ -462,6 +462,12 @@ def main() -> None:
                         ("deep-learning-optimizers", "Step 2: SGD=3.750, momentum=3.615", False, 0),
                         ("deep-learning-optimizers", "AdamW weight: 3.896", False, 1),
                         ("deep-learning-optimizers", "Final loss: 0.000053", False, 2),
+                        ("weight-initialization", "He normal std: 0.707", False, 0),
+                        ("weight-initialization", "Scaled and shifted: [-2.183, -0.394, 1.394, 3.183]", False, 1),
+                        ("weight-initialization", "Layer row means: [0.0, 0.0, 0.0]", False, 2),
+                        ("deep-learning-regularization", "L2 penalty: 0.25, total: 0.85", False, 0),
+                        ("deep-learning-regularization", "Training output: [2.67, 0.0, 8.0, 10.67]", False, 1),
+                        ("deep-learning-regularization", "Smoothed target: [0.925, 0.025, 0.025, 0.025]", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:

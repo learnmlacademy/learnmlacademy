@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function DarkFormula({
@@ -292,6 +293,48 @@ export function InitializationNormalizationContent() {
           <table className="min-w-[940px] w-full text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Situation</th><th className="p-3 text-left">Good starting method</th><th className="p-3 text-left">Why</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{normChoices.map(([situation, choice, reason]) => <tr key={situation} className="align-top"><td className="p-3 font-bold text-slate-900">{situation}</td><td className="p-3 font-bold text-indigo-700">{choice}</td><td className="p-3 text-slate-700">{reason}</td></tr>)}</tbody></table>
         </div>
         <BatchNormModesFigure />
+      </section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the mathematics in Python</h2>
+        <PythonCodeRunner title="Calculate Xavier and He initialization scales" description="Calculate the distribution scales from the same four-input, six-output example. These are sampling parameters, not fixed weight values." code={`from math import sqrt
+from random import Random
+
+fan_in, fan_out = 4, 6
+xavier_std = sqrt(2 / (fan_in + fan_out))
+xavier_limit = sqrt(6 / (fan_in + fan_out))
+he_std = sqrt(2 / fan_in)
+print(f"Xavier normal std: {xavier_std:.3f}")
+print(f"Xavier uniform limit: {xavier_limit:.3f}")
+print(f"He normal std: {he_std:.3f}")
+
+rng = Random(42)
+weights = [[round(rng.gauss(0, he_std), 3)
+            for _ in range(fan_out)] for _ in range(fan_in)]
+print("Sample weight matrix:", weights)`} packages={[]} />
+        <PythonCodeRunner title="Calculate normalization, scale and shift" description="Use the lesson's population variance convention and include a small epsilon for numerical stability." code={`from math import sqrt
+x = [2, 4, 6, 8]
+mean = sum(x) / len(x)
+variance = sum((v - mean)**2 for v in x) / len(x)
+z = [(v - mean) / sqrt(variance + 1e-8) for v in x]
+y = [2 * v + 0.5 for v in z]
+print(f"Mean: {mean:.1f}, variance: {variance:.1f}")
+print("Standardized:", [round(v, 3) for v in z])
+print("Scaled and shifted:", [round(v, 3) for v in y])`} packages={[]} />
+        <PythonCodeRunner title="Compare batch and layer normalization axes" description="For a two-dimensional batch of examples by features, training-mode batch normalization uses column statistics, whereas layer normalization uses row statistics. No learned affine transformation is applied in this demonstration." code={`import numpy as np
+x = np.array([[1., 3., 5.], [2., 6., 10.], [3., 9., 15.]])
+def normalize(x, axis):
+    return (x - x.mean(axis=axis, keepdims=True)) / np.sqrt(
+        x.var(axis=axis, keepdims=True) + 1e-8)
+
+batch = normalize(x, axis=0)
+layer = normalize(x, axis=1)
+print("Batch normalized:")
+print(batch.round(3))
+print("Layer normalized:")
+print(layer.round(3))
+print("Batch column means:", batch.mean(axis=0).round(6).tolist())
+print("Layer row means:", layer.mean(axis=1).round(6).tolist())`} packages={["numpy"]} />
       </section>
 
       <section>

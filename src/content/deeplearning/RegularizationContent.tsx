@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function FormulaCard({
@@ -289,6 +290,38 @@ export function RegularizationContent() {
           <table className="w-full min-w-[980px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Observed situation</th><th className="p-3 text-left">Reasonable starting choice</th><th className="p-3 text-left">What it changes</th><th className="p-3 text-left">Important caution</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{techniqueRows.map(([situation, choice, action, caution]) => <tr key={situation} className="align-top"><td className="p-3 font-bold text-slate-900">{situation}</td><td className="p-3 font-bold text-indigo-700">{choice}</td><td className="p-3 text-slate-700">{action}</td><td className="p-3 text-amber-900">{caution}</td></tr>)}</tbody></table>
         </div>
         <div className="not-prose mt-5 rounded-xl border border-cyan-200 bg-cyan-50 p-5 text-sm leading-relaxed text-cyan-950"><strong>Data often beats penalties:</strong> if realistic, correctly labelled examples are available, more representative data or valid data augmentation can address the actual coverage problem. The next lesson explains augmentation and why transformations must preserve the label.</div>
+      </section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the mathematics in Python</h2>
+        <PythonCodeRunner title="Calculate L1 and L2 regularized objectives" description="Reproduce both penalties using the lesson's data loss and weights, without changing the penalty convention." code={`weights = [3, 4]
+data_loss = 0.60
+lam = 0.01
+l1 = lam * sum(abs(w) for w in weights)
+l2 = lam * sum(w**2 for w in weights)
+print(f"L1 penalty: {l1:.2f}, total: {data_loss + l1:.2f}")
+print(f"L2 penalty: {l2:.2f}, total: {data_loss + l2:.2f}")`} packages={[]} />
+        <PythonCodeRunner title="Apply inverted dropout in training and evaluation" description="Reproduce one fixed training mask, then sample many independent masks to demonstrate the expected activation value. Evaluation leaves activations unchanged." code={`from random import Random
+h = [2, 4, 6, 8]
+p = 0.25
+mask = [1, 0, 1, 1]
+out = [round(v * m / (1-p), 2) for v,m in zip(h,mask)]
+print("Training output:", out)
+print("Evaluation output:", h)
+
+rng = Random(42)
+totals = [0.0] * len(h)
+for _ in range(10000):
+    for i, v in enumerate(h):
+        if rng.random() >= p:
+            totals[i] += v / (1-p)
+print("Average across masks:", [round(v/10000, 2) for v in totals])`} packages={[]} />
+        <PythonCodeRunner title="Calculate label smoothing" description="Mix the one-hot target with a uniform distribution over four classes, using epsilon 0.1." code={`target = [1, 0, 0, 0]
+eps = 0.1
+classes = len(target)
+smooth = [(1-eps)*v + eps/classes for v in target]
+print("Smoothed target:", [round(v, 3) for v in smooth])
+print(f"Probability sum: {sum(smooth):.3f}")`} packages={[]} />
       </section>
 
       <section>
