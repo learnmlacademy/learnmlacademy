@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function SequenceFlowFigure() {
@@ -60,6 +61,35 @@ export function RecurrentSequenceContent() {
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Bidirectional Models Use Past and Future Context</h2><p className="text-lg leading-relaxed">A bidirectional RNN runs one recurrent layer from left to right and another from right to left, then combines their representations. This is useful when the entire sequence is already available—for example, labelling every word in a stored document. The word “bank” can then use words on both sides.</p><div className="not-prose rounded-xl border-l-4 border-rose-500 bg-rose-50 p-5"><p className="font-bold text-rose-950">Do not use future information when it would be unavailable</p><p className="mt-2 text-sm leading-relaxed text-rose-900">A live forecasting system at 10:00 cannot use readings from 10:05. A bidirectional encoder on such training windows leaks the future and creates unrealistic evaluation. Use a causal, forward-only model for real-time prediction.</p></div></section>
 
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Which Sequence Model Should You Try?</h2><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[980px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Model</th><th className="p-3 text-left">How it carries context</th><th className="p-3 text-left">Reasonable starting situation</th><th className="p-3 text-left">Important limitation</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{comparisonRows.map(([model,context,use,limit])=><tr key={model} className="align-top"><td className="p-3 font-bold text-indigo-800">{model}</td><td className="p-3">{context}</td><td className="p-3 text-emerald-800">{use}</td><td className="p-3 text-rose-800">{limit}</td></tr>)}</tbody></table></div><p className="mt-5 text-lg leading-relaxed">For a small time-series or sequence-classification project, a one-layer GRU or LSTM is still an understandable, useful baseline. For large language modelling or parallel training, compare Transformer approaches. For extremely long streams, evaluate efficient attention or a supported SSM implementation—but measure quality, latency, memory and ecosystem maturity on your actual task.</p></section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the sequence model calculations</h2>
+        <p className="text-slate-700">These plain Python exercises reproduce the numerical examples above. The complete framework-based GRU classifier remains below.</p>
+        <PythonCodeRunner title="Calculate recurrent hidden states across time" description="Use the same two inputs and scalar weights as the hand calculation. Compare the second state with an update that ignores previous memory." code={`from math import tanh
+
+wx, wh, b = 0.5, 0.8, 0.0
+h = 0.0
+for t, x in enumerate([1.0, 0.5], 1):
+    previous = h
+    h = tanh(wx*x + wh*previous + b)
+    print(f"Time {t}: hidden state = {h:.3f}")
+print(f"Time 2 without memory: {tanh(wx*0.5+b):.3f}")`} />
+        <PythonCodeRunner title="Calculate LSTM memory and hidden state" description="Reproduce the lesson's scalar memory update using supplied gate outputs. This isolates the gate arithmetic rather than estimating gate weights." code={`from math import tanh
+old_c = 0.40
+forget, input_gate, candidate, output = 0.8, 0.3, 0.5, 0.9
+retained = forget * old_c
+accepted = input_gate * candidate
+c = retained + accepted
+h = output * tanh(c)
+print(f"Retained memory: {retained:.2f}")
+print(f"Accepted memory: {accepted:.2f}")
+print(f"New cell state: {c:.2f}")
+print(f"New hidden state: {h:.3f}")`} />
+        <PythonCodeRunner title="Calculate GRU updates and compare gate values" description="Use the convention in the lesson, where a larger update gate preserves more of the previous state. The candidate is supplied, not fitted." code={`old_h, candidate = 0.6, 0.2
+for z in [0.0, 0.25, 0.75, 1.0]:
+    h = (1-z)*candidate + z*old_h
+    print(f"Update gate {z:.2f}: hidden state = {h:.2f}")`} />
+      </section>
 
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">A Small GRU Classifier in PyTorch</h2><p className="text-lg leading-relaxed">The model below receives a batch shaped [batch, time, features]. The GRU returns an output for every padded time position and a final hidden state. Packing tells the GRU which positions are real, so a short sequence does not treat padding as data.</p><div className="not-prose overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="bg-slate-800 px-4 py-2 font-mono text-xs text-slate-300">gru_sequence_classifier.py</div><pre className="overflow-x-auto bg-[#1e1e1e] p-5 font-mono text-sm leading-relaxed text-[#d4d4d4]">{`import torch
 from torch import nn
