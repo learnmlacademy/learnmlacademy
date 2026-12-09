@@ -29,7 +29,7 @@
     },
     "/learn/regression-intro": {
       "path": "src/content/supervised/RegressionIntroContent.tsx",
-      "blob": "518fe97f617d6c3602166eda5cba8b720bb972f8"
+      "blob": "884cc2957f88608f283b397e3fb4b3c229a4bf1d"
     },
     "/learn/linear-regression": {
       "path": "src/content/supervised/LinearRegressionContent.tsx",

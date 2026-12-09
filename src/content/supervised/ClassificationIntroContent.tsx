@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   Tooltip as RechartsTooltip,
@@ -455,6 +456,16 @@ model.fit(X, y)
 
 prediction = model.predict([[4]])[0]
 print("Predicted class:", "Pass" if prediction == 1 else "Fail")`}</code></pre>
+        <PythonCodeRunner title="Run the study-hours classifier" code={`from sklearn.linear_model import LogisticRegression
+
+X = [[1], [2], [3], [4], [5], [6]]
+y = [0, 0, 0, 1, 1, 1]  # 0 = Fail, 1 = Pass
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X, y)
+
+prediction = model.predict([[4]])[0]
+print("Predicted class:", "Pass" if prediction == 1 else "Fail")`} packages={["scikit-learn"]} showCode={false} />
         <div className="bg-white border border-slate-200 rounded-lg p-4 font-mono text-slate-800">
           Predicted class: Pass
         </div>

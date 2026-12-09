@@ -690,6 +690,26 @@ prediction = model.predict(test_vector)
 print(f"Prediction for '{test_email[0]}': {prediction[0]}")`}</code>
           </pre>
         </div>
+        <PythonCodeRunner title="Run Multinomial Naive Bayes spam classification" code={`from sklearn.naive_bayes import MultinomialNB
+from sklearn.feature_extraction.text import CountVectorizer
+
+texts = ["win free money", "hello friend", "claim prize free"]
+y = ["spam", "ham", "spam"]
+
+# Convert text to frequency counts
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(texts)
+
+# Train Model
+model = MultinomialNB()
+model.fit(X, y)
+
+# Predict a new email
+test_email = ["free money now"]
+test_vector = vectorizer.transform(test_email)
+prediction = model.predict(test_vector)
+
+print(f"Prediction for '{test_email[0]}': {prediction[0]}")`} packages={["scikit-learn"]} showCode={false} />
         <div className="bg-slate-900 text-emerald-400 font-mono text-sm sm:text-base leading-relaxed p-4 border-t border-slate-700">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-3 h-3 rounded-full bg-rose-500"></div>
