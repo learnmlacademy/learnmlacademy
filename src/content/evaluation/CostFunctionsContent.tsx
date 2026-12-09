@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   AlertTriangle,
@@ -481,6 +482,28 @@ loss = log_loss(actual_clf, predicted_prob)
 print(f"Log Loss: {loss:.4f}")`}</code>
           </pre>
         </div>
+        <PythonCodeRunner title="Run MSE, MAE, RMSE and log loss" description="Run the original calculations on the same predictions." code={`from sklearn.metrics import (
+    mean_squared_error,
+    mean_absolute_error,
+    log_loss,
+)
+
+actual_reg = [100, 150, 200, 250]
+predicted_reg = [90, 140, 220, 230]
+
+mse = mean_squared_error(actual_reg, predicted_reg)
+mae = mean_absolute_error(actual_reg, predicted_reg)
+rmse = mse ** 0.5
+
+print(f"MSE: {mse:.1f}")
+print(f"MAE: {mae:.1f}")
+print(f"RMSE: {rmse:.2f}")
+
+actual_clf = [1, 0, 1]
+predicted_prob = [0.95, 0.10, 0.02]
+
+loss = log_loss(actual_clf, predicted_prob)
+print(f"Log Loss: {loss:.4f}")`} packages={["scikit-learn"]} showCode={false} />
 
         <div className="bg-slate-950 text-slate-100 p-5 rounded-xl font-mono text-sm mb-8 overflow-x-auto">
           <p className="text-slate-400 mb-2">Expected output</p>
