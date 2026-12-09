@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   LayoutGrid,
@@ -491,6 +492,16 @@ print("Classes: ", encoder.classes_)`}
 Encoded:  [1 0 1 1]
 Classes:  ['Fail' 'Pass']`}
       />
+      <PythonCodeRunner code={`from sklearn.preprocessing import LabelEncoder
+
+y = ['Pass', 'Fail', 'Pass', 'Pass']
+
+encoder = LabelEncoder()
+encoded_y = encoder.fit_transform(y)
+
+print("Original:", y)
+print("Encoded: ", encoded_y)
+print("Classes: ", encoder.classes_)`} packages={["scikit-learn"]} title="Run target label encoding" showCode={false} />
 
       <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded mb-8 mt-6 not-prose">
         <div className="flex items-center gap-2 text-yellow-800 font-bold mb-2">
