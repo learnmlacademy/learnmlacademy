@@ -629,6 +629,42 @@ print(df)`} packages={["pandas","numpy"]} title="Run the missing value imputatio
         </p>
       </div>
 
+      <h3 className="text-xl font-bold mt-8 mb-3">Compare missing-value strategies in one Python session</h3>
+      <p>The earlier examples reuse the same dataset. This combined browser exercise recreates that dataset and runs the missing-percentage, row and column removal, mean imputation and median imputation examples independently of one another. Compare which information is retained.</p>
+      <PythonCodeRunner code={`import pandas as pd
+import numpy as np
+
+data = {
+    'Name': ['Aman', 'Priya', 'Rohit', 'Sneha'],
+    'Age': [22, np.nan, 25, 28],
+    'Salary': [45000, 52000, np.nan, 61000]
+}
+
+df = pd.DataFrame(data)
+
+print("\\n--- Missing percentages ---")
+missing_pct = df.isna().mean() * 100
+print(missing_pct.round(1))
+
+print("\\n--- Dropping missing values ---")
+# Remove Rows with Missing Values:
+df_dropped_rows = df.dropna()
+print("Dropped Rows:\\n", df_dropped_rows)
+
+# Remove Columns with Missing Values:
+df_dropped_cols = df.dropna(axis=1)
+print("\\nDropped Columns:\\n", df_dropped_cols)
+
+print("\\n--- Mean imputation ---")
+df_mean = df.copy()
+df_mean['Salary'] = df_mean['Salary'].fillna(df_mean['Salary'].mean())
+print(df_mean)
+
+print("\\n--- Median imputation ---")
+df_median = df.copy()
+df_median['Salary'] = df_median['Salary'].fillna(df_median['Salary'].median())
+print(df_median)`} packages={["pandas","numpy"]} title="Compare four missing-value strategies" />
+
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2">
         Best Practices & Common Mistakes
       </h2>

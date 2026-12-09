@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   Target,
@@ -417,6 +418,12 @@ print("Final test accuracy:", round(accuracy_score(y_test, pred), 3))`}</code></
             <p>Final test accuracy: 0.933</p>
           </div>
         </div>
+
+        <section className="my-6">
+          <h3 className="text-xl font-bold text-slate-900 mb-3">Try a smaller grid search in your browser</h3>
+          <p>This separate example uses a Decision Tree and four candidate combinations, each evaluated on three training folds. That is 12 validation fits plus a final refit. The held-out test set is never used to choose the parameters. It illustrates the same procedure as the larger Random Forest example above, but has different results.</p>
+          <PythonCodeRunner title="Run a small hyperparameter search" code={"from sklearn.datasets import load_iris\nfrom sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\ncv = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)\nsearch = GridSearchCV(\n    DecisionTreeClassifier(random_state=42),\n    {\"max_depth\": [1, 3], \"min_samples_leaf\": [1, 5]},\n    cv=cv, scoring=\"accuracy\", n_jobs=1\n)\nsearch.fit(X_train, y_train)\nprint(\"Candidates evaluated:\", len(search.cv_results_[\"params\"]))\nprint(\"Best parameters:\", search.best_params_)\nprint(\"Mean validation accuracy:\", round(search.best_score_, 3))\nprint(\"Held-out test accuracy:\", round(accuracy_score(y_test, search.predict(X_test)), 3))"} packages={["scikit-learn"]} />
+        </section>
 
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
           <h3 className="text-xl font-bold text-slate-900 mb-4">How to read this result</h3>

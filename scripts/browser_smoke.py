@@ -421,6 +421,8 @@ def main() -> None:
                         ("bias-variance", "2 0.04 0.06", True, 0),
                         ("cross-validation", "Mean accuracy: 0.953", False, 0),
                         ("overfitting-underfitting", "test MSE = 0.022", False, 0),
+                        ("hyperparameter-tuning", "Candidates evaluated: 4", False, 0),
+                        ("handling-missing-data", "Median imputation", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
