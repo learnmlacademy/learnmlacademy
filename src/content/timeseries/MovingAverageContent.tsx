@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { Activity, AlertTriangle, CheckCircle2, Code, Layers, Target, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -333,6 +334,32 @@ print(df.round(2).to_string(index=False))
 next_forecast = df["Value"].tail(3).mean()
 print("Next-period 3-value forecast:", round(next_forecast, 2))`}</code></pre>
           </div>
+        <PythonCodeRunner title="Run trailing averages and one-step forecasting" code={`import pandas as pd
+
+# Sequential time-series observations
+df = pd.DataFrame({
+    "Value": [10, 20, 30, 40, 50, 60, 70]
+})
+
+# 3-period trailing Simple Moving Average (smoother)
+df["SMA_3"] = df["Value"].rolling(window=3).mean()
+
+# Recursive EMA matching: EMA_t = alpha*x_t + (1-alpha)*EMA_(t-1)
+df["EMA_3"] = df["Value"].ewm(span=3, adjust=False).mean()
+
+# One-step-ahead 3-period moving-average forecast.
+# shift(1) ensures the value at time t is not used to predict time t.
+df["MA_3_Forecast"] = (
+    df["Value"]
+    .shift(1)
+    .rolling(window=3)
+    .mean()
+)
+
+print(df.round(2).to_string(index=False))
+
+next_forecast = df["Value"].tail(3).mean()
+print("Next-period 3-value forecast:", round(next_forecast, 2))`} packages={["pandas"]} showCode={false} />
           <div className="bg-[#1e1e1e] text-emerald-400 p-4 font-mono text-sm border-t border-slate-700 overflow-x-auto">
             <p className="mb-2">Expected output:</p>
             <pre className="!m-0">{` Value  SMA_3  EMA_3  MA_3_Forecast
