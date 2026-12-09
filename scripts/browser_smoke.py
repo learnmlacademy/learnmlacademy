@@ -473,6 +473,9 @@ def main() -> None:
                         ("cnn", "Convolution parameters: 1792", False, 2),
                         ("cnn-architectures-resnet", "With bottleneck: 15360", False, 0),
                         ("cnn-architectures-resnet", "After ReLU: [2.5, 0]", False, 1),
+                        ("rnn-lstm", "Time 2: hidden state = 0.551", False, 0),
+                        ("rnn-lstm", "New hidden state: 0.394", False, 1),
+                        ("rnn-lstm", "Update gate 0.75: hidden state = 0.50", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
