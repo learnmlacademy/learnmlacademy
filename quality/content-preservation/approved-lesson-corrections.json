@@ -9,7 +9,7 @@
   "routes": {
     "/learn/bias-variance": {
       "path": "src/content/evaluation/BiasVarianceContent.tsx",
-      "blob": "7ae0d7613740132dded9b3bfa92ecfd98e356c26"
+      "blob": "490c103f3d2af49489835bcef3527e625ee5d2ab"
     },
     "/learn/data-visualization": {
       "path": "src/content/preprocessing/DataVisualizationContent.tsx",

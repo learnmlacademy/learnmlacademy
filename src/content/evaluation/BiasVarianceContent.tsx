@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   XAxis,
@@ -1043,6 +1044,37 @@ plt.legend()
 plt.show()`}</code>
         </pre>
       </div>
+      <PythonCodeRunner title="Compare training and test error across polynomial degrees" code={`import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+
+# Step 1 - Noisy quadratic data
+rng = np.random.default_rng(42)
+X = np.linspace(-1, 1, 20).reshape(-1, 1)
+y = 3 * X[:, 0]**2 + rng.normal(0, 0.25, 20)
+# Step 2 - Split before fitting
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.35, random_state=42
+)
+# Step 3 - Fit, evaluate and plot
+grid = np.linspace(-1, 1, 300).reshape(-1, 1)
+plt.scatter(X_train[:, 0], y_train, label="Train")
+plt.scatter(X_test[:, 0], y_test, label="Test")
+for degree in [1, 2, 12]:
+    model = make_pipeline(PolynomialFeatures(degree, include_bias=False),
+                          LinearRegression())
+    model.fit(X_train, y_train)
+    train_mse = mean_squared_error(y_train, model.predict(X_train))
+    test_mse = mean_squared_error(y_test, model.predict(X_test))
+    print(degree, round(train_mse, 3), round(test_mse, 3))
+    plt.plot(grid[:, 0], model.predict(grid), label=str(degree))
+plt.ylim(-1, 5)
+plt.legend()
+plt.show()`} packages={["numpy","scikit-learn","matplotlib"]} showCode={false} />
 
       <hr className="border-slate-200 mt-8 mb-10" />
 

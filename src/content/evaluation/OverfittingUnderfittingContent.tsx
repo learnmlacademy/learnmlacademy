@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, Columns, LineChart } from 'lucide-react';
 
@@ -417,6 +418,50 @@ for degree in [1, 3, 15]:
     )`}</code>
           </pre>
         </div>
+      <PythonCodeRunner title="Compare underfitting and overfitting on held-out data" code={`import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import mean_squared_error
+
+# 1. Reproducible noisy relationship
+rng = np.random.RandomState(42)
+X = np.linspace(0, 1, 40).reshape(-1, 1)
+y = np.sin(2 * np.pi * X[:, 0]) + rng.normal(0, 0.15, 40)
+
+# 2. Keep unseen data for evaluation
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.30,
+    random_state=42
+)
+
+# 3. Compare different model complexities
+for degree in [1, 3, 15]:
+    model = make_pipeline(
+        PolynomialFeatures(degree=degree, include_bias=False),
+        LinearRegression()
+    )
+
+    model.fit(X_train, y_train)
+
+    train_mse = mean_squared_error(
+        y_train,
+        model.predict(X_train)
+    )
+
+    test_mse = mean_squared_error(
+        y_test,
+        model.predict(X_test)
+    )
+
+    print(
+        f"Degree {degree:>2}: "
+        f"train MSE = {train_mse:.3f}, "
+        f"test MSE = {test_mse:.3f}"
+    )`} packages={["numpy","scikit-learn"]} showCode={false} />
 
         <div className="bg-slate-900 text-slate-100 rounded-xl p-5 font-mono text-sm mb-6 overflow-x-auto">
           <p>Degree&nbsp; 1: train MSE = 0.170, test MSE = 0.290</p>

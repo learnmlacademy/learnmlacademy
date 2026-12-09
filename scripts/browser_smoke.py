@@ -418,6 +418,9 @@ def main() -> None:
                         ("regression-intro", "Random Forest RMSE: 3.24", False, 0),
                         ("classification-intro", "Predicted class: Pass", False, 0),
                         ("naive-bayes", "Prediction for 'free money now': spam", False, 1),
+                        ("bias-variance", "2 0.04 0.06", True, 0),
+                        ("cross-validation", "Mean accuracy: 0.953", False, 0),
+                        ("overfitting-underfitting", "test MSE = 0.022", False, 0),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
