@@ -479,6 +479,9 @@ def main() -> None:
                         ("attention-transformers-deep-learning", "Context vector: [7.358, 3.981]", False, 0),
                         ("transformers-deep-learning", "Future weights zero: True", False, 0),
                         ("transformers-deep-learning", "Features per head: 32", False, 1),
+                        ("autoencoders", "Reconstruction MSE: 0.02", False, 0),
+                        ("autoencoders", "Held-out reconstruction: [[1.5, 1.5]]", False, 1),
+                        ("autoencoders", "KL divergence: 0.168", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
