@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { Lightbulb, Code, Layers, Eye, RefreshCw, ShoppingCart, Target } from 'lucide-react';
 
@@ -340,6 +341,7 @@ print(
     .to_string(index=False)
 )`}</code></pre>
           </div>
+        <PythonCodeRunner title="Run Apriori candidate pruning on five baskets" description="This standalone implementation demonstrates Apriori's candidate generation and pruning on the original five baskets. It uses the Python standard library; the full mlxtend example above remains available for rule generation." code={"from itertools import combinations\n\ntransactions = [\n    {\"Bread\", \"Milk\"}, {\"Bread\", \"Butter\"}, {\"Milk\", \"Butter\"},\n    {\"Bread\", \"Milk\", \"Butter\"}, {\"Bread\", \"Milk\"}\n]\nmin_support = 0.40\n\ndef support(items):\n    return sum(items <= basket for basket in transactions) / len(transactions)\n\nitems = sorted(set.union(*transactions))\nprevious = {frozenset([item]) for item in items}\nprevious = {itemset for itemset in previous if support(itemset) >= min_support}\nfrequent = set(previous)\nsize = 2\n\nwhile previous:\n    candidates = {\n        a | b for a in previous for b in previous\n        if len(a | b) == size\n    }\n    # Apriori principle: every (size-1) subset must be frequent.\n    candidates = {\n        c for c in candidates\n        if all(frozenset(s) in previous for s in combinations(c, size - 1))\n    }\n    previous = {c for c in candidates if support(c) >= min_support}\n    frequent.update(previous)\n    size += 1\n\nfor itemset in sorted(frequent, key=lambda s: (len(s), sorted(s))):\n    print(\", \".join(sorted(itemset)), f\"support={support(itemset):.2f}\")\nprint(\"Frequent itemsets:\", len(frequent))\nprint(\"Triple is frequent:\", frozenset(items) in frequent)"} />
         </div>
 
         <div className="bg-slate-900 text-slate-100 rounded-xl p-6 mb-8 overflow-x-auto">
