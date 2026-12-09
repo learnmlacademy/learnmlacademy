@@ -628,6 +628,19 @@ After Imputation:
 2  30.000000
 3  22.000000`}
       />
+      <PythonCodeRunner title="Run training-only mean imputation" code={`import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({'Age': [25, np.nan, 30, 22]})
+print("Original:\\n", df)
+
+# Mean imputation
+training_mean = df['Age'].mean()
+df['Age'] = df['Age'].fillna(training_mean)
+# A separate test row has a missing age; use the training mean.
+test = pd.DataFrame({'Age': [np.nan, 40]})
+test['Age'] = test['Age'].fillna(training_mean)
+print("\\nAfter Imputation:\\n", df)`} packages={["pandas","numpy"]} showCode={false} />
 
       <h3 className="text-xl font-bold mt-8 mb-2">
         2. Encoding Categorical Variables
@@ -653,6 +666,11 @@ print(encoded)`}
 1     1      0    0
 2     0      1    0`}
       />
+      <PythonCodeRunner title="Run one-hot feature creation" code={`import pandas as pd
+
+df = pd.DataFrame({'Color': ['Red', 'Blue', 'Green']})
+encoded = pd.get_dummies(df['Color'], dtype=int)
+print(encoded)`} packages={["pandas"]} showCode={false} />
 
       <h3 className="text-xl font-bold mt-8 mb-2">3. Feature Scaling</h3>
       <p>
@@ -692,6 +710,17 @@ print('Held-out salary:', scaler.transform(new_rows).round(2).tolist())`}
  [ 1.38873015]]
 Held-out salary: [[0.0]]`}
       />
+      <PythonCodeRunner title="Run train-only feature scaling" code={`from sklearn.preprocessing import StandardScaler
+import pandas as pd
+
+df = pd.DataFrame({'Salary': [50000, 60000, 100000]})
+scaler = StandardScaler()
+
+scaled = scaler.fit_transform(df)  # training rows only
+print(scaled)
+# Apply the same scaler to a separate test row.
+new_rows = pd.DataFrame({'Salary': [70000]})
+print('Held-out salary:', scaler.transform(new_rows).round(2).tolist())`} packages={["pandas","scikit-learn"]} showCode={false} />
 
       <h3 className="text-xl font-bold mt-8 mb-2">
         4. Creating Ratio and Interaction Features
