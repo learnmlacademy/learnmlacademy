@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { AlertTriangle, CheckCircle, Code, Lightbulb } from 'lucide-react';
 
@@ -350,6 +351,45 @@ print("RMSE:", round(rmse, 2))`}</code></pre>
       </div>
 
       <hr className="border-slate-200 my-8" />
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run ARIMA calculations in your browser</h2>
+        <p className="text-slate-700 leading-relaxed">Use these small dependency-free examples to connect the equations to real Python output. The full statsmodels workflow remains above for a local Python environment.</p>
+        <PythonCodeRunner title="Calculate AR, differencing and MA contributions" description="Reproduce the three hand calculations from the lesson. The AR and MA examples are separate models with given coefficients, not a fitted combined ARIMA model." code={`# AR(2): last two levels, with the newest first.
+ar = 10 + 0.6 * 50 + 0.2 * 46
+print(f"AR forecast: {ar:.1f}")
+
+# I(1): first differences of the original series.
+levels = [100, 108, 117]
+differences = [b - a for a, b in zip(levels, levels[1:])]
+print("First differences:", differences)
+
+# MA(1): use the previous innovation, not a rolling mean.
+previous_error = -4
+ma = 20 + 0.5 * previous_error
+print(f"MA forecast: {ma:.1f}")`} />
+        <PythonCodeRunner title="Fit and forecast a simple ARIMA(1,1,0) by hand" description="Estimate a zero-intercept AR(1) coefficient on first differences by conditional least squares using training observations only. This deliberately exact toy series illustrates integration and recursive forecasting, not realistic predictive performance or the full statsmodels likelihood fit." code={`train = [100, 108, 112, 114, 115]
+test = [115.5, 115.75]
+changes = [b - a for a, b in zip(train, train[1:])]
+
+# Fit change[t] = phi * change[t-1] using least squares.
+x, y = changes[:-1], changes[1:]
+phi = sum(a * b for a, b in zip(x, y)) / sum(a * a for a in x)
+print(f"Estimated AR coefficient: {phi:.2f}")
+
+# Forecast changes recursively, then reconstruct the levels.
+last_level = train[-1]
+last_change = changes[-1]
+predictions = []
+for _ in range(len(test)):
+    last_change = phi * last_change
+    last_level += last_change
+    predictions.append(last_level)
+
+print("Held-out forecasts:", predictions)
+mae = sum(abs(a - p) for a, p in zip(test, predictions)) / len(test)
+print(f"Held-out MAE: {mae:.2f}")`} />
+      </section>
 
       <div id="model-variants">
         <h2 className="text-2xl font-bold text-indigo-800 mb-6">ARIMA, SARIMA and Exogenous Variables</h2>
