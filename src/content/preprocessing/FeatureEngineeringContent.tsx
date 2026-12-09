@@ -874,6 +874,14 @@ print(X.toarray())`}
 [[0.         0.50154891 0.70490949 0.50154891 0.        ]
  [0.57615236 0.40993715 0.         0.40993715 0.57615236]]`}
       />
+      <PythonCodeRunner code={`from sklearn.feature_extraction.text import TfidfVectorizer
+
+texts = ["I love Machine Learning", "Machine Learning is powerful"]
+vectorizer = TfidfVectorizer()
+
+X = vectorizer.fit_transform(texts)
+print(vectorizer.get_feature_names_out())
+print(X.toarray())`} packages={["scikit-learn"]} title="Run TF-IDF text feature extraction" showCode={false} />
 
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2">
         Feature Engineering vs Feature Extraction vs Feature Selection
