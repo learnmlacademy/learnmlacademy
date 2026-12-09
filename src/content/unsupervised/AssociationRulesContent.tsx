@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { Code, Eye, Layers, RefreshCw, Target } from "lucide-react";
 
@@ -373,6 +374,7 @@ show = show.sort_values(
 
 print(show.round(3).to_string(index=False))`}</code></pre>
           </div>
+        <PythonCodeRunner title="Calculate support, confidence and lift" description="This browser exercise calculates the rule metrics directly on the same eight transactions without requiring mlxtend. It evaluates the four relevant directed rules rather than implementing a general-purpose rule miner." code={"transactions = [\n    {\"Bread\", \"Milk\"}, {\"Bread\", \"Milk\"}, {\"Bread\"}, {\"Milk\"},\n    {\"Diapers\", \"Beer\"}, {\"Diapers\", \"Beer\"},\n    {\"Diapers\", \"Beer\"}, {\"Diapers\"}\n]\n\ndef support(items):\n    return sum(items <= basket for basket in transactions) / len(transactions)\n\nfor left, right in [\n    (\"Bread\", \"Milk\"), (\"Milk\", \"Bread\"),\n    (\"Diapers\", \"Beer\"), (\"Beer\", \"Diapers\")\n]:\n    joint = support({left, right})\n    confidence = joint / support({left})\n    lift = confidence / support({right})\n    if joint >= 0.25 and confidence >= 0.60:\n        print(f\"{left} -> {right}: support={joint:.3f}, confidence={confidence:.3f}, lift={lift:.3f}\")"} />
         </div>
 
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8 overflow-x-auto">
