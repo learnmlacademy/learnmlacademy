@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   ArrowRight,
@@ -356,6 +357,54 @@ print(
       <p className="text-lg leading-relaxed mb-8">
         The examples use different toy series on purpose. SES is shown on level-like data, Holt on a trend, and Holt-Winters on a repeating monthly seasonal pattern. Do not compare the three printed forecast values with each other because they come from different datasets.
       </p>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the smoothing calculations in your browser</h2>
+        <p className="text-slate-700 leading-relaxed">These dependency-free Python exercises implement the mathematical updates directly. The original statsmodels example remains available above. Use the fixed parameters to follow the calculations before learning automated fitting.</p>
+        <PythonCodeRunner title="Calculate simple exponential smoothing step by step" description="Use the same observations, initial level and fixed alpha as the statsmodels example. Each printed row shows the level after observing that value." code={`sales = [100, 110, 105, 120, 118]
+alpha = 0.4
+level = 100.0
+
+for day, observed in enumerate(sales, start=1):
+    previous = level
+    level = alpha * observed + (1 - alpha) * previous
+    print(f"Day {day}: observed={observed}, level={level:.2f}")
+
+print(f"SES next forecast: {level:.2f}")`} />
+        <PythonCodeRunner title="Calculate Holt's level and trend updates" description="This teaching version fixes alpha at 0.4 and beta at 0.3 and starts with the first observation and the initial difference of 8. It is not the optimized statsmodels fit above, so the forecasts differ." code={`sales = [100, 108, 117, 125, 134, 143, 151, 160]
+alpha, beta = 0.4, 0.3
+level = float(sales[0])
+trend = float(sales[1] - sales[0])
+
+for day, observed in enumerate(sales[1:], start=2):
+    previous = level
+    level = alpha * observed + (1 - alpha) * (level + trend)
+    trend = beta * (level - previous) + (1 - beta) * trend
+    print(f"Day {day}: level={level:.2f}, trend={trend:.2f}")
+
+forecasts = [round(level + h * trend, 2) for h in range(1, 4)]
+print("Holt next 3:", forecasts)`} />
+        <PythonCodeRunner title="Calculate additive Holt-Winters seasonal forecasts" description="This controlled toy example uses known initial level, trend and seasonal offsets from the synthetic data generator, with fixed smoothing parameters. It demonstrates the recurrence, not parameter estimation or an unbiased test of forecast accuracy." code={`season = [-10, -7, -3, 2, 7, 12, 15, 10, 5, 1, -4, -8]
+period = len(season)
+sales = [120 + 1.5 * t + season[t % period] for t in range(48)]
+
+alpha, beta, gamma = 0.4, 0.3, 0.2
+level, trend = 120.0, 1.5
+
+# Initial level and trend refer to time zero.
+for t, observed in enumerate(sales[1:], start=1):
+    i = t % period
+    previous = level
+    level = alpha * (observed - season[i]) + (1 - alpha) * (level + trend)
+    trend = beta * (level - previous) + (1 - beta) * trend
+    season[i] = gamma * (observed - level) + (1 - gamma) * season[i]
+
+forecasts = [
+    round(level + h * trend + season[(len(sales) - 1 + h) % period], 2)
+    for h in range(1, 4)
+]
+print("Holt-Winters next 3:", forecasts)`} />
+      </section>
 
       <h2 className="text-2xl font-bold mt-10 mb-6 text-indigo-800 border-b pb-2">
         Going Deeper: What “Optimized” Means
