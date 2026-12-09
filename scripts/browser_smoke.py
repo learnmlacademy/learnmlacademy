@@ -415,6 +415,9 @@ def main() -> None:
                         ("feature-selection", "New shape: (100, 5)", False, 2),
                         ("feature-selection", "Compressed Shape: (8, 2)", False, 3),
                         ("feature-engineering", "'learning' 'love' 'machine'", False, 4),
+                        ("regression-intro", "Random Forest RMSE: 3.24", False, 0),
+                        ("classification-intro", "Predicted class: Pass", False, 0),
+                        ("naive-bayes", "Prediction for 'free money now': spam", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
