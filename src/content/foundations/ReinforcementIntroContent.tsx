@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { Gamepad2, BrainCircuit, Car, ArrowDownToDot, RefreshCcw, HandMetal, Target } from "lucide-react";
 
@@ -210,6 +211,16 @@ export function ReinforcementIntroContent() {
           <p>In full Q-learning, the old Q-value is not usually replaced instantly by 5. It is moved toward this target using a learning rate <strong>α</strong>. You will study that update in the advanced Reinforcement Learning lesson.</p>
         </div>
       </div>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Practice with real Python</h2>
+        <PythonCodeRunner title="Calculate the Q-learning target" description="Reproduce the worked example above. A target is not yet an updated Q-value." code={`reward = 2
+gamma = 0.5
+next_values = [3, 6, 1]
+best_future = max(next_values)
+print("Discounted future value:", gamma * best_future)
+print(f"Q-learning target: {reward + gamma * best_future:.1f}")`} />
+      </section>
 
       <h2 className="text-2xl font-bold mt-12 mb-6 text-indigo-800 border-b pb-2">
         The Exploration vs. Exploitation Trade-off
