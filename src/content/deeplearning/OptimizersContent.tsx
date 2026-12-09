@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function FormulaBox({
@@ -395,6 +396,60 @@ export function OptimizersContent() {
           </div>
           <p className="mt-4 text-sm leading-relaxed text-slate-600">AdamW is a strong modern starting point, especially for Transformer-style models, but “W” does not make tuning automatic. A decay that is too strong can underfit, and parameters such as biases and normalization scales are often placed in a no-decay parameter group.</p>
         </div>
+      </section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the optimizer mathematics in Python</h2>
+        <p className="text-slate-700">These exercises use ordinary Python to expose the calculations. The framework training examples later in this lesson remain unchanged.</p>
+        <PythonCodeRunner title="Calculate SGD and momentum updates" description="Use the same starting weight, learning rate and supplied gradients as the worked examples. Observe how momentum retains the earlier gradient." code={`w = 4.0
+lr = 0.1
+gradients = [1.5, 1.0]
+
+sgd = w
+momentum = w
+velocity = 0.0
+beta = 0.9
+for step, g in enumerate(gradients, 1):
+    sgd -= lr * g
+    velocity = beta * velocity + g
+    momentum -= lr * velocity
+    print(f"Step {step}: SGD={sgd:.3f}, momentum={momentum:.3f}")
+    print(f"Velocity: {velocity:.2f}")`} />
+        <PythonCodeRunner title="Calculate RMSProp, Adam and AdamW updates" description="Reproduce the lesson's independent one-step examples, including Adam bias correction and decoupled weight decay. RMSProp starts with the supplied prior squared-gradient average, whereas Adam starts with zero moments." code={`from math import sqrt
+
+w, g, lr = 4.0, 1.5, 0.1
+eps = 1e-8
+
+rho, s_previous = 0.9, 2.25
+s = rho * s_previous + (1 - rho) * g**2
+rmsprop = w - lr * g / (sqrt(s) + eps)
+print(f"RMSProp weight: {rmsprop:.3f}")
+
+beta1, beta2 = 0.9, 0.999
+m = (1 - beta1) * g
+v = (1 - beta2) * g**2
+m_hat = m / (1 - beta1)
+v_hat = v / (1 - beta2)
+update = lr * m_hat / (sqrt(v_hat) + eps)
+print(f"Adam corrected moments: {m_hat:.2f}, {v_hat:.2f}")
+print(f"Adam weight: {w - update:.3f}")
+
+decay = 0.01
+adamw = (1 - lr * decay) * w - update
+print(f"AdamW weight: {adamw:.3f}")`} />
+        <PythonCodeRunner title="Train a scalar model with gradient descent" description="Unlike the earlier supplied-gradient exercises, this example recomputes the gradient from the current model at every update. The quadratic objective has its minimum at weight 2." code={`w = 4.0
+lr = 0.1
+
+def loss(w):
+    return 0.5 * (w - 2)**2
+
+print(f"Initial loss: {loss(w):.6f}")
+for step in range(1, 51):
+    gradient = w - 2
+    w -= lr * gradient
+    if step in [1, 10, 50]:
+        print(f"Step {step}: weight={w:.6f}, loss={loss(w):.6f}")
+print(f"Final loss: {loss(w):.6f}")`} />
       </section>
 
       <section>
