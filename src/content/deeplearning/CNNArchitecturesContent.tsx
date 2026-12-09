@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function ArchitectureTimeline() {
@@ -152,6 +153,25 @@ block = BasicResidualBlock(channels=32)
 x = torch.randn(8, 32, 28, 28)
 y = block(x)
       print(y.shape)  # torch.Size([8, 32, 28, 28])`}</pre></div><p className="mt-4 text-sm leading-relaxed text-slate-600">If a block changes shape—for example 32 to 64 channels with stride 2—the shortcut also needs a projection that produces the same shape. Tensor addition cannot combine mismatched dimensions.</p><div className="not-prose mt-5 grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:grid-cols-2"><p className="text-sm leading-relaxed text-slate-700"><strong>Where the code dimensions come from:</strong> 8 is a chosen teaching batch size; 32 is the chosen channel count for the block; 28 × 28 is a sample spatial size. None of these values is learned.</p><p className="text-sm leading-relaxed text-slate-700"><strong>What the layers do internally:</strong> each 3 × 3 convolution learns filters, padding 1 preserves 28 × 28, BatchNorm normalizes each channel and learns scale/shift parameters, and <code>residual + x</code> performs elementwise addition.</p></div></section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the calculations in Python</h2>
+        <PythonCodeRunner title="Calculate receptive field growth and bottleneck cost" description="Compare two stride-one 3x3 convolutions with a single 5x5 convolution, assuming equal channel counts and excluding biases. Then calculate a 1x1 bottleneck before a 3x3 layer." code={`channels = 64
+print("Two 3x3 receptive field:", 1+2*(3-1))
+print("Two 3x3 weights:", 2*3*3*channels**2)
+print("One 5x5 weights:", 5*5*channels**2)
+direct = 3*3*192*32
+bottleneck = 192*32 + 3*3*32*32
+print("Direct 3x3 weights:", direct)
+print("With bottleneck:", bottleneck)`} />
+        <PythonCodeRunner title="Calculate a residual connection" description="Reproduce the lesson's numerical residual example with matching input and branch shapes, then apply ReLU." code={`x = [2, -1]
+branch = [0.5, 0.8]
+assert len(x) == len(branch)
+summed = [round(a+b, 2) for a,b in zip(x,branch)]
+activated = [max(0,v) for v in summed]
+print("Residual sum:", summed)
+print("After ReLU:", activated)`} />
+      </section>
 
       <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">In Practice, Start From a Pretrained Model</h2><p className="text-lg leading-relaxed">For most applied image projects, recreating AlexNet or training ResNet from random weights is not the first choice. A model pretrained on a large image collection has already learned useful visual features. Replace its classifier for your classes, begin with conservative fine-tuning, and validate latency, memory and accuracy on your own data.</p><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[900px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Project constraint</th><th className="p-3 text-left">Reasonable starting direction</th><th className="p-3 text-left">Why</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{[["Learning architecture mechanics","LeNet-like network or hand-built residual block","Small enough to trace every shape"],["General image baseline","Pretrained ResNet-18/50","Widely supported residual backbone"],["Very small device budget","MobileNet/EfficientNet-family lightweight variant","Designed for parameter/FLOP efficiency"],["Need simple feature extractor for legacy workflow","Pretrained VGG features","Easy sequential blocks, but heavy model"],["Large modern vision pretraining","Compare modern CNN with Vision Transformer","Global attention and convolutional bias trade off differently"]].map(([constraint, choice, why]) => <tr key={constraint}><td className="p-3 font-bold text-slate-900">{constraint}</td><td className="p-3 font-bold text-indigo-800">{choice}</td><td className="p-3 text-slate-700">{why}</td></tr>)}</tbody></table></div></section>
 
