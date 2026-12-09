@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function CnnJourneyFigure() {
@@ -434,6 +435,52 @@ export function CNNContent() {
         <h2 className="mb-4 text-2xl font-bold text-indigo-800">From Raw Class Scores to the Predicted Class</h2>
         <p className="text-lg leading-relaxed">The final linear layer produces one number per possible class. These raw numbers are called <strong>logits</strong>. A logit is evidence, not yet a probability: it may be negative, and the logits do not need to add to 1. <strong>Softmax</strong> converts the set into probabilities while preserving their order, and the largest probability becomes the predicted class.</p>
         <LogitsFlowFigure />
+      </section>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the calculations in Python</h2>
+        <PythonCodeRunner title="Calculate the complete convolution feature map" description="Use the exact input and kernel in the illustrated lesson. This is cross-correlation, the unflipped operation used by most CNN libraries." code={`image = [[1,1,0,0,0], [1,1,0,0,0], [1,1,0,0,0],
+         [0,0,0,1,1], [0,0,0,1,1]]
+kernel = [[1,0,-1], [1,0,-1], [1,0,-1]]
+
+def convolve(image, kernel, padding=0, stride=1):
+    h, w = len(image), len(image[0])
+    padded = [[0] * (w+2*padding) for _ in range(h+2*padding)]
+    for r in range(h):
+        for c in range(w):
+            padded[r+padding][c+padding] = image[r][c]
+    kh, kw = len(kernel), len(kernel[0])
+    return [[sum(padded[r+i][c+j]*kernel[i][j]
+                 for i in range(kh) for j in range(kw))
+             for c in range(0, len(padded[0])-kw+1, stride)]
+            for r in range(0, len(padded)-kh+1, stride)]
+
+result = convolve(image, kernel)
+print("Feature map:", result)
+for p, s in [(0,1), (1,1), (1,2)]:
+    out = convolve(image, kernel, p, s)
+    print(f"Padding={p}, stride={s}: {len(out)} x {len(out[0])}")`} />
+        <PythonCodeRunner title="Calculate max pooling and average pooling" description="Use the same four-by-four activation grid as the pooling illustration, with nonoverlapping two-by-two windows." code={`x = [[1,7,2,3], [5,4,1,6], [8,2,9,0], [3,1,4,5]]
+def pool(reducer):
+    return [[reducer([x[r+i][c+j] for i in range(2) for j in range(2)])
+             for c in range(0,4,2)] for r in range(0,4,2)]
+print("Max pool:", pool(max))
+print("Average pool:", pool(lambda values: sum(values)/len(values)))`} />
+        <PythonCodeRunner title="Trace CNN tensor shapes and parameter counts" description="Compute the shapes from the lesson's classifier architecture and compare a dense image layer with shared convolution filters. This is shape arithmetic, not model training." code={`def size(n, k, p=0, s=1):
+    return (n+2*p-k)//s+1
+
+n,c,h,w = 32,3,64,64
+h,w = size(h,3,1),size(w,3,1)
+c = 16
+print("Conv 1:", (n,c,h,w))
+h,w = size(h,2,0,2),size(w,2,0,2)
+print("Max pool:", (n,c,h,w))
+c,h,w = 32,size(h,3,1),size(w,3,1)
+print("Conv 2:", (n,c,h,w))
+print("Global average pool:", (n,c,1,1))
+print("Logits shape:", (n,4))
+print("Dense parameters:", 224*224*3*64+64)
+print("Convolution parameters:", 3*3*3*64+64)`} />
       </section>
 
       <section>

@@ -468,6 +468,11 @@ def main() -> None:
                         ("deep-learning-regularization", "L2 penalty: 0.25, total: 0.85", False, 0),
                         ("deep-learning-regularization", "Training output: [2.67, 0.0, 8.0, 10.67]", False, 1),
                         ("deep-learning-regularization", "Smoothed target: [0.925, 0.025, 0.025, 0.025]", False, 2),
+                        ("cnn", "Feature map: [[3, 3, 0], [2, 1, -1], [1, -1, -2]]", False, 0),
+                        ("cnn", "Max pool: [[7, 6], [8, 9]]", False, 1),
+                        ("cnn", "Convolution parameters: 1792", False, 2),
+                        ("cnn-architectures-resnet", "With bottleneck: 15360", False, 0),
+                        ("cnn-architectures-resnet", "After ReLU: [2.5, 0]", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
