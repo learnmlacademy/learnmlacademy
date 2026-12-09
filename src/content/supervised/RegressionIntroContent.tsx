@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   Target, TrendingUp, Code, Layers, GitBranch, Table as TableIcon,
@@ -512,6 +513,40 @@ print(f"Random Forest RMSE: {rf_rmse:.2f}")`}</code></pre>
             </div>
           </div>
 
+        <PythonCodeRunner title="Run the complete regression model comparison" code={`import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error
+
+# 30 synthetic house sizes and noisy prices in lakhs
+rng = np.random.default_rng(42)
+X = np.arange(1000, 4000, 100).reshape(-1, 1)
+y = 0.03 * X[:, 0] + rng.normal(0, 3, len(X))
+
+# Split: 80% Train, 20% Test
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Initialize Models
+lr_model = LinearRegression()
+rf_model = RandomForestRegressor(n_estimators=100, random_state=42)
+
+# Train (.fit)
+lr_model.fit(X_train, y_train)
+rf_model.fit(X_train, y_train)
+
+# Predict (.predict)
+lr_pred = lr_model.predict(X_test)
+rf_pred = rf_model.predict(X_test)
+
+# Calculate RMSE
+lr_rmse = np.sqrt(mean_squared_error(y_test, lr_pred))
+rf_rmse = np.sqrt(mean_squared_error(y_test, rf_pred))
+
+print(f"Linear Regression RMSE: {lr_rmse:.2f}")
+print(f"Random Forest RMSE: {rf_rmse:.2f}")`} packages={["numpy","scikit-learn"]} showCode={true} />
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4"><h3 className="font-bold">Residual analysis</h3><p>Calculate each residual as actual minus predicted. On validation data, plot residuals against predicted values. Curvature suggests missing nonlinear structure, a funnel suggests changing error variance, and isolated large residuals merit investigation. A random-looking band around zero is encouraging but does not prove the model is correct.</p></div>
           <div className="bg-[#0cf277]/10 border border-[#0cf277]/50 rounded-2xl p-6 shadow-sm">
              <h3 className="font-bold text-[#09994c] mb-4 uppercase tracking-wider flex items-center">
