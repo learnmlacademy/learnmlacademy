@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   AlertTriangle,
@@ -529,6 +530,82 @@ print("Random test accuracy:", round(
     accuracy_score(y_test, random_search.predict(X_test)), 3
 ))`}</code></pre>
           </div>
+        <PythonCodeRunner title="Compare grid search and random search" description="This browser version runs the same search serially (n_jobs=1) to avoid multiprocessing in the browser. The original example and search space are unchanged." code={`from sklearn.datasets import load_iris
+from sklearn.model_selection import (
+    train_test_split,
+    GridSearchCV,
+    RandomizedSearchCV,
+    StratifiedKFold,
+)
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+X, y = load_iris(return_X_y=True)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42,
+    stratify=y,
+)
+
+pipeline = Pipeline([
+    ("scale", StandardScaler()),
+    ("svc", SVC()),
+])
+
+cv = StratifiedKFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=42,
+)
+
+search_space = {
+    "svc__C": [0.1, 1, 10],
+    "svc__gamma": ["scale", 0.1, 0.01],
+}
+
+# Grid Search: all 3 x 3 = 9 combinations
+grid = GridSearchCV(
+    estimator=pipeline,
+    param_grid=search_space,
+    cv=cv,
+    scoring="accuracy",
+    refit=True,
+    n_jobs=1,
+)
+grid.fit(X_train, y_train)
+
+# Random Search: sample only 4 combinations
+random_search = RandomizedSearchCV(
+    estimator=pipeline,
+    param_distributions=search_space,
+    n_iter=4,
+    cv=cv,
+    scoring="accuracy",
+    random_state=42,
+    refit=True,
+    n_jobs=1,
+)
+random_search.fit(X_train, y_train)
+
+print("Grid candidates:", len(grid.cv_results_["params"]))
+print("Grid best:", grid.best_params_)
+print("Grid CV accuracy:", round(grid.best_score_, 3))
+print("Grid test accuracy:", round(
+    accuracy_score(y_test, grid.predict(X_test)), 3
+))
+
+print()
+print("Random candidates:", len(random_search.cv_results_["params"]))
+print("Random best:", random_search.best_params_)
+print("Random CV accuracy:", round(random_search.best_score_, 3))
+print("Random test accuracy:", round(
+    accuracy_score(y_test, random_search.predict(X_test)), 3
+))`} packages={["scikit-learn"]} showCode={true} />
           <div className="bg-slate-900 text-emerald-400 p-4 font-mono text-sm border-t border-slate-700 overflow-x-auto">
             <pre className="!m-0">{`Grid candidates: 9
 Grid best: {'svc__C': 1, 'svc__gamma': 0.1}
