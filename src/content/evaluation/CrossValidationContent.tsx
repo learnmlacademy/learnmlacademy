@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { AlertTriangle, Columns, Layers } from 'lucide-react';
 
@@ -395,6 +396,36 @@ print('Fold scores:', scores.round(3))
 print('Mean accuracy:', round(scores.mean(), 3))
 print('Std deviation:', round(scores.std(), 3))`}</code></pre>
         </div>
+      <PythonCodeRunner title="Run five-fold cross-validation on Iris" code={`from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+
+cv = StratifiedKFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=42
+)
+
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(max_iter=1000)
+)
+
+scores = cross_val_score(
+    model,
+    X,
+    y,
+    cv=cv,
+    scoring='accuracy'
+)
+
+print('Fold scores:', scores.round(3))
+print('Mean accuracy:', round(scores.mean(), 3))
+print('Std deviation:', round(scores.std(), 3))`} packages={["scikit-learn"]} showCode={false} />
 
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
           <p className="font-bold text-slate-900 mb-3">Expected output with these exact settings</p>
