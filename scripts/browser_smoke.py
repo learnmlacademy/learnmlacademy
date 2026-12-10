@@ -495,6 +495,12 @@ def main() -> None:
                         ("object-detection", "Kept IDs: [\'A\', \'C\', \'D\']", False, 1),
                         ("object-detection", "Dice: 0.800", False, 2),
                         ("object-detection", "Grad-CAM: [[0.5, 0.75], [0.0, 0.25]]", False, 3),
+                        ("transfer-learning", "Head-to-backbone update ratio: 100", False, 0),
+                        ("transfer-learning", "Prediction for x=4: 8.000", False, 1),
+                        ("self-supervised-few-shot-learning", "Contrastive loss: 0.408", False, 0),
+                        ("self-supervised-few-shot-learning", "Predicted class: 1", False, 1),
+                        ("data-augmentation-deep-learning", "Flipped mask: [[1, 0, 0], [1, 0, 0]]", False, 0),
+                        ("data-augmentation-deep-learning", "Mixed target: [0.7, 0.3, 0.0]", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:

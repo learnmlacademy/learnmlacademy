@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 
 function TransferJourneyFigure() {
@@ -52,6 +53,38 @@ export function TransferLearningContent({ focus = "transfer" }: { focus?: "trans
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Preprocessing Is Part of the Pretrained Model</h2><p className="text-lg leading-relaxed">Pretrained weights expect the channel order, resize/crop policy and normalization used during source training. A model may compile with incorrect preprocessing yet receive a distribution unlike anything it learned. Use the transform bundled with the weight object and save it with deployment code.</p><div className="not-prose rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5"><p className="font-bold text-amber-950">BatchNorm needs special attention</p><p className="mt-2 text-sm leading-relaxed text-amber-900">BatchNorm has learned affine parameters and running statistics. Freezing parameters does not make every framework&apos;s training/evaluation semantics identical. With small target batches, updating running statistics can damage predictions. Keep the intended mode explicit and verify running-stat behavior when unfreezing.</p></div></section>
 
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the practical calculations in Python</h2>
+      <PythonCodeRunner title="Compare frozen and fine-tuned weight updates" description="Reproduce the lesson's learning-rate arithmetic. Use the same supplied gradient for both weights, then compare frozen-backbone and fine-tuning stages." code={`gradient = 0.2
+backbone, head = 0.8, 0.3
+# Stage 1: update the head only.
+head -= 0.001 * gradient
+print(f"Frozen backbone: {backbone:.6f}")
+print(f"Updated head: {head:.6f}")
+# Stage 2: both weights may update at different rates.
+backbone -= 0.00001 * gradient
+head -= 0.001 * gradient
+print(f"Fine-tuned backbone: {backbone:.6f}")
+print(f"Head-to-backbone update ratio: {0.001/0.00001:.0f}")`} />
+      <PythonCodeRunner title="Train a target head, then unfreeze a toy backbone" description="A one-dimensional linear network with supplied source weights learns a new synthetic regression task. The head is trained first; then both parameters are updated. This illustrates parameter freezing, not actual image-model pretraining." code={`x = [1.,2.,3.]
+y = [2.,4.,6.]
+backbone, head = 1.5, 0.2
+def loss():
+    return sum((head*backbone*a-b)**2 for a,b in zip(x,y))/len(x)
+print(f"Initial loss: {loss():.4f}")
+for _ in range(100):
+    grad_head = sum(2*(head*backbone*a-b)*backbone*a for a,b in zip(x,y))/len(x)
+    head -= 0.01*grad_head
+print(f"Backbone after head training: {backbone:.3f}")
+print(f"Head-only loss: {loss():.6f}")
+for _ in range(20):
+    grad_head = sum(2*(head*backbone*a-b)*backbone*a for a,b in zip(x,y))/len(x)
+    grad_backbone = sum(2*(head*backbone*a-b)*head*a for a,b in zip(x,y))/len(x)
+    head -= 0.01*grad_head
+    backbone -= 0.001*grad_backbone
+print(f"Prediction for x=4: {head*backbone*4:.3f}")`} />
+    </section>
+
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">A Two-Stage PyTorch Workflow</h2><p className="text-lg leading-relaxed">This example adapts a pretrained ResNet-18 to three defect classes. The weight object supplies matching image transforms. Stage 1 trains only the replacement head. Stage 2 unfreezes the last residual block and rebuilds the optimizer with smaller backbone learning rate.</p><div className="not-prose overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="bg-slate-800 px-4 py-2 font-mono text-xs text-slate-300">staged_transfer_learning.py</div><pre className="overflow-x-auto bg-[#1e1e1e] p-5 font-mono text-sm leading-relaxed text-[#d4d4d4]">{`import torch
 from torch import nn
 from torchvision.models import resnet18, ResNet18_Weights
@@ -104,6 +137,25 @@ print(trainable[:5])`}</pre></div><div className="not-prose mt-4 grid gap-3 md:g
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Few-Shot Learning: Adapt from a Tiny Support Set</h2><p className="text-lg leading-relaxed"><strong>Few-shot learning</strong> evaluates whether a system can handle a new task or new classes from very few labelled examples. In a 5-way 1-shot image episode, the support set contains one labelled example for each of five classes. The model must classify separate query examples from those same episode classes.</p><p className="text-lg leading-relaxed">This is different from ordinary fine-tuning on a small dataset: few-shot methods are commonly trained across many episodes so the learning procedure matches how the model will be tested. <strong>Meta-learning</strong> is the broader idea of learning across tasks so adaptation to a new task becomes faster; metric-based prototypes are one approach, while optimization-based methods such as MAML learn an initialization that can adapt in a few gradient steps.</p><FewShotFigure /></section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Worked Example: Classify with Two Prototypes</h2><p className="text-lg leading-relaxed">A prototypical classifier embeds each support example, averages embeddings within a class, then assigns a query to the nearest class average (the <strong>prototype</strong>). The two-dimensional coordinates below are manually chosen teaching embeddings. In a real episode the encoder produces them from labelled support items and an unlabelled query.</p><div className="not-prose rounded-2xl border border-violet-200 bg-violet-50 p-5 md:p-6"><p className="font-mono text-sm leading-7 text-violet-950">class 1 supports: (1,1), (1,3)<br />prototype c₁ = ((1+1)/2, (1+3)/2) = <strong>(1,2)</strong><br /><br />class 2 supports: (5,1), (5,3)<br />prototype c₂ = <strong>(5,2)</strong><br /><br />query q = (2,2)<br />d(q,c₁) = √[(2−1)²+(2−2)²] = <strong>1</strong><br />d(q,c₂) = √[(2−5)²+(2−2)²] = <strong>3</strong></p><p className="mt-4 text-sm leading-relaxed text-slate-700"><strong>Why average and measure distance?</strong> Averaging creates one representative centre per class; Euclidean distance measures how far the query lies from each centre. The result is class 1 because distance 1 is smaller than distance 3. Real performance depends on whether the encoder learned a space where semantic classes form useful clusters.</p></div></section>
+
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the practical calculations in Python</h2>
+      <PythonCodeRunner title="Calculate contrastive loss" description="Reproduce the lesson's already temperature-scaled positive and negative scores, using stable softmax." code={`from math import exp,log
+scores = [2.,0.,1.]
+e = [exp(s-max(scores)) for s in scores]
+p = e[0]/sum(e)
+print(f"Positive probability: {p:.3f}")
+print(f"Contrastive loss: {-log(p):.3f}")`} />
+      <PythonCodeRunner title="Classify a query with few-shot prototypes" description="Average the support embeddings for each class and use Euclidean distance for a separate query. The embeddings are supplied for teaching." code={`from math import dist
+support = {1:[(1,1),(1,3)],2:[(5,1),(5,3)]}
+query = (2,2)
+prototypes = {label:tuple(sum(v)/len(v) for v in zip(*points))
+              for label,points in support.items()}
+distances = {label:dist(query,center) for label,center in prototypes.items()}
+print("Prototypes:",prototypes)
+print("Distances:",distances)
+print("Predicted class:",min(distances,key=distances.get))`} />
+    </section>
 
     <section><h2 className="mb-4 text-2xl font-bold text-indigo-800">Choose the Strategy That Matches the Data You Actually Have</h2><div className="not-prose overflow-x-auto rounded-xl border border-slate-200 shadow-sm"><table className="w-full min-w-[1050px] text-sm"><thead className="bg-slate-900 text-white"><tr><th className="p-3 text-left">Situation</th><th className="p-3 text-left">Strong first approach</th><th className="p-3 text-left">Why</th><th className="p-3 text-left">Main check</th></tr></thead><tbody className="divide-y divide-slate-100 bg-white">{[["Related public checkpoint + modest labelled target set","Transfer learning","Reuse broad features and train a target head","Compare frozen and fine-tuned validation results"],["Large in-domain unlabelled collection + few labels","Self-supervised pretraining, then transfer","Learn domain representations before using scarce labels","Probe/fine-tune against generic pretrained and scratch baselines"],["New classes arrive with 1–5 examples each","Few-shot metric/meta-learning","Make support/query adaptation part of training","Evaluate on genuinely unseen classes/tasks"],["Enough representative labels and compute","Supervised pretraining or training from scratch as a baseline","Direct objective may be simplest","Match compute, split and selection fairly"],["Different domain and weak source match","In-domain self-supervision or closer source model","Reduces source-target mismatch","Watch negative transfer and augmentation validity"]].map(([s,a,w,c])=><tr key={s} className="align-top"><td className="p-3 font-bold text-slate-900">{s}</td><td className="p-3 text-indigo-800">{a}</td><td className="p-3">{w}</td><td className="p-3 text-emerald-800">{c}</td></tr>)}</tbody></table></div><p className="mt-5 text-lg leading-relaxed">These methods can form one pipeline: self-supervise an encoder on unlabelled in-domain data, transfer it to episodic training, then classify new classes from a few support examples.</p></section>
     </>}
