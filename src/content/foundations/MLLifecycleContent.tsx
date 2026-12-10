@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { BookOpen } from "lucide-react";
 
@@ -271,6 +272,11 @@ export function MLLifecycleContent() {
         </div>
       </div>
       
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Try the concept in Python</h2>
+        <PythonCodeRunner title={"Follow a miniature house-price model lifecycle"} description={"Fit a simple regression using synthetic floor-area and price data, evaluate a separate holdout, and monitor one later labelled prediction. Prices are illustrative units, not market estimates."} code={"from sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n# Frame the problem, collect and prepare data.\nX_train, y_train = [[50],[60],[70],[80]], [100,120,140,160]\nX_test, y_test = [[90],[100]], [181,198]\n# Train and evaluate on separate data.\nmodel = LinearRegression().fit(X_train,y_train)\npred = model.predict(X_test)\nprint(f\"Holdout MAE: {mean_absolute_error(y_test,pred):.1f}\")\n# Illustrate inference, then compare with a later known price.\nestimate = model.predict([[110]])[0]\nprint(f\"New estimate: {estimate:.1f}\")\nactual = 245\nprint(f\"Later absolute error: {abs(actual-estimate):.1f}\")"} packages={["scikit-learn"]} />
+      </section>
+
       <h2 className="text-2xl font-bold mt-12 mb-6 text-slate-800 border-b pb-2">Final Summary</h2>
       <p className="text-lg leading-relaxed mb-6">
         The Machine Learning lifecycle is a structured, iterative process that turns a real problem and data into a model that can be evaluated, deployed, monitored, and improved. The stages are connected, and teams often move backward as well as forward when they discover new information.
