@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { ArrowRight, BookOpen, UserCheck, Search, Database, Stethoscope, Briefcase, ShoppingCart } from "lucide-react";
 
@@ -312,6 +313,11 @@ export function SupervisedIntroContent() {
           <p className="text-slate-700 text-base leading-relaxed">A supervised learning task where the goal is to predict a continuous numerical value (e.g., House Price).</p>
         </div>
       </div>
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Try the concept in Python</h2>
+        <PythonCodeRunner title={"Train a small supervised classifier"} description={"Use the four labelled student records from the lesson. The tree learns from study hours and attendance, then predicts a new row. Four synthetic records cannot establish real-world accuracy."} code={"from sklearn.tree import DecisionTreeClassifier\nX = [[1,55],[2,65],[4,80],[5,90]]\ny = [\"Fail\",\"Fail\",\"Pass\",\"Pass\"]\nmodel = DecisionTreeClassifier(max_depth=1,random_state=42).fit(X,y)\nprint(\"Training labels:\",y)\nprint(\"New student:\",[4.5,85])\nprint(\"Predicted class:\",model.predict([[4.5,85]])[0])"} packages={["scikit-learn"]} />
+      </section>
 
       <h2 className="text-2xl font-bold mt-12 mb-6 text-slate-800 border-b pb-2">Final Summary</h2>
 <p className="text-lg leading-relaxed mb-8">
