@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { DeepLearningIllustratedExample } from './DeepLearningIllustratedExample';
 
@@ -299,6 +300,11 @@ export function DeepLearningIntroContent() {
           </div>
         ))}
       </div>
+
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the practical calculations in Python</h2>
+      <PythonCodeRunner title={"Count parameters in a dense network"} description={"Start with the lesson's four inputs and three neurons, then add a second dense layer. Every neuron has one bias; all layers are fully connected."} code={"widths = [4, 3, 2]\ntotal = 0\nfor a, b in zip(widths, widths[1:]):\n    weights, biases = a*b, b\n    total += weights + biases\n    print(f\"{a} -> {b}: {weights} weights + {biases} biases = {weights+biases}\")\nprint(\"Total trainable parameters:\", total)"} />
+    </section>
 
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2">Summary</h2>
       <p className="text-lg leading-relaxed mb-4">

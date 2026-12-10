@@ -200,7 +200,17 @@ def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot:
 
     # Use a native click after the effect-driven readiness flag, not a click
     # on inert prerendered HTML. Analytics consent has already been declined.
-    button = WebDriverWait(driver, 30).until(ready_button)
+    try:
+        button = WebDriverWait(driver, 30).until(ready_button)
+    except TimeoutException as error:
+        states = driver.execute_script("""
+            return Array.from(document.querySelectorAll('[data-python-runner]')).map(r => ({
+                ready: r.dataset.pythonReady,
+                hidden: !!r.closest('[hidden]'),
+                buttons: Array.from(r.querySelectorAll('button')).map(b => b.textContent.trim())
+            }));
+        """)
+        raise AssertionError(f"{slug}: Python runner {runner_index} not visible/ready; states={states}; browser={driver.get_log('browser')[-10:]}") from error
     runner = driver.find_elements(By.CSS_SELECTOR, ready_selector)[runner_index]
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
     button.click()
@@ -509,6 +519,14 @@ def main() -> None:
                         ("saving-deploying-deep-models", "Raw storage reduction: 4x", False, 2),
                         ("deep-learning-nlp", "Cosine similarity: 0.990", False, 0),
                         ("deep-learning-nlp", "Predicted label: critical", False, 1),
+                        ("deep-learning-intro", "Total trainable parameters: 23", False, 0),
+                        ("math-foundations-deep-learning", "Pre-activation: 3.0", False, 0),
+                        ("math-foundations-deep-learning", "New loss: 0.04", False, 1),
+                        ("tensors-frameworks-gpus", "Unexpected broadcast shape: (4, 4)", False, 0),
+                        ("tensors-frameworks-gpus", "FP32 input: 19267584 bytes, 18.4 MiB", False, 1),
+                        ("neural-network-training-loop", "Updates per epoch: 3", False, 0),
+                        ("neural-network-training-loop", "New loss: 1.62", False, 1),
+                        ("neural-network-training-loop", "Validation changed weights: False", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
