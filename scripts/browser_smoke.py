@@ -482,6 +482,9 @@ def main() -> None:
                         ("autoencoders", "Reconstruction MSE: 0.02", False, 0),
                         ("autoencoders", "Held-out reconstruction: [[1.5, 1.5]]", False, 1),
                         ("autoencoders", "KL divergence: 0.168", False, 2),
+                        ("vision-transformers", "Token sequence shape: (5, 2)", False, 0),
+                        ("vision-transformers", "Context: [1.203, 0.797]", False, 1),
+                        ("vision-transformers", "Patch 8: 784 patches, 614656 scores, 785 tokens with CLS", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
