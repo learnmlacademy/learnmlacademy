@@ -301,6 +301,11 @@ export function DeepLearningIntroContent() {
         ))}
       </div>
 
+    <section className="not-prose space-y-5 mb-10">
+      <h2 className="text-2xl font-bold text-indigo-800">Run the practical calculations in Python</h2>
+      <PythonCodeRunner title={"Count parameters in a dense network"} description={"Start with the lesson's four inputs and three neurons, then add a second dense layer. Every neuron has one bias; all layers are fully connected."} code={"widths = [4, 3, 2]\ntotal = 0\nfor a, b in zip(widths, widths[1:]):\n    weights, biases = a*b, b\n    total += weights + biases\n    print(f\"{a} -> {b}: {weights} weights + {biases} biases = {weights+biases}\")\nprint(\"Total trainable parameters:\", total)"} />
+    </section>
+
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2">Summary</h2>
       <p className="text-lg leading-relaxed mb-4">
         Deep learning uses stacked layers of artificial neurons to learn useful representations from data. Its core training cycle — make a prediction, measure the error, calculate how each parameter affected that error, and update the parameters — repeats as the model learns. Larger datasets, accelerator hardware, and improved architectures and training methods have helped modern deep-learning systems scale to difficult tasks.
@@ -311,11 +316,6 @@ export function DeepLearningIntroContent() {
           For many structured tabular datasets, tree-based models such as XGBoost are strong, efficient baselines. Deep learning is especially valuable for images, audio, text and other data where useful representations are difficult to design by hand. Compare approaches on representative validation data instead of assuming that a deeper model must win.
         </p>
       </div>
-    <section className="not-prose space-y-5 mb-10">
-      <h2 className="text-2xl font-bold text-indigo-800">Run the practical calculations in Python</h2>
-      <PythonCodeRunner title={"Count parameters in a dense network"} description={"Start with the lesson's four inputs and three neurons, then add a second dense layer. Every neuron has one bias; all layers are fully connected."} code={"widths = [4, 3, 2]\ntotal = 0\nfor a, b in zip(widths, widths[1:]):\n    weights, biases = a*b, b\n    total += weights + biases\n    print(f\"{a} -> {b}: {weights} weights + {biases} biases = {weights+biases}\")\nprint(\"Total trainable parameters:\", total)"} />
-    </section>
-
       <h2 className="text-2xl font-bold text-indigo-800 mb-4 border-b pb-2">Continue Learning</h2>
       <div className="not-prose mb-10">
         <a href="/learn/neural-networks" className="block border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:bg-indigo-50 transition-colors no-underline">
