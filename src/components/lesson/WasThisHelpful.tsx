@@ -103,7 +103,7 @@ export function WasThisHelpful({ topicId, topicTitle, className }: WasThisHelpfu
           <label htmlFor={`feedback-note-${topicId}`} className="block text-xs font-medium text-slate-600 mb-1.5">
             {feedback === 'yes' ? 'What part did you find most useful? (Optional)' : 'How can we make this explanation clearer? (Optional)'}
           </label>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <input
               id={`feedback-note-${topicId}`}
               type="text"
