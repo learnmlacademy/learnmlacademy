@@ -90,6 +90,11 @@ To transform the platform into a world-class educational resource while upholdin
 
 ## Release 4: Client-Side Interactive Python Execution
 
+### Implementation audit — 2026-12-10
+- Confirmed all ten Phase 1 lesson sources contain actual Python execution controls and the Worker, hook, package allowlist and dedicated CSP are present on main.
+- Audited all 49 Modern AI lab scripts (16 Agentic AI, 17 GenAI, 16 LLM): their imports use the Python standard library and the static checks found no external network or process APIs. Browser runtime verification remains a separate quality gate.
+- The old PR #85 is superseded by newer runtime implementations; retain the missing contract test and roadmap corrections without reverting newer lesson or runner changes.
+
 ### Objectives
 1. **Complete Python Example Inventory**:
    - Audit the 49 JSON lab exercises and 98 content code blocks for browser compatibility.
@@ -100,14 +105,14 @@ To transform the platform into a world-class educational resource while upholdin
    - The ~12 MB Pyodide WASM runtime and scientific packages (`numpy`, `pandas`, `scikit-learn`, `matplotlib`) must be loaded strictly on-demand when the learner clicks "Run Code".
    - Zero impact on initial page load times or Lighthouse performance scores.
 4. **Phased Rollout Starting with 10 Priority Lessons**:
-   - Phase 1: `what-is-ml`, `linear-regression`, `train-test-split`, `decision-trees`, `kmeans`, `logistic-regression`, `evaluation-metrics`, `confusion-matrix`, `knn`, `pca`.
+   - Phase 1: `what-is-ml`, `linear-regression`, `train-test-split`, `decision-trees`, `kmeans`, `logistic-regression`, `roc-auc`, `confusion-matrix`, `knn`, `pca`.
    - Phase 2: Expand to all 49 Modern AI lab exercises.
 5. **Clear Execution Boundaries**:
    - Heavy deep learning (PyTorch, TensorFlow, large language models) and external API tools remain clearly labeled as local-only or Docker-based exercises.
 
 ### Quality Gates & Verification
 - Web Worker isolates user code from the main UI thread.
-- Memory limit and execution timeout (5-second ceiling) guard against infinite loops.
+- The 5-second execution timeout terminates the Worker for runaway computation. Source length, output and returned plots are bounded; no hard memory quota or production security sandbox is claimed.
 - Fallback to static code block display if WebAssembly is unsupported.
 
 ---
