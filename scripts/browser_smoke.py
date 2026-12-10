@@ -552,6 +552,7 @@ def main() -> None:
                         ("unsupervised-learning-intro", "Centers in grams: [125.0, 175.0]", False, 0),
                         ("batch-vs-online", "Results agree: True", False, 0),
                         ("ml-lifecycle", "Holdout MAE: 1.5", False, 0),
+                        ("xgboost", "Split gain: 2.00", False, 0),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
