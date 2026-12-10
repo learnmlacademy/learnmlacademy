@@ -547,6 +547,11 @@ def main() -> None:
                         ("ml-monitoring-drift", "PSI: 0.0412", False, 0),
                         ("production-ai-reliability", "Design B: cost per 1000 = 0.00185 USD", False, 0),
                         ("ml-system-design", "Capacity after one failure: 1750", False, 0),
+                        ("types-of-ml", "Updated action value: 2.0", False, 0),
+                        ("supervised-learning-intro", "Predicted class: Pass", False, 0),
+                        ("unsupervised-learning-intro", "Centers in grams: [125.0, 175.0]", False, 0),
+                        ("batch-vs-online", "Results agree: True", False, 0),
+                        ("ml-lifecycle", "Holdout MAE: 1.5", False, 0),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
