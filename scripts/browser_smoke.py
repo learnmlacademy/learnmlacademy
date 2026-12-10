@@ -501,6 +501,14 @@ def main() -> None:
                         ("self-supervised-few-shot-learning", "Predicted class: 1", False, 1),
                         ("data-augmentation-deep-learning", "Flipped mask: [[1, 0, 0], [1, 0, 0]]", False, 0),
                         ("data-augmentation-deep-learning", "Mixed target: [0.7, 0.3, 0.0]", False, 1),
+                        ("pinn-kan-topological-networks", "Exact physics loss: 0.0000", False, 0),
+                        ("pinn-kan-topological-networks", "KAN-style output: 10", False, 1),
+                        ("pinn-kan-topological-networks", "Boundary of boundary is zero: True", False, 2),
+                        ("saving-deploying-deep-models", "Case 2: max error=0.0001, class agrees=False, pass=False", False, 0),
+                        ("saving-deploying-deep-models", "Batch throughput: 178 images/s", False, 1),
+                        ("saving-deploying-deep-models", "Raw storage reduction: 4x", False, 2),
+                        ("deep-learning-nlp", "Cosine similarity: 0.990", False, 0),
+                        ("deep-learning-nlp", "Predicted label: critical", False, 1),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
