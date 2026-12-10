@@ -200,7 +200,17 @@ def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot:
 
     # Use a native click after the effect-driven readiness flag, not a click
     # on inert prerendered HTML. Analytics consent has already been declined.
-    button = WebDriverWait(driver, 30).until(ready_button)
+    try:
+        button = WebDriverWait(driver, 30).until(ready_button)
+    except TimeoutException as error:
+        states = driver.execute_script("""
+            return Array.from(document.querySelectorAll('[data-python-runner]')).map(r => ({
+                ready: r.dataset.pythonReady,
+                hidden: !!r.closest('[hidden]'),
+                buttons: Array.from(r.querySelectorAll('button')).map(b => b.textContent.trim())
+            }));
+        """)
+        raise AssertionError(f"{slug}: Python runner {runner_index} not visible/ready; states={states}; browser={driver.get_log('browser')[-10:]}") from error
     runner = driver.find_elements(By.CSS_SELECTOR, ready_selector)[runner_index]
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
     button.click()
