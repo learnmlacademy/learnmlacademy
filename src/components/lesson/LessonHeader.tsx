@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
+import { getTopicDateModified } from '../../utils/seoData';
 
 type LessonHeaderProps = {
   title: string;
@@ -45,7 +46,7 @@ export function LessonHeader({
   module,
   topicId,
   difficulty,
-  readTimeMinutes = 10,
+  readTimeMinutes,
   updatedDate,
   learningOutcomes,
 }: LessonHeaderProps) {
@@ -56,7 +57,8 @@ export function LessonHeader({
   const completed = topicId ? isCompleted(topicId) : false;
 
   const isRag = topicId === 'rag';
-  const effectiveUpdatedDate = updatedDate ?? (isRag ? 'Updated October 2026' : 'Updated March 2026');
+  const recordedDate = topicId ? getTopicDateModified(topicId) : undefined;
+  const effectiveUpdatedDate = updatedDate ?? (recordedDate ? `Recorded revision: ${recordedDate}` : undefined);
   const defaultOutcomes: [string, string, string] = isRag
     ? [
         'Two-phase architecture: offline indexing vs real-time retrieval',
@@ -64,9 +66,9 @@ export function LessonHeader({
         'When to choose standard prompting vs RAG vs fine-tuning',
       ]
     : [
-        'Intuitive core mechanisms & practical real-world intuition',
-        'Step-by-step mathematical breakdown & visual diagrams',
-        'Runnable Python implementation & practical trade-offs',
+        'Understand the topic and its purpose',
+        'Explore the explanations and examples provided',
+        'Connect the topic to your next learning step',
       ];
   const effectiveOutcomes = learningOutcomes ?? defaultOutcomes;
 
@@ -145,21 +147,19 @@ export function LessonHeader({
 
           <span className="text-slate-300" aria-hidden="true">·</span>
 
-          {/* Read Time */}
-          <span className="inline-flex items-center gap-1 font-medium">
-            <Clock className="h-3.5 w-3.5 text-slate-400" />
-            <span>{readTimeMinutes} min read</span>
-          </span>
+          {typeof readTimeMinutes === 'number' && Number.isFinite(readTimeMinutes) && readTimeMinutes > 0 && (
+            <span className="inline-flex items-center gap-1 font-medium">
+              <Clock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <span>About {readTimeMinutes} min read</span>
+            </span>
+          )}
 
-          <span className="text-slate-300 hidden sm:inline" aria-hidden="true">·</span>
-
-          {/* Freshness / Update Date */}
-          <span className="hidden sm:inline-flex items-center gap-1 font-medium">
-            <Calendar className="h-3.5 w-3.5 text-slate-400" />
-            <span>{effectiveUpdatedDate}</span>
-          </span>
-
-          <span className="text-slate-300 hidden md:inline" aria-hidden="true">·</span>
+          {effectiveUpdatedDate && (
+            <span className="inline-flex items-center gap-1 font-medium">
+              <Calendar className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <span>{effectiveUpdatedDate}</span>
+            </span>
+          )}
 
           {/* Interactive Tag */}
           <span className="hidden md:inline-flex items-center gap-1 text-indigo-600 font-semibold">
@@ -209,6 +209,8 @@ export function LessonHeader({
           </button>
         </div>
       </div>
+
+      <p data-nosnippet="" className="mt-3 text-xs text-slate-600">Published by <Link to="/about" className="font-semibold text-indigo-700 underline underline-offset-2">LearnMLAcademy</Link></p>
 
       {/* Main Title */}
       <h1 className="mt-3.5 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl leading-[1.2]">
