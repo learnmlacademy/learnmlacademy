@@ -86,3 +86,27 @@ test("Phase 1 execution is wired to real lesson routes, with the invalid roadmap
     "logistic-regression", "roc-auc", "confusion-matrix", "knn", "pca",
   ], "Phase 1 must use ten real curriculum lesson slugs and replace the invalid evaluation-metrics slug");
 });
+
+
+test("Every technical curriculum lesson has a browser Python test route", async () => {
+  const curriculum = await read("../src/data/curriculum.ts");
+  const browser = await read("../scripts/browser_smoke.py");
+  const categories = [...curriculum.matchAll(/\{\s*id:\s*"([^"]+)",\s*title:\s*"[^"]+",\s*subtopics:\s*\[([\s\S]*?)\n\s*\],\s*\}/g)];
+  const routes = categories.flatMap(([, category, body]) =>
+    [...body.matchAll(/\{\s*id:\s*"([^"]+)"/g)].map(([, id]) => ({ category, id })));
+  assert.equal(routes.length, 167);
+  assert.equal(new Set(routes.map(({ id }) => id)).size, routes.length);
+  const modernCategories = new Set(["generative-ai", "large-language-models", "agentic-ai"]);
+  const excluded = new Set(["projects", "interview-preparation"]);
+  const traditional = routes.filter(({ category }) => !modernCategories.has(category) && !excluded.has(category));
+  const modern = routes.filter(({ category }) => modernCategories.has(category));
+  const browserCases = new Set([...browser.matchAll(/^\s*\("([a-z0-9-]+)",\s*"/gm)].map(([, id]) => id));
+  assert.equal(traditional.length, 95);
+  assert.deepEqual(traditional.filter(({ id }) => !browserCases.has(id)), []);
+  const labPaths = ["agentic", "genai", "llm"].map(name => "../src/content/modernai/" + name + "TutorialLabs.json");
+  const groups = await Promise.all(labPaths.map(async path => JSON.parse(await read(path))));
+  const modernIds = groups.flatMap(group => Object.keys(group)).sort();
+  assert.deepEqual(modernIds, modern.map(({ id }) => id).sort());
+  assert.equal(modernIds.length, 49);
+  assert.equal(routes.filter(({ category }) => excluded.has(category)).length, 23);
+});

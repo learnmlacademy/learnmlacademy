@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import {
   Target,
@@ -622,6 +623,11 @@ ROC AUC: 0.995`}</pre>
       </div>
 
       <hr className="border-slate-200 mt-10 mb-10" />
+
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Calculate XGBoost's tree objective in Python</h2>
+        <PythonCodeRunner title="Leaf scores and regularized split gain" description="Reproduce the lesson's second-order worked example and experiment with regularization and learning rate. This is actual Python arithmetic for the simplified objective, not the XGBoost package or a trained tree. The full package example above requires a local environment." code={"# Simplified second-order tree objective with no L1 penalty.\nG_left, H_left = -6, 4\nG_right, H_right = 2, 2\nl2, gamma, learning_rate = 2, 0.5, 0.1\nG_parent, H_parent = G_left+G_right, H_left+H_right\ndef leaf_score(G,H):\n    return -G/(H+l2)\ndef quality(G,H):\n    return G**2/(H+l2)\ngain = 0.5*(quality(G_left,H_left)+quality(G_right,H_right)-quality(G_parent,H_parent))-gamma\nprint(f\"Left leaf weight: {leaf_score(G_left,H_left):.2f}\")\nprint(f\"Right leaf weight: {leaf_score(G_right,H_right):.2f}\")\nprint(f\"Split gain: {gain:.2f}\")\nprint(f\"Scaled left contribution: {learning_rate*leaf_score(G_left,H_left):.2f}\")\nprint(\"Positive gain:\",gain>0)"} />
+      </section>
 
       <h2 className="text-2xl font-bold mt-10 mb-6 text-slate-800 border-b pb-2">Final Summary</h2>
       <p className="text-lg text-slate-700 leading-relaxed mb-4">
