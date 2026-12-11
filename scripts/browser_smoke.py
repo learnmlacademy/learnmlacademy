@@ -333,6 +333,47 @@ def check_starter_source_parity() -> None:
         print(f"Starter ZIP source parity PASS: {slug} ({len(expected)} files)")
 
 
+def check_learner_backup_and_feedback(driver: webdriver.Chrome) -> None:
+    import json
+    import tempfile
+
+    driver.get(BASE + "/curriculum")
+    driver.execute_script("localStorage.setItem('learnml_completed_lessons_v1', JSON.stringify(['what-is-ml']))")
+    driver.refresh()
+    backup = WebDriverWait(driver, 20).until(lambda d: d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]"))
+    with tempfile.TemporaryDirectory() as folder:
+        valid = Path(folder) / "progress.json"
+        valid.write_text(json.dumps({"version": 1, "completedLessonIds": ["types-of-ml", "unknown-lesson"]}))
+        invalid = Path(folder) / "invalid.json"
+        invalid.write_text('{"version": 9, "completedLessonIds": []}')
+        backup.find_element(By.CSS_SELECTOR, 'input[type="file"]').send_keys(str(valid.resolve()))
+        WebDriverWait(driver, 15).until(lambda d: "Merged 1 recognized" in d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]").text)
+        stored = driver.execute_script("return JSON.parse(localStorage.getItem('learnml_completed_lessons_v1'))")
+        assert set(stored) == {"what-is-ml", "types-of-ml"}, stored
+        backup.find_element(By.CSS_SELECTOR, 'input[type="file"]').send_keys(str(invalid.resolve()))
+        WebDriverWait(driver, 15).until(lambda d: "Existing progress is unchanged" in d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]").text)
+        assert set(driver.execute_script("return JSON.parse(localStorage.getItem('learnml_completed_lessons_v1'))")) == set(stored)
+    driver.get(BASE + "/learn/what-is-ml")
+    # Prerendered nodes can be replaced during React hydration. Re-locate
+    # the button on each poll rather than retaining a detached DOM reference.
+    from selenium.common.exceptions import StaleElementReferenceException
+
+    def click_vote(d):
+        vote = d.find_element(By.CSS_SELECTOR, '[aria-label="Yes, this tutorial was helpful"]')
+        d.execute_script("arguments[0].scrollIntoView({block:'center'})", vote)
+        if not vote.is_displayed() or not vote.is_enabled():
+            return False
+        vote.click()
+        return True
+
+    WebDriverWait(driver, 20, ignored_exceptions=(StaleElementReferenceException,)).until(click_vote)
+    WebDriverWait(driver, 15).until(lambda d: d.execute_script("return localStorage.getItem('lma-feedback-what-is-ml')") == "yes")
+    driver.refresh()
+    WebDriverWait(driver, 15).until(lambda d: "Vote saved on this device" in d.find_element(By.CSS_SELECTOR, '[aria-label="Tutorial feedback"]').text)
+    driver.execute_script("localStorage.removeItem('lma-feedback-what-is-ml'); localStorage.removeItem('learnml_completed_lessons_v1')")
+    print("Learner backup merge, invalid backup rejection and persistent feedback PASS.")
+
+
 def main() -> None:
     server = subprocess.Popen(
         ["npm", "run", "preview", "--", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
@@ -377,6 +418,8 @@ def main() -> None:
                     ]:
                         check_python_pilot(driver, slug, expected, True)
                 check_returning_learner_hydration(driver)
+                if not mobile:
+                    check_learner_backup_and_feedback(driver)
                 if not mobile:
                     for slug, expected, plot in [
                         ("what-is-ml", "Learned decision threshold: 4.0", False),
