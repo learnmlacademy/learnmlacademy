@@ -466,6 +466,14 @@ try {
     try {
       const html = await fs.readFile(outputPathForRoute(page.route), 'utf8');
       verifyPage(html, page);
+      if (page.route === '/curriculum') {
+        const roadmap = html.match(/<details\b[^>]*data-beginner-roadmap[^>]*>([\s\S]*?)<\/details>/i);
+        assert(roadmap, 'Beginner roadmap must be present in prerendered HTML');
+        const links = [...roadmap[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+        assert.deepEqual(links, ["/learn/what-is-ml","/learn/types-of-ml","/learn/python-for-ml","/learn/numpy-essentials","/learn/pandas-essentials","/learn/scikit-learn-essentials","/learn/eda","/learn/handling-missing-data","/learn/train-test-split","/learn/cross-validation","/learn/linear-regression","/learn/logistic-regression","/learn/decision-trees","/learn/kmeans","/projects/titanic-survival","/projects/house-price","/learn/deep-learning-intro","/learn/math-foundations-deep-learning","/learn/generative-ai-intro","/learn/llm-intro","/learn/agentic-ai-intro","/learn/ai-engineering-mlops"], 'Beginner roadmap routes must remain in learning order');
+        assert.equal(new Set(links).size, links.length, 'Beginner roadmap must not duplicate links');
+        for (const route of links) assert(canonicalRoutes.has(route), 'Invalid beginner roadmap route: ' + route);
+      }
       if (page.kind === 'lesson') {
         const topicId = page.route.replace(/^\/learn\//, '');
         const expected = getRelatedBlogPosts(topicId).map(post => '/blog/' + post.slug);

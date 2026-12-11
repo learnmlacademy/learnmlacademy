@@ -116,8 +116,8 @@ const staticMeta = new Map([
     description: 'Free machine learning tutorials covering Machine Learning, Deep Learning, Generative AI, LLMs, RAG and Agentic AI with worked examples and quizzes.',
   }],
   ['/curriculum', {
-    title: 'AI & Machine Learning Curriculum | ML Academy',
-    description: 'Explore the ML Academy learning path from ML foundations to deep learning, Generative AI, LLMs, RAG, AI agents, and production machine learning.',
+    title: 'Machine Learning Roadmap for Beginners | LearnMLAcademy',
+    description: 'Follow a free machine learning roadmap from Python and data preparation to ML algorithms, projects, deep learning, generative AI and production systems.',
   }],
   ['/about', {
     title: 'About LearnMLAcademy: AI & Machine Learning Education',
