@@ -582,6 +582,14 @@ def main() -> None:
                         ("scikit-learn-essentials", "Test rows: 30", False, 0),
                         ("scikit-learn-essentials", "Training means: [2.5, 225.0]", False, 1),
                         ("scikit-learn-essentials", "CV folds: 3", False, 2),
+                        ("ai-engineering-mlops", "Action: retention review", False, 0),
+                        ("ml-data-feature-pipelines", "Score difference: 0.25", False, 0),
+                        ("experiment-tracking-model-registry", "Eligible candidates: ['B']", False, 0),
+                        ("batch-online-inference", "Ideal duration: 33 min 20 sec", False, 0),
+                        ("ml-cicd-continuous-training", "Promote candidate: False", False, 0),
+                        ("ml-monitoring-drift", "PSI: 0.0412", False, 0),
+                        ("production-ai-reliability", "Design B: cost per 1000 = 0.00185 USD", False, 0),
+                        ("ml-system-design", "Capacity after one failure: 1750", False, 0),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:
