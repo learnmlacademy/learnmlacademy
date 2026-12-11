@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { Eye, Layers, Network, Fingerprint, Database, Sparkles, Binary, PieChart } from "lucide-react";
 
@@ -350,6 +351,11 @@ export function UnsupervisedIntroContent() {
       </div>
       
       
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Try the concept in Python</h2>
+        <PythonCodeRunner title={"Group fruits without answer labels"} description={"Cluster the four example fruits by weight alone to keep the first exercise simple. The algorithm receives no fruit identities; its numbered clusters have no intrinsic meaning. Try changing weights or the number of clusters."} code={"from sklearn.cluster import KMeans\nnames = [\"A\",\"B\",\"C\",\"D\"]\nweights = [[120],[130],[170],[180]]\nmodel = KMeans(n_clusters=2,random_state=42,n_init=10).fit(weights)\ngroups = {}\nfor name,label in zip(names,model.labels_):\n    groups.setdefault(int(label),[]).append(name)\nprint(\"Groups:\",sorted(groups.values()))\nprint(\"Centers in grams:\",sorted(model.cluster_centers_.ravel().tolist()))"} packages={["scikit-learn"]} />
+      </section>
+
       <h2 className="text-2xl font-bold mt-12 mb-6 text-slate-800 border-b pb-2">Final Summary</h2>
 <p className="text-lg leading-relaxed mb-8">
         Unsupervised Learning excels at exploratory data analysis. When you have massive amounts of raw data and do not know exactly what you are looking for, unsupervised learning acts as a powerful analytical tool to organize the chaos, discover segments, find associations, and reveal hidden value that would be impossible to find manually.

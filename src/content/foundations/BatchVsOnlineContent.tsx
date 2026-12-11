@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import {
   Database,
@@ -352,6 +353,11 @@ export function BatchVsOnlineContent() {
         </div>
       </div>
       
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Try the concept in Python</h2>
+        <PythonCodeRunner title={"Compare batch and incremental updates"} description={"Use a running mean as a simple one-parameter prediction model. Batch estimation recomputes from all accumulated examples; the incremental version updates from its old mean and count. They are equivalent for this statistic, not for every ML algorithm."} code={"old = [10,20,30]\nnew = [40,50]\nmean = sum(old)/len(old)\ncount = len(old)\nprint(\"Before updates:\",mean)\nfor x in new:\n    count += 1\n    mean += (x-mean)/count\n    print(f\"After seeing {x}: {mean:.1f}\")\nbatch = sum(old+new)/len(old+new)\nprint(\"Batch result:\",batch)\nprint(\"Results agree:\",abs(mean-batch)<1e-10)"} />
+      </section>
+
       <h2 className="text-2xl font-bold mt-12 mb-6 text-slate-800 border-b pb-2">Final Summary</h2>
       
       <div className="overflow-x-auto my-8 rounded-xl border border-slate-200 shadow-sm mb-10">

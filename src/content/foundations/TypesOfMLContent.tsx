@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from "react";
 import { BookOpen, Layers, Hexagon, CircleDashed } from "lucide-react";
 
@@ -453,6 +454,11 @@ export function TypesOfMLContent() {
         </div>
       </div>
       
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Try the concept in Python</h2>
+        <PythonCodeRunner title={"Compare three learning signals"} description={"Run small examples of supervised regression, unsupervised clustering and a reward-based Q-value update. The last example is one update, not a complete reinforcement-learning agent."} code={"from sklearn.linear_model import LinearRegression\nfrom sklearn.cluster import KMeans\nX = [[1],[2],[8],[9]]\n# Supervised: known answers guide fitting.\nmodel = LinearRegression().fit(X,[10,20,80,90])\nprint(f\"Supervised prediction: {model.predict([[3]])[0]:.1f}\")\n# Unsupervised: no answer labels are supplied.\nclusters = KMeans(n_clusters=2,random_state=42,n_init=10).fit(X)\nprint(\"Unsupervised centers:\",sorted(clusters.cluster_centers_.ravel().tolist()))\n# Reinforcement learning: one terminal reward updates an action value.\nq, alpha, reward = 0.0, 0.5, 4.0\nq += alpha*(reward-q)\nprint(\"Updated action value:\",q)"} packages={["scikit-learn"]} />
+      </section>
+
       <h2 className="text-2xl font-bold mt-12 mb-6 text-slate-800 border-b pb-2">Final Summary</h2>
       
       <div className="overflow-x-auto my-8 rounded-xl border border-slate-200 shadow-sm mb-10">
