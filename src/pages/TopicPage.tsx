@@ -8,6 +8,7 @@ import { LessonContentRegistry } from "../content/LessonContentRegistry";
 const QuizSection = lazy(() => import("../components/QuizSection").then((m) => ({ default: m.QuizSection })));
 import { ContinueLearning } from "../components/lesson/ContinueLearning";
 import { LessonProjectBridge } from "../components/lesson/LessonProjectBridge";
+import { RelatedBlogGuides } from "../components/navigation/CorePrerequisitesCard";
 import { MidLessonCallout } from "../components/lesson/MidLessonCallout";
 import { WasThisHelpful } from "../components/lesson/WasThisHelpful";
 import { LessonCompletionBanner } from "../components/lesson/LessonCompletionBanner";
@@ -269,6 +270,7 @@ export function TopicPage() {
 
       <div data-nosnippet="">
         <LessonProjectBridge topicId={topicId} categoryId={category.id} />
+        <RelatedBlogGuides topicId={topicId} />
 
         {/* Lesson Completion Progress Card */}
         <LessonCompletionBanner

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { blogPosts } from "../../data/blog";
 import { BookOpen, ArrowRight, GraduationCap } from "lucide-react";
 
 export type PrerequisiteItem = {
@@ -216,5 +217,32 @@ export function CorePrerequisitesCard({
         ))}
       </div>
     </aside>
+  );
+}
+
+// Reuse the curated prerequisite relationships in the opposite direction.
+// This avoids duplicate mappings and irrelevant site-wide promotional links.
+export function getRelatedBlogPosts(topicId: string) {
+  const lessonUrl = `/learn/${topicId}`;
+  return blogPosts.filter(post => blogPrerequisites[post.slug]?.some(item => item.url === lessonUrl));
+}
+
+export function RelatedBlogGuides({ topicId }: { topicId: string }) {
+  const posts = getRelatedBlogPosts(topicId);
+  if (posts.length === 0) return null;
+  return (
+    <section data-related-blog-guides={topicId} aria-label="Related practical guides" className="not-prose my-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+      <h2 className="text-lg font-bold text-slate-900">Related practical guides</h2>
+      <p className="mt-1 text-sm text-slate-600">Apply this lesson in a comparison, practical tutorial or interview preparation guide.</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {posts.map(post => (
+          <li key={post.slug}>
+            <Link to={`/blog/${post.slug}`} className="block rounded-lg border border-slate-200 p-3 text-sm font-semibold text-indigo-700 hover:border-indigo-400 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
+              {post.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
