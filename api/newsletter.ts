@@ -222,6 +222,9 @@ function resolveGuide(value: unknown): GuideId | null {
 }
 
 export default async function handler(req: any, res: any) {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Vary", "Origin");
+
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed." });
@@ -248,9 +251,20 @@ export default async function handler(req: any, res: any) {
   }
   // This endpoint only needs one short email, consent and a handbook ID.
   // Cap the parsed payload before it reaches the email provider.
-  if (!req.body || typeof req.body !== "object" ||
-      Number(req.headers?.["content-length"] || 0) > 4096 ||
-      JSON.stringify(req.body).length > 4096) {
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({ error: "Invalid signup request." });
+  }
+  let serialized: string;
+  try {
+    serialized = JSON.stringify(req.body);
+    if (typeof serialized !== "string") {
+      return res.status(400).json({ error: "Invalid signup request." });
+    }
+  } catch {
+    return res.status(400).json({ error: "Invalid signup request." });
+  }
+  if (Number(req.headers?.["content-length"] || 0) > 4096 ||
+      new TextEncoder().encode(serialized).byteLength > 4096) {
     return res.status(413).json({ error: "Signup request is too large." });
   }
   if (req.body.consent !== true) {
