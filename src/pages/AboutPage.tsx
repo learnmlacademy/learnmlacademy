@@ -3,14 +3,14 @@ import { Mail, Award, Target, BookOpen, Users, Shield, Code, Cloud, Database, Li
 
 export function AboutPage() {
   useEffect(() => {
-    document.title = 'About ML Academy | Free Machine Learning Tutorials & Resources';
+    document.title = 'About LearnMLAcademy: AI & Machine Learning Education';
     const setMeta = (selector: string, attr: string, value: string) => {
       let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (el) el.setAttribute(attr, value);
     };
-    const desc = 'Learn about ML Academy — a free platform teaching Machine Learning, Deep Learning, Generative AI, LLMs, and Agentic AI with 133 hands-on tutorials.';
+    const desc = 'Learn about LearnMLAcademy and its beginner-first approach to teaching Machine Learning, Deep Learning, Generative AI, LLMs, and Agentic AI with code.';
     setMeta('meta[name="description"]', 'content', desc);
-    setMeta('meta[property="og:title"]', 'content', 'About ML Academy');
+    setMeta('meta[property="og:title"]', 'content', 'About LearnMLAcademy: AI & Machine Learning Education');
     setMeta('meta[property="og:description"]', 'content', desc);
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
