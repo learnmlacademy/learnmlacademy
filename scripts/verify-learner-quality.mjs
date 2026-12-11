@@ -74,3 +74,20 @@ assert(largest.size < 480 * 1024, 'JavaScript asset exceeds the 480 KiB performa
 assert(assets.some(file => file.startsWith('foundations-') && file.endsWith('.js')), 'Foundation lesson registry was not split into an on-demand chunk');
 console.log('bundle budget PASS — TopicPage ' + Math.round(topicChunk.size / 1024) + ' KiB; largest JavaScript ' + Math.round(largest.size / 1024) + ' KiB (' + largest.file + ').');
 console.log('verify:quality PASS — 12 browser-ready static handbooks, mobile-friendly navigation, setup sections, starter downloads, consent and privacy checks.');
+
+
+const progressBackupSource = await read('src/utils/progressBackup.ts');
+const progressBackupJS = ts.transpileModule(progressBackupSource, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+const { serializeProgressBackup, parseProgressBackup, knownCompletedIds } = await import('data:text/javascript;base64,' + Buffer.from(progressBackupJS).toString('base64'));
+const known = new Set(['what-is-ml', 'types-of-ml']);
+assert.deepEqual(knownCompletedIds(['what-is-ml', 'what-is-ml', 'invalid', 7], known), ['what-is-ml']);
+assert.deepEqual(parseProgressBackup(serializeProgressBackup(['types-of-ml', 'what-is-ml', 'invalid'], known), known), { ids: ['types-of-ml', 'what-is-ml'], ignored: 0 });
+assert.deepEqual(parseProgressBackup(JSON.stringify({ version: 1, completedLessonIds: ['what-is-ml', 'unknown', 'unknown'] }), known), { ids: ['what-is-ml'], ignored: 1 });
+for (const invalid of ['not json', '{}', '{"version":2,"completedLessonIds":[]}', '{"version":1,"completedLessonIds":[1]}', ' '.repeat(65537)]) {
+  assert.throws(() => parseProgressBackup(invalid, known));
+}
+assert((await read('dist/curriculum.html')).includes('data-lesson-progress-backup'), 'Progress backup controls must appear on the curriculum');
+const feedback = await read('src/components/lesson/WasThisHelpful.tsx');
+assert(feedback.includes('mailto:machinelearningacademy83@gmail.com'), 'Feedback must have a real contact route');
+assert(!feedback.includes('Note received'), 'Do not claim receipt without sending feedback');
+console.log('Learner backup validation and feedback transparency PASS.');
