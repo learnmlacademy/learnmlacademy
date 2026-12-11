@@ -354,9 +354,19 @@ def check_learner_backup_and_feedback(driver: webdriver.Chrome) -> None:
         WebDriverWait(driver, 15).until(lambda d: "Existing progress is unchanged" in d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]").text)
         assert set(driver.execute_script("return JSON.parse(localStorage.getItem('learnml_completed_lessons_v1'))")) == set(stored)
     driver.get(BASE + "/learn/what-is-ml")
-    vote = WebDriverWait(driver, 20).until(lambda d: d.find_element(By.CSS_SELECTOR, '[aria-label="Yes, this tutorial was helpful"]'))
-    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", vote)
-    vote.click()
+    # Prerendered nodes can be replaced during React hydration. Re-locate
+    # the button on each poll rather than retaining a detached DOM reference.
+    from selenium.common.exceptions import StaleElementReferenceException
+
+    def click_vote(d):
+        vote = d.find_element(By.CSS_SELECTOR, '[aria-label="Yes, this tutorial was helpful"]')
+        d.execute_script("arguments[0].scrollIntoView({block:'center'})", vote)
+        if not vote.is_displayed() or not vote.is_enabled():
+            return False
+        vote.click()
+        return True
+
+    WebDriverWait(driver, 20, ignored_exceptions=(StaleElementReferenceException,)).until(click_vote)
     WebDriverWait(driver, 15).until(lambda d: d.execute_script("return localStorage.getItem('lma-feedback-what-is-ml')") == "yes")
     driver.refresh()
     WebDriverWait(driver, 15).until(lambda d: "Vote saved on this device" in d.find_element(By.CSS_SELECTOR, '[aria-label="Tutorial feedback"]').text)
