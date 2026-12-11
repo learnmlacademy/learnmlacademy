@@ -132,7 +132,7 @@ const staticMeta = new Map([
     description: 'Get the free ML Academy interview cheatsheet with practical questions and answers covering core ML, evaluation, deep learning and system design.',
   }],
   ['/projects', {
-    title: '12 Machine Learning Projects with Source Code | LearnMLAcademy',
+    title: '12 Machine Learning Projects with Code | LearnMLAcademy',
     description: 'Build 12 Python machine learning and AI projects with step-by-step handbooks, downloadable source code, datasets, tests, and working applications.',
   }],
   ['/projects/retail-forecasting', {title: 'Retail Sales Forecasting Handbook | LearnMLAcademy', description: 'Build a real UK retail sales forecasting system with leakage-safe lag features, chronological splits, baseline evaluation, Streamlit, and complete code.'}],

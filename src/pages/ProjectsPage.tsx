@@ -24,7 +24,7 @@ export function ProjectsPage() {
   const visibleProjects = projectPortfolio.filter(project => levelFilter === 'All' || project.level === levelFilter);
   const firstProject = projectPortfolio.find(project => project.id === 'titanic-survival' && project.status === 'ready');
   useEffect(() => {
-    document.title = '12 Machine Learning Projects with Source Code | LearnMLAcademy';
+    document.title = '12 Machine Learning Projects with Code | LearnMLAcademy';
     const description =
       'Build 12 Python machine learning and AI projects with step-by-step handbooks, downloadable source code, datasets, tests, and working applications.';
     const meta = document.querySelector('meta[name="description"]');
