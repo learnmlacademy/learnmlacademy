@@ -336,28 +336,34 @@ def check_starter_source_parity() -> None:
 def check_learner_backup_and_feedback(driver: webdriver.Chrome) -> None:
     import json
     import tempfile
+    from selenium.common.exceptions import StaleElementReferenceException
+
+    # Prerendered DOM nodes may be replaced during hydration. Retry only
+    # detached-element references, while still requiring the real UI results.
+    def wait(seconds):
+        return WebDriverWait(driver, seconds, ignored_exceptions=(StaleElementReferenceException,))
 
     driver.get(BASE + "/curriculum")
     driver.execute_script("localStorage.setItem('learnml_completed_lessons_v1', JSON.stringify(['what-is-ml']))")
     driver.refresh()
-    backup = WebDriverWait(driver, 20).until(lambda d: d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]"))
+    def upload_backup(d, file):
+        d.find_element(By.CSS_SELECTOR, '[data-lesson-progress-backup] input[type="file"]').send_keys(str(file.resolve()))
+        return True
     with tempfile.TemporaryDirectory() as folder:
         valid = Path(folder) / "progress.json"
         valid.write_text(json.dumps({"version": 1, "completedLessonIds": ["types-of-ml", "unknown-lesson"]}))
         invalid = Path(folder) / "invalid.json"
         invalid.write_text('{"version": 9, "completedLessonIds": []}')
-        backup.find_element(By.CSS_SELECTOR, 'input[type="file"]').send_keys(str(valid.resolve()))
-        WebDriverWait(driver, 15).until(lambda d: "Merged 1 recognized" in d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]").text)
+        wait(20).until(lambda d: upload_backup(d, valid))
+        wait(15).until(lambda d: "Merged 1 recognized" in d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]").text)
         stored = driver.execute_script("return JSON.parse(localStorage.getItem('learnml_completed_lessons_v1'))")
         assert set(stored) == {"what-is-ml", "types-of-ml"}, stored
-        backup.find_element(By.CSS_SELECTOR, 'input[type="file"]').send_keys(str(invalid.resolve()))
-        WebDriverWait(driver, 15).until(lambda d: "Existing progress is unchanged" in d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]").text)
+        wait(20).until(lambda d: upload_backup(d, invalid))
+        wait(15).until(lambda d: "Existing progress is unchanged" in d.find_element(By.CSS_SELECTOR, "[data-lesson-progress-backup]").text)
         assert set(driver.execute_script("return JSON.parse(localStorage.getItem('learnml_completed_lessons_v1'))")) == set(stored)
     driver.get(BASE + "/learn/what-is-ml")
     # Prerendered nodes can be replaced during React hydration. Re-locate
     # the button on each poll rather than retaining a detached DOM reference.
-    from selenium.common.exceptions import StaleElementReferenceException
-
     def click_vote(d):
         vote = d.find_element(By.CSS_SELECTOR, '[aria-label="Yes, this tutorial was helpful"]')
         d.execute_script("arguments[0].scrollIntoView({block:'center'})", vote)
@@ -366,10 +372,11 @@ def check_learner_backup_and_feedback(driver: webdriver.Chrome) -> None:
         vote.click()
         return True
 
-    WebDriverWait(driver, 20, ignored_exceptions=(StaleElementReferenceException,)).until(click_vote)
-    WebDriverWait(driver, 15).until(lambda d: d.execute_script("return localStorage.getItem('lma-feedback-what-is-ml')") == "yes")
+    wait(20).until(click_vote)
+    wait(15).until(lambda d: d.execute_script("return localStorage.getItem('lma-feedback-what-is-ml')") == "yes")
     driver.refresh()
-    WebDriverWait(driver, 15).until(lambda d: "Vote saved on this device" in d.find_element(By.CSS_SELECTOR, '[aria-label="Tutorial feedback"]').text)
+    wait(15).until(lambda d: "Vote saved on this device" in d.find_element(By.CSS_SELECTOR, '[aria-label="Tutorial feedback"]').text)
+    assert driver.execute_script("return localStorage.getItem('lma-feedback-what-is-ml')") == "yes"
     driver.execute_script("localStorage.removeItem('lma-feedback-what-is-ml'); localStorage.removeItem('learnml_completed_lessons_v1')")
     print("Learner backup merge, invalid backup rejection and persistent feedback PASS.")
 
