@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { Code2, Zap, Globe, Users, Terminal } from 'lucide-react';
 
@@ -410,6 +411,12 @@ Accuracy: 87.50%
       <InfoBox color="emerald" title="Next Steps">
         Continue with <a href="/learn/numpy-essentials" className="font-semibold underline">NumPy Essentials</a>, then <a href="/learn/pandas-essentials" className="font-semibold underline">Pandas Essentials</a>, and finally <a href="/learn/scikit-learn-essentials" className="font-semibold underline">Scikit-learn Essentials</a>. These pages build directly on the Python basics you learned here.
       </InfoBox>
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the practical examples in Python</h2>
+        <PythonCodeRunner title={"Practice variables, lists and functions"} description={"Use the lesson's scores, scale them and filter scores above 80. The function returns a new list without modifying the original."} code={"scores = [88, 72, 95, 61, 84]\ndef normalize(values):\n    return [value / 100 for value in values]\nprint(\"Normalized:\", normalize(scores))\nprint(\"Scores above 80:\", [s for s in scores if s > 80])\nprint(\"Original:\", scores)"} />
+        <PythonCodeRunner title={"Read a small CSV without installing anything"} description={"Use an in-memory CSV string in place of a local file. The data has the same row-and-column structure as a real CSV; no external download is required."} code={"import csv\nfrom io import StringIO\ndata = StringIO(\"name,score\\nAlice,88\\nBob,72\\nCharlie,95\\n\")\nrows = list(csv.DictReader(data))\nscores = [int(row[\"score\"]) for row in rows]\nprint(\"Rows:\", len(rows))\nprint(\"Highest score:\", max(scores))\nprint(\"Mean score:\", round(sum(scores)/len(scores),2))"} />
+        <PythonCodeRunner title={"Fit your first regression model"} description={"Use the four labelled study-hour examples from the lesson. Predict a fifth value with actual scikit-learn. This is a tiny illustrative dataset, not a validated exam predictor."} code={"from sklearn.linear_model import LinearRegression\nX = [[1], [2], [3], [4]]\ny = [40, 50, 60, 70]\nmodel = LinearRegression().fit(X, y)\nprint(f\"Slope: {model.coef_[0]:.1f}\")\nprint(f\"Intercept: {model.intercept_:.1f}\")\nprint(f\"Prediction for 5 hours: {model.predict([[5]])[0]:.1f}\")"} packages={["scikit-learn"]} />
+      </section>
     </div>
   );
 }

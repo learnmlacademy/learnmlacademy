@@ -527,6 +527,18 @@ def main() -> None:
                         ("neural-network-training-loop", "Updates per epoch: 3", False, 0),
                         ("neural-network-training-loop", "New loss: 1.62", False, 1),
                         ("neural-network-training-loop", "Validation changed weights: False", False, 2),
+                        ("python-for-ml", "Scores above 80: [88, 95, 84]", False, 0),
+                        ("python-for-ml", "Mean score: 85.0", False, 1),
+                        ("python-for-ml", "Prediction for 5 hours: 80.0", False, 2),
+                        ("numpy-essentials", "Reshaped dimensions: (2, 2, 3)", False, 0),
+                        ("numpy-essentials", "Centered means are zero: True", False, 1),
+                        ("numpy-essentials", "Prediction vector: [3.5, 7.5, 11.5]", False, 2),
+                        ("pandas-essentials", "First three scores: [88, 75, 92]", False, 0),
+                        ("pandas-essentials", "Filled age: 26.5", False, 1),
+                        ("pandas-essentials", "Joined scores: [82, 76]", False, 2),
+                        ("scikit-learn-essentials", "Test rows: 30", False, 0),
+                        ("scikit-learn-essentials", "Training means: [2.5, 225.0]", False, 1),
+                        ("scikit-learn-essentials", "CV folds: 3", False, 2),
                     ]:
                         check_python_pilot(driver, slug, expected, plot, runner_index)
             finally:

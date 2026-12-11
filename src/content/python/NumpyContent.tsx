@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 import { CodeOutputPreview } from "../../components/content/CodeOutputPreview";
 
@@ -563,6 +564,12 @@ Prediction for 9 hours: 100.3`} />
           </table>
         </div>
       </div>
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the practical examples in Python</h2>
+        <PythonCodeRunner title={"Index, filter and reshape arrays"} description={"Use actual NumPy arrays to select columns, filter marks and reshape the same twelve values into a different arrangement."} code={"import numpy as np\nX = np.array([[1,2,3],[4,5,6],[7,8,9]])\nscores = np.array([45,72,88,55,91,63])\nprint(\"Second column:\", X[:,1].tolist())\nprint(\"Scores above 70:\", scores[scores>70].tolist())\nprint(\"Reshaped dimensions:\", np.arange(1,13).reshape(2,2,3).shape)"} packages={["numpy"]} />
+        <PythonCodeRunner title={"Compute row means, column means and broadcasting"} description={"Use the marks table from the lesson. Subtract each subject's mean from its column and check the centered column means."} code={"import numpy as np\nX = np.array([[80,75,90],[65,88,72],[92,60,85]])\nmeans = X.mean(axis=0)\nprint(\"Column means:\", means.round(2).tolist())\nprint(\"Row means:\", X.mean(axis=1).round(2).tolist())\nprint(\"Centered means are zero:\", bool(np.allclose((X-means).mean(axis=0),0)))"} packages={["numpy"]} />
+        <PythonCodeRunner title={"Calculate matrix predictions with the dot product"} description={"Reproduce the lesson's three feature rows and two weights. Matrix multiplication combines one weight per feature; elementwise multiplication is different."} code={"import numpy as np\nX = np.array([[1,2],[3,4],[5,6]])\nw = np.array([0.5,1.5])\nprint(\"Prediction vector:\", (X @ w).tolist())\nprint(\"Prediction shape:\", (X @ w).shape)\nprint(\"Elementwise contributions:\", (X*w).tolist())"} packages={["numpy"]} />
+      </section>
     </div>
   );
 }

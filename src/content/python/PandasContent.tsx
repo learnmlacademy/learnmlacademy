@@ -1,3 +1,4 @@
+import { PythonCodeRunner } from "../../components/interactive/PythonCodeRunner";
 import React from 'react';
 
 const CodeBlock = ({ code, output }: { code: string; output?: string }) => (
@@ -628,6 +629,12 @@ Features:         8`} />
           <a className="rounded-lg bg-white px-3 py-2 text-indigo-700 border border-indigo-100 hover:underline" href="/learn/scikit-learn-essentials">Scikit-learn Essentials</a>
         </div>
       </div>
+      <section className="not-prose space-y-5 mb-10">
+        <h2 className="text-2xl font-bold text-indigo-800">Run the practical examples in Python</h2>
+        <PythonCodeRunner title={"Create, inspect and filter a DataFrame"} description={"Build the five-row student table in the lesson. Filter scores at least 70 and compare label-based loc with position-based iloc."} code={"import pandas as pd\ndf = pd.DataFrame({\"Name\":[\"Alice\",\"Bob\",\"Charlie\",\"Diana\",\"Eve\"],\"Age\":[24,32,28,None,22],\"Score\":[88,75,92,68,95],\"City\":[\"Delhi\",\"Mumbai\",\"Delhi\",\"Pune\",\"Mumbai\"]})\nprint(\"Table shape:\", df.shape)\nprint(\"Passing students:\", df.loc[df[\"Score\"]>=70,\"Name\"].tolist())\nprint(\"First three scores:\", df.iloc[:3,2].tolist())"} packages={["pandas"]} />
+        <PythonCodeRunner title={"Handle missing values and group records"} description={"Use the lesson's small student table for descriptive analysis. For predictive ML, learn imputation statistics on training data only, then apply them unchanged to validation and test sets."} code={"import pandas as pd\ndf = pd.DataFrame({\"Age\":[24,32,28,None,22],\"Score\":[88,75,92,68,95],\"City\":[\"Delhi\",\"Mumbai\",\"Delhi\",\"Pune\",\"Mumbai\"]})\nprint(\"Missing ages:\", int(df[\"Age\"].isna().sum()))\nmean_age = df[\"Age\"].mean()\ndf[\"Age\"] = df[\"Age\"].fillna(mean_age)\nprint(\"Filled age:\", df.loc[3,\"Age\"])\nprint(\"Missing ages after:\", int(df[\"Age\"].isna().sum()))\nprint(\"Delhi mean score:\", df.groupby(\"City\")[\"Score\"].mean()[\"Delhi\"])"} packages={["pandas"]} />
+        <PythonCodeRunner title={"Join student and score tables safely"} description={"Merge on the shared student identifier from the lesson. Use validate to require one row per student in each input."} code={"import pandas as pd\nstudents = pd.DataFrame({\"StudentID\":[1,2],\"Name\":[\"Asha\",\"Ravi\"]})\nscores = pd.DataFrame({\"StudentID\":[1,2],\"Score\":[82,76]})\ncombined = students.merge(scores,on=\"StudentID\",validate=\"one_to_one\")\nprint(combined)\nprint(\"Joined scores:\", combined[\"Score\"].tolist())"} packages={["pandas"]} />
+      </section>
     </div>
   );
 }
