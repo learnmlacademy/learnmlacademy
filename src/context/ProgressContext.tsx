@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
 import { curriculum, Category, SubTopic } from '../data/curriculum';
+import { knownCompletedIds } from '../utils/progressBackup';
 
 const STORAGE_KEY = 'learnml_completed_lessons_v1';
 const LAST_VISITED_KEY = 'learnml_last_visited_topic';
 const EVENT_NAME = 'learnml_progress_updated';
+const VALID_LESSON_IDS = new Set(curriculum.flatMap(category => category.subtopics.map(topic => topic.id)));
 
 type CategoryProgress = {
   completed: number;
@@ -23,6 +25,7 @@ type ProgressContextType = {
   markCategoryCompleted: (categoryId: string) => void;
   resetCategoryProgress: (categoryId: string) => void;
   resetProgress: () => void;
+  mergeCompletedLessons: (ids: string[]) => void;
   getCategoryProgress: (categoryId: string) => CategoryProgress;
   lastVisitedTopicId: string | null;
   setLastVisitedTopicId: (topicId: string) => void;
@@ -38,7 +41,7 @@ function getInitialCompletedLessons(): Set<string> {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return new Set(parsed.filter((id): id is string => typeof id === 'string'));
+        return new Set(knownCompletedIds(parsed, VALID_LESSON_IDS));
       }
     }
   } catch (e) {
@@ -86,7 +89,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         try {
           const parsed = JSON.parse(e.newValue);
           if (Array.isArray(parsed)) {
-            setCompletedLessons(new Set(parsed));
+            setCompletedLessons(new Set(knownCompletedIds(parsed, VALID_LESSON_IDS)));
           }
         } catch {
           // ignore
@@ -99,7 +102,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const handleCustom = (e: Event) => {
       const custom = e as CustomEvent<string[]>;
       if (Array.isArray(custom.detail)) {
-        setCompletedLessons(new Set(custom.detail));
+        setCompletedLessons(new Set(knownCompletedIds(custom.detail, VALID_LESSON_IDS)));
       }
     };
 
@@ -192,6 +195,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     persist(next);
   }, [persist]);
 
+  const mergeCompletedLessons = useCallback((ids: string[]) => {
+    setCompletedLessons(prev => {
+      const next = new Set([...prev, ...knownCompletedIds(ids, VALID_LESSON_IDS)]);
+      persist(next);
+      return next;
+    });
+  }, [persist]);
+
   const getCategoryProgress = useCallback((categoryId: string): CategoryProgress => {
     const category = curriculum.find(c => c.id === categoryId);
     if (!category || category.subtopics.length === 0) {
@@ -242,6 +253,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     markCategoryCompleted,
     resetCategoryProgress,
     resetProgress,
+    mergeCompletedLessons,
     getCategoryProgress,
     lastVisitedTopicId,
     setLastVisitedTopicId,
@@ -267,6 +279,7 @@ const defaultProgressContext: ProgressContextType = {
   markCategoryCompleted: () => {},
   resetCategoryProgress: () => {},
   resetProgress: () => {},
+  mergeCompletedLessons: () => {},
   getCategoryProgress: () => ({ completed: 0, total: 0, percentage: 0 }),
   lastVisitedTopicId: null,
   setLastVisitedTopicId: () => {},

@@ -95,6 +95,11 @@ To transform the platform into a world-class educational resource while upholdin
 - Audited all 49 Modern AI lab scripts (16 Agentic AI, 17 GenAI, 16 LLM): their imports use the Python standard library and the static checks found no external network or process APIs. Browser runtime verification remains a separate quality gate.
 - The old PR #85 is superseded by newer runtime implementations; retain the missing contract test and roadmap corrections without reverting newer lesson or runner changes.
 
+### Core library practice verification — 2026-12-10
+- PR #151 adds 12 browser-executable examples across Python, NumPy, Pandas and scikit-learn. The first full browser run passed all twelve output checks, the 167-route mobile audit and content-preservation guardrails (run 48523092824).
+- Examples use built-in or in-memory teaching data, with no external dataset downloads. Preprocessing is fitted on training data only in the predictive pipeline examples. The browser runtime uses the existing allowed packages; dependency manifests are unchanged.
+- Integration into main remains subject to the protected branch's required status checks.
+
 ### Objectives
 1. **Complete Python Example Inventory**:
    - Audit the 49 JSON lab exercises and 98 content code blocks for browser compatibility.
