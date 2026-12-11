@@ -79,14 +79,14 @@ export function CurriculumPage() {
   const trackIncludesProjects = displayedCategories.some((c) => c.id === 'projects');
 
   useEffect(() => {
-    document.title = 'AI & Machine Learning Curriculum | ML Academy';
+    document.title = 'Machine Learning Roadmap for Beginners | LearnMLAcademy';
     const setMeta = (selector: string, attr: string, value: string) => {
       let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (el) el.setAttribute(attr, value);
     };
-    const desc = 'Explore the ML Academy learning path from ML foundations to deep learning, Generative AI, LLMs, RAG, AI agents, and production machine learning.';
+    const desc = 'Follow a free machine learning roadmap from Python and data preparation to ML algorithms, projects, deep learning, generative AI and production systems.';
     setMeta('meta[name="description"]', 'content', desc);
-    setMeta('meta[property="og:title"]', 'content', 'AI & Machine Learning Curriculum | ML Academy');
+    setMeta('meta[property="og:title"]', 'content', 'Machine Learning Roadmap for Beginners | LearnMLAcademy');
     setMeta('meta[property="og:description"]', 'content', desc);
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
@@ -112,6 +112,72 @@ export function CurriculumPage() {
 
       {/* Interactive Curriculum Progress Dashboard */}
       <CurriculumProgressCard activeFilter={filter} onFilterChange={setFilter} />
+
+      {/* Beginner roadmap: a compact suggested route, not a mandatory schedule. */}
+      <details data-beginner-roadmap className="mb-8 rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5">
+        <summary className="cursor-pointer text-base font-bold text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">Machine learning roadmap for beginners: what to learn first</summary>
+        <p className="mt-3 text-sm text-slate-600">New to programming or AI? Use this suggested route alongside the complete curriculum below. Revisit mathematics and evaluation as needed, and move on when you can explain the idea and reproduce an example. No fixed completion time is required.</p>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+          <li className="rounded-xl border border-slate-200 p-3">
+            <p className="font-bold text-slate-900">1. Understand what machine learning does</p>
+            <p className="mt-1 text-sm text-slate-600">Learn how a model uses examples to make predictions, and how supervised and unsupervised learning differ.</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+              <Link to="/learn/what-is-ml" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "what-is-ml")?.title}</Link>
+              <Link to="/learn/types-of-ml" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "types-of-ml")?.title}</Link>
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 p-3">
+            <p className="font-bold text-slate-900">2. Build Python and data skills</p>
+            <p className="mt-1 text-sm text-slate-600">Practice variables, arrays, tables and the library used to train models. Learn the mathematics as it becomes useful.</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+              <Link to="/learn/python-for-ml" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "python-for-ml")?.title}</Link>
+              <Link to="/learn/numpy-essentials" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "numpy-essentials")?.title}</Link>
+              <Link to="/learn/pandas-essentials" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "pandas-essentials")?.title}</Link>
+              <Link to="/learn/scikit-learn-essentials" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "scikit-learn-essentials")?.title}</Link>
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 p-3">
+            <p className="font-bold text-slate-900">3. Prepare data and evaluate fairly</p>
+            <p className="mt-1 text-sm text-slate-600">Explore and clean data. Set aside test examples before fitting preprocessing or models so you can measure performance on unseen data.</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+              <Link to="/learn/eda" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "eda")?.title}</Link>
+              <Link to="/learn/handling-missing-data" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "handling-missing-data")?.title}</Link>
+              <Link to="/learn/train-test-split" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "train-test-split")?.title}</Link>
+              <Link to="/learn/cross-validation" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "cross-validation")?.title}</Link>
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 p-3">
+            <p className="font-bold text-slate-900">4. Learn core machine learning algorithms</p>
+            <p className="mt-1 text-sm text-slate-600">Start with numerical predictions, then classify examples and discover groups in unlabelled data. Compare models using the same evaluation protocol.</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+              <Link to="/learn/linear-regression" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "linear-regression")?.title}</Link>
+              <Link to="/learn/logistic-regression" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "logistic-regression")?.title}</Link>
+              <Link to="/learn/decision-trees" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "decision-trees")?.title}</Link>
+              <Link to="/learn/kmeans" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "kmeans")?.title}</Link>
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 p-3">
+            <p className="font-bold text-slate-900">5. Complete your first end-to-end project</p>
+            <p className="mt-1 text-sm text-slate-600">Use a handbook to prepare data, train and evaluate a model, and run the finished application. Inspect mistakes rather than chasing a perfect score.</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+              <Link to="/projects/titanic-survival" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">Titanic survival prediction</Link>
+              <Link to="/projects/house-price" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">House price prediction</Link>
+            </div>
+          </li>
+          <li className="rounded-xl border border-slate-200 p-3">
+            <p className="font-bold text-slate-900">6. Choose an advanced direction</p>
+            <p className="mt-1 text-sm text-slate-600">Study neural-network maths and deep learning before specializing in generative AI, language models, agents or production systems. You do not need to master every direction at once.</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+              <Link to="/learn/deep-learning-intro" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "deep-learning-intro")?.title}</Link>
+              <Link to="/learn/math-foundations-deep-learning" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "math-foundations-deep-learning")?.title}</Link>
+              <Link to="/learn/generative-ai-intro" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "generative-ai-intro")?.title}</Link>
+              <Link to="/learn/llm-intro" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "llm-intro")?.title}</Link>
+              <Link to="/learn/agentic-ai-intro" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "agentic-ai-intro")?.title}</Link>
+              <Link to="/learn/ai-engineering-mlops" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{curriculum.flatMap(category => category.subtopics).find(topic => topic.id === "ai-engineering-mlops")?.title}</Link>
+            </div>
+          </li>
+        </ol>
+      </details>
 
       {/* Learning Track Filter & Guided Discovery */}
       <section aria-labelledby="track-filter-heading" className="mb-8">
