@@ -24,9 +24,9 @@ export function ProjectsPage() {
   const visibleProjects = projectPortfolio.filter(project => levelFilter === 'All' || project.level === levelFilter);
   const firstProject = projectPortfolio.find(project => project.id === 'titanic-survival' && project.status === 'ready');
   useEffect(() => {
-    document.title = 'Hands-On ML & AI Project Handbooks | LearnMLAcademy';
+    document.title = '12 Machine Learning Projects with Code | LearnMLAcademy';
     const description =
-      'Build recognizable Machine Learning, Deep Learning, Generative AI, RAG, Agentic AI and MLOps projects with exact tools, step-by-step instructions and working outputs.';
+      'Build 12 Python machine learning and AI projects with step-by-step handbooks, downloadable source code, datasets, tests, and working applications.';
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', description);
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -112,6 +112,28 @@ export function ProjectsPage() {
               })}</ul>
             </li>)}
           </ol>
+        </section>
+        <section data-portfolio-guide aria-labelledby="portfolio-guide-heading" className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h2 id="portfolio-guide-heading" className="text-xl font-black text-slate-950">Machine learning projects with Python source code</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Choose a project based on the skill you want to demonstrate. Each handbook includes its source ZIP and instructions for obtaining the required data. Some datasets need a separate account or download; optional hosted AI services may have their own charges.</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {[
+              {title: "First prediction model", text: "Practice cleaning data, separating training and test examples, and explaining prediction errors.", ids: ["titanic-survival", "house-price"]},
+              {title: "Real-world data and evaluation", text: "Show that you can handle rare events or time-ordered data, and justify an evaluation metric or baseline.", ids: ["credit-card-fraud", "retail-forecasting"]},
+              {title: "AI applications and deployment", text: "Demonstrate evidence-based document answers or serve a trained model with validation and tests.", ids: ["pdf-rag", "model-to-production"]},
+            ].map(group => (
+              <div key={group.title} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <h3 className="font-bold text-slate-900">{group.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{group.text}</p>
+                <ul className="mt-3 space-y-2">{group.ids.map(id => {
+                  const project = projectPortfolio.find(item => item.id === id);
+                  return project ? <li key={id}><Link to={`/projects/${id}`} className="text-sm font-semibold text-indigo-700 underline underline-offset-2">{project.shortTitle}</Link></li> : null;
+                })}</ul>
+              </div>
+            ))}
+          </div>
+          <h3 className="mt-5 font-bold text-slate-900">How to make a project your own</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-600">After reproducing a handbook, change one meaningful part of the experiment and compare results on appropriate evaluation data. Record the dataset source, setup commands, baseline, chosen metric, results, limitations and tests in your own README. Share your original work and credit any reused sources; do not publish restricted datasets or API credentials.</p>
         </section>
         <section aria-label="Filter project handbooks" className="mb-5 rounded-2xl border border-slate-200 bg-white p-4">
           <p className="font-bold text-slate-900">Find a project at your level</p>

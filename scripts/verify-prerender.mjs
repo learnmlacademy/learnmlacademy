@@ -466,6 +466,13 @@ try {
     try {
       const html = await fs.readFile(outputPathForRoute(page.route), 'utf8');
       verifyPage(html, page);
+      if (page.route === '/projects') {
+        const guide = html.match(/<section\b[^>]*data-portfolio-guide[^>]*>([\s\S]*?)<\/section>/i);
+        assert(guide, 'Project portfolio guide must be prerendered');
+        const links = [...guide[1].matchAll(/href="(\/projects\/[^"]+)"/g)].map(match => match[1]);
+        assert.deepEqual(links, ['/projects/titanic-survival', '/projects/house-price', '/projects/credit-card-fraud', '/projects/retail-forecasting', '/projects/pdf-rag', '/projects/model-to-production']);
+        for (const route of links) assert(canonicalRoutes.has(route), 'Invalid portfolio destination: ' + route);
+      }
       if (page.route === '/curriculum') {
         const roadmap = html.match(/<details\b[^>]*data-beginner-roadmap[^>]*>([\s\S]*?)<\/details>/i);
         assert(roadmap, 'Beginner roadmap must be present in prerendered HTML');
