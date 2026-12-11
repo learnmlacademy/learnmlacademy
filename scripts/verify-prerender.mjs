@@ -456,18 +456,39 @@ try {
   assert.equal(lessonFiles.length, 167, 'Expected exactly 167 generated canonical lesson files');
   assert.equal(new Set(lessons.map(page => page.title)).size, 167, 'Lesson SEO titles must be unique');
   assert.equal(new Set(pages.map(page => page.title)).size, pages.length, 'All page SEO titles across the site must be unique');
+  const { getRelatedBlogPosts } = await vite.ssrLoadModule('/src/components/navigation/CorePrerequisitesCard.tsx');
+  const canonicalRoutes = new Set(pages.map(page => page.route));
+  let reciprocalGuideLinks = 0;
+  let lessonsWithGuides = 0;
   const failures = [];
   const headingAuditResults = [];
   for (const page of pages) {
     try {
       const html = await fs.readFile(outputPathForRoute(page.route), 'utf8');
       verifyPage(html, page);
+      if (page.kind === 'lesson') {
+        const topicId = page.route.replace(/^\/learn\//, '');
+        const expected = getRelatedBlogPosts(topicId).map(post => '/blog/' + post.slug);
+        const guideSections = [...html.matchAll(/<section\b[^>]*data-related-blog-guides="[^"]*"[^>]*>([\s\S]*?)<\/section>/gi)];
+        assert.equal(guideSections.length, expected.length ? 1 : 0, 'Related guide section presence mismatch');
+        if (expected.length) {
+          const actual = [...guideSections[0][1].matchAll(/href="(\/blog\/[^"]+)"/g)].map(match => match[1]);
+          assert.deepEqual(actual.sort(), expected.sort(), 'Rendered guide links must match curated prerequisites');
+          assert.equal(new Set(actual).size, actual.length, 'Duplicate related guide links');
+          for (const route of actual) assert(canonicalRoutes.has(route), 'Unknown guide route: ' + route);
+          reciprocalGuideLinks += actual.length;
+          lessonsWithGuides++;
+        }
+      }
       headingAuditResults.push(auditPageHeadingHierarchy(html, page.route));
     } catch (error) {
       failures.push(`${page.route}: ${error.message}`);
     }
   }
   assert.equal(failures.length, 0, `Prerender verification failed:\n${failures.join("\n")}`);
+
+  assert(reciprocalGuideLinks >= 44 && lessonsWithGuides >= 37, 'Existing reciprocal lesson-to-guide coverage must not regress');
+  console.log(`Related guide links PASS — ${reciprocalGuideLinks} links from ${lessonsWithGuides} lessons to canonical guides.`);
 
   // Enforce the rendered heading outline on every canonical prerendered page.
   const headingAudit = summarizeHeadingAudit(headingAuditResults);
