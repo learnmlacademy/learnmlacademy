@@ -382,6 +382,11 @@ class SimpleAdaBoost:
         self.models = []
 
     def fit(self, X, y):
+        # Reset learned state so calling fit again starts a new ensemble.
+        self.models = []
+        self.alphas = []
+        if set(np.unique(y)) != {-1, 1}:
+            raise ValueError("Use both -1 and +1 as labels")
         n_samples = X.shape[0]
 
         # 1. Start with equal sample weights
@@ -420,11 +425,13 @@ class SimpleAdaBoost:
             # 6. Normalize
             w /= np.sum(w)
 
+        if not self.models:
+            raise ValueError("No weak learner beat chance")
         return self`}</code>
           </pre>
         </div>
         <div className="p-4 bg-slate-50 text-slate-700 border-t border-slate-200">
-          <p className="mb-0"><strong>Code Explanation:</strong> This is a deliberately small <strong>binary teaching implementation</strong>. Labels must be encoded as <code>-1</code> and <code>+1</code>. It follows the classic weight-update equations and includes simple stopping safeguards; production libraries handle additional details and multiclass cases for you.</p>
+          <p className="mb-0"><strong>Code Explanation:</strong> This is a deliberately small <strong>binary teaching implementation</strong>. Labels must be encoded as <code>-1</code> and <code>+1</code>. It follows the classic weight-update equations and includes simple stopping safeguards. Each call to fit starts a new ensemble. If no stump beats chance, training reports a clear failure rather than silently predicting the positive class for every row. Predict requires a successfully fitted learner. Production libraries handle additional details and multiclass cases for you.</p>
       <AdaBoostWeightDiagram />
 
         </div>
@@ -441,6 +448,8 @@ class SimpleAdaBoost:
         <div className="bg-[#1e1e1e] text-[#d4d4d4] font-mono text-sm sm:text-base leading-relaxed p-6 overflow-x-auto">
           <pre className="!m-0">
 <code>{`    def predict(self, X):
+        if not self.models:
+            raise ValueError("Fit the model first")
         score = np.zeros(X.shape[0])
 
         # Weighted vote from all fitted stumps
