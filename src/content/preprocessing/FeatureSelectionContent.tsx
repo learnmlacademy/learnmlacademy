@@ -561,16 +561,14 @@ print(X_new)`} packages={["pandas","scikit-learn"]} title="Run variance threshol
 
       <h3 className="text-xl font-bold mt-10 mb-2">2. Wrapper Methods</h3>
       <p>
-        Wrapper methods evaluate multiple feature combinations using actual ML
-        model performance. Examples include Forward Selection, Backward
-        Selection, and Recursive Feature Elimination (RFE).
+        Wrapper methods use a fitted estimator to evaluate or rank feature subsets. Forward and Backward Selection can compare validation scores, while RFE recursively ranks features by estimator-provided importance.
       </p>
 
       <p>
         <strong>Recursive Feature Elimination (RFE)</strong> repeatedly trains a
         estimator and recursively removes the least important features until the
         requested number remains. Because it repeatedly fits a model, it can be
-        more computationally expensive than simple filters.
+        more computationally expensive than simple filters. For coefficient-based RFE, feature units influence coefficient magnitude; scale numerical inputs when appropriate, and place preprocessing and selection inside each training fold when evaluating a model. The following example is a standalone selection demonstration, not an estimate of test performance.
       </p>
 
       <CodeBlock
