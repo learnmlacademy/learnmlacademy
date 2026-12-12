@@ -221,7 +221,14 @@ export function LossFunctionsContent() {
           <div><h3 className="mb-3 text-lg font-extrabold text-slate-900">Worked example: cat, dog or rabbit</h3><div className="space-y-3"><StepRow number={1}>The true class is cat, written as the one-hot target y = [1, 0, 0].</StepRow><StepRow number={2}>The model predicts p = [0.70, 0.20, 0.10].</StepRow><StepRow number={3}>CCE = −[1 ln(0.70) + 0 ln(0.20) + 0 ln(0.10)].</StepRow><StepRow number={4}>CCE = −ln(0.70) = <strong>0.357</strong>.</StepRow></div><p className="mt-4 text-sm leading-relaxed text-slate-700"><strong>Sparse categorical cross-entropy</strong> performs the same mathematical job, but the target is stored as an integer such as 0 for cat instead of [1, 0, 0]. Choose the API that matches how your labels are encoded.</p></div>
           <MulticlassBars />
         </div>
-        <div className="not-prose mt-5 rounded-xl border-l-4 border-violet-500 bg-violet-50 p-5 text-sm leading-relaxed text-violet-950"><p className="m-0"><strong>Concept versus library input:</strong> conceptually, multiclass classification follows <em>logits → softmax probabilities → cross-entropy</em>. In PyTorch, <code>nn.CrossEntropyLoss</code> expects the <strong>raw logits</strong> and internally combines log-softmax with negative log-likelihood for numerical stability. Do not manually apply softmax before that fused loss. Apply softmax later when you need probabilities for interpretation or inference.</p></div>
+        <div className="not-prose mt-5 rounded-xl border-l-4 border-violet-500 bg-violet-50 p-5 text-sm leading-relaxed text-violet-950"><p className="m-0"><strong>Concept versus library input:</strong> conceptually, multiclass classification follows <em>logits → softmax probabilities → cross-entropy</em>. In PyTorch, <code>nn.CrossEntropyLoss</code> expects the <strong>raw logits</strong> and internally combines log-softmax with negative log-likelihood for numerical stability. Do not manually apply softmax before that fused loss. Apply softmax later when you need probabilities for interpretation or inference.</p>
+        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4"><h3 className="font-bold">Why stable binary cross-entropy matters</h3><p>A logit of 1000 can round sigmoid to exactly 1 in floating-point arithmetic. If the true label is 0, directly evaluating −ln(1 − p) then fails. The equivalent stable formula is max(z, 0) − zy + ln(1 + exp(−|z|)), where z is the logit and y is the binary label. It gives a finite loss of 1000 for z = 1000, y = 0, and about 0 for z = 1000, y = 1. Use a fused logits-aware loss during training.</p><PythonCodeRunner title="Test stable binary cross-entropy" code={`import math
+
+def stable_bce(z, y):
+    return max(z, 0) - z*y + math.log1p(math.exp(-abs(z)))
+
+for z, y in [(1000, 0), (1000, 1), (-1000, 1), (math.log(4), 1)]:
+    print(z, y, round(stable_bce(z, y), 6))`} packages={[]} /></div></div>
       </section>
 
       <section>
