@@ -893,13 +893,13 @@ export const projectDataGuides = {
       {
         "name": "generate_with_openai()",
         "input": "Request and configured client",
-        "operation": "Request structured model output and validate it.",
+        "operation": "Request JSON, validate the exact seven output fields, then reject mismatched source mode, tone or excessive body word count. Audience matching and required phrases are separate review checks.",
         "output": "ContentResult or clear error."
       },
       {
         "name": "review_content()",
         "input": "Request and result",
-        "operation": "Check specified editorial constraints.",
+        "operation": "Check body word count, requested tone, exact audience, required phrase in headline/body and presence of a call to action. These checks do not verify claims or guarantee that the wording is persuasive.",
         "output": "Checklist findings, not fact-checking."
       },
       {
@@ -988,19 +988,19 @@ export const projectDataGuides = {
       {
         "name": "RagIndex",
         "input": "Passages and metadata",
-        "operation": "Fit lexical TF-IDF representation and retrieve by query similarity.",
+        "operation": "Fit lexical TF-IDF and retrieve by cosine similarity. Saving stores JSON passages, vocabulary and IDF weights plus sparse NPZ vectors; loading refits from saved passages to verify vocabulary, weights and vector consistency before using stored vectors.",
         "output": "Ranked hits and persisted index."
       },
       {
         "name": "has_enough_evidence()",
         "input": "Hits and question",
-        "operation": "Apply the educational evidence heuristic.",
+        "operation": "Require a top-hit cosine score of at least 0.025 plus at least 40% coverage of non-stopword query terms (at least two matched terms if the query has four or more, otherwise at least one). This is a lexical heuristic, not a proof of entailment.",
         "output": "Decision to answer or abstain."
       },
       {
         "name": "extractive_answer() / generate_answer()",
         "input": "Retrieved passages",
-        "operation": "Quote evidence offline or use optional provider mode with validated citations.",
+        "operation": "Return the closest passage offline or request a cloud summary of retrieved excerpts. Numeric citation markers must be in range; missing or out-of-range markers trigger extractive fallback. Valid markers alone do not verify every generated claim.",
         "output": "Answer or abstention."
       },
       {
@@ -1095,13 +1095,13 @@ export const projectDataGuides = {
       {
         "name": "take_notes()",
         "input": "Question and sources",
-        "operation": "Select relevant exact sentences.",
+        "operation": "Split each source into sentences, require at least 40 characters and a keyword match, choose the highest-overlap sentence per source (longer sentence breaks a tie), then rank the notes by score and source ID.",
         "output": "Notes with source IDs and lexical scores."
       },
       {
         "name": "verify_notes()",
         "input": "Notes and sources",
-        "operation": "Check provenance of quotations.",
+        "operation": "Check that the source ID exists, the exact nonempty quote occurs in that source, the score equals the number of matching words and every listed matching word occurs in the quote. This verifies provenance, not factual truth.",
         "output": "Verified notes."
       },
       {
@@ -1223,7 +1223,7 @@ export const projectDataGuides = {
       {
         "name": "Drift and switching tools",
         "input": "Batch and version config",
-        "operation": "Compare against training reference and validate version switch; restart service to activate.",
+        "operation": "Compare batches of at least 50 rows against the training reference: numeric mean shift >=0.5 training standard deviations or missing-rate change >=0.10 flags drift; categorical total variation >=0.15 warns. A constant reference uses equality rather than division by zero. Validate version switches and restart the service to activate.",
         "output": "Drift report and reproducible rollback."
       }
     ],
