@@ -425,6 +425,7 @@ class SimpleAdaBoost:
         </div>
         <div className="p-4 bg-slate-50 text-slate-700 border-t border-slate-200">
           <p className="mb-0"><strong>Code Explanation:</strong> This is a deliberately small <strong>binary teaching implementation</strong>. Labels must be encoded as <code>-1</code> and <code>+1</code>. It follows the classic weight-update equations and includes simple stopping safeguards; production libraries handle additional details and multiclass cases for you.</p>
+          <p className="mt-3">The original minimal implementation demonstrates a first successful fit. For repeated fitting or invalid input, use the hardened complete version below: it clears prior learners, validates labels, reports a failure if no stump beats chance, and refuses predictions before a successful fit.</p>
       <AdaBoostWeightDiagram />
 
         </div>
@@ -496,6 +497,107 @@ print(f"F1 Score: {f1_score(y_test, predictions):.3f}")`}</code>
         </div>
       </div>
 
+      <div className="bg-slate-50 border rounded-xl p-5 mb-8"><h3 className="font-bold">Complete hardened binary implementation</h3><p>Run this complete version independently instead of combining the two original teaching fragments. It preserves the same algorithm and reference dataset, with added input and fit-state safeguards.</p><pre className="overflow-x-auto"><code>{`import numpy as np
+from sklearn.tree import DecisionTreeClassifier
+
+class SimpleAdaBoost:
+    def __init__(self, n_estimators=50, random_state=42):
+        self.n_estimators = n_estimators
+        self.random_state = random_state
+        self.alphas = []
+        self.models = []
+
+    def fit(self, X, y):
+        # Reset learned state so calling fit again starts a new ensemble.
+        self.models = []
+        self.alphas = []
+        if set(np.unique(y)) != {-1, 1}:
+            raise ValueError("Use both -1 and +1 as labels")
+        n_samples = X.shape[0]
+
+        # 1. Start with equal sample weights
+        w = np.ones(n_samples) / n_samples
+
+        for round_idx in range(self.n_estimators):
+            # 2. Train a decision stump using current weights
+            stump = DecisionTreeClassifier(
+                max_depth=1,
+                random_state=self.random_state + round_idx
+            )
+            stump.fit(X, y, sample_weight=w)
+            pred = stump.predict(X)
+
+            # 3. Weighted classification error
+            err = np.sum(w[pred != y])
+
+            # Simple safeguards for this binary teaching version
+            if err >= 0.5:
+                break
+
+            # 4. Classic binary learner weight
+            # Clip only to avoid log(0) if a stump is perfect.
+            safe_err = np.clip(err, 1e-12, 1 - 1e-12)
+            alpha = 0.5 * np.log((1 - safe_err) / safe_err)
+            self.models.append(stump)
+            self.alphas.append(alpha)
+
+            # A perfect classifier needs no later boosting rounds.
+            if err <= 1e-12:
+                break
+
+            # 5. Increase weights of mistakes, decrease weights of correct cases
+            w *= np.exp(-alpha * y * pred)
+
+            # 6. Normalize
+            w /= np.sum(w)
+
+        if not self.models:
+            raise ValueError("No weak learner beat chance")
+        return self
+
+    def predict(self, X):
+        if not self.models:
+            raise ValueError("Fit the model first")
+        score = np.zeros(X.shape[0])
+
+        # Weighted vote from all fitted stumps
+        for model, alpha in zip(self.models, self.alphas):
+            score += alpha * model.predict(X)
+
+        # Avoid returning class 0 when the score is exactly zero
+        return np.where(score >= 0, 1, -1)
+
+# --- Execution & Evaluation ---
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, precision_score, f1_score
+
+# 7. Reproducible binary teaching dataset
+X, y = make_classification(
+    n_samples=1000,
+    n_features=20,
+    n_classes=2,
+    random_state=42
+)
+y = np.where(y == 0, -1, 1)
+
+# 8. Keep the test set untouched during training
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.3,
+    random_state=42,
+    stratify=y
+)
+
+# 9. Train our small implementation
+model = SimpleAdaBoost(n_estimators=50, random_state=42)
+model.fit(X_train, y_train)
+
+# 10. Evaluate on unseen test rows
+predictions = model.predict(X_test)
+print(f"Accuracy: {accuracy_score(y_test, predictions) * 100:.1f}%")
+print(f"Precision: {precision_score(y_test, predictions):.3f}")
+print(f"F1 Score: {f1_score(y_test, predictions):.3f}")`}</code></pre></div>
       <h2 className="text-2xl font-bold mt-10 mb-6 text-indigo-800 border-b pb-2 flex items-center">
         <Code className="mr-2 text-indigo-600" /> Using Scikit-learn AdaBoostClassifier
       </h2>

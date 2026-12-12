@@ -252,6 +252,7 @@ export function XGBoostContent() {
             <p className="font-serif text-xl text-indigo-800 mb-2">gᵢ = ∂l/∂ŷ &nbsp;&nbsp;&nbsp; hᵢ = ∂²l/∂ŷ²</p>
             <p className="text-sm text-slate-600 mb-0">Gradient tells the direction of improvement; Hessian describes local curvature.</p>
           </div>
+          <p>The derivatives below are with respect to the current raw prediction (the log-odds score for binary logistic loss, not its sigmoid probability). The formula assumes no L1 penalty or additional leaf-weight constraint.</p>
           <p>For one leaf, define <code>G = Σgᵢ</code> and <code>H = Σhᵢ</code>. With L2 regularization, the optimal leaf score is:</p>
           <div className="bg-white border rounded p-4 text-center font-serif text-xl text-indigo-800">w* = -G / (H + λ)</div>
           <p><strong>Example:</strong> if <code>G = -6</code>, <code>H = 4</code>, and <code>λ = 2</code>:</p>
@@ -478,6 +479,7 @@ ROC AUC: 0.995`}</pre>
         <p className="text-amber-900 mb-0">
           XGBoost supports early stopping when you supply validation data. Use a separate validation set for this purpose rather than repeatedly looking at the final test set while tuning the model.
         </p>
+        <p className="text-amber-900 mt-3">Early stopping must also be configured explicitly. This example fits all 100 boosting rounds without early stopping. The ROC AUC uses class 1 (benign) as the positive class. To interpret malignant as positive, select its probability column and define the labels consistently.</p>
       </div>
 
       <hr className="border-slate-200 mt-10 mb-10" />
