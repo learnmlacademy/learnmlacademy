@@ -872,9 +872,10 @@ print(export_text(model, feature_names=list(X.columns)))`}
       </div>
       <p className="text-sm text-slate-600 mb-12">
         This is a deliberately simple teaching dataset, so the test split is
-        easy: both leaves are already pure after one split, so increasing maximum depth does not force extra splits. A perfect score here does <strong>not</strong> mean Decision Trees
+        easy. A perfect score here does <strong>not</strong> mean Decision Trees
         will achieve 100% accuracy on real-world data.
       </p>
+      <p className="text-sm text-slate-600 mb-6">Both leaves are already pure after one split. Increasing maximum depth does not force extra splits.</p>
 
       <hr className="border-slate-200 mt-10 mb-10" />
 
