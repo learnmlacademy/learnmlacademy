@@ -140,7 +140,10 @@ def check_beginner_journey(driver: webdriver.Chrome, mobile: bool) -> None:
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", next_link)
     next_link.click()
     wait.until(lambda d: d.current_url.endswith("/learn/" + second))
-    assert driver.find_elements(By.CSS_SELECTOR, '[data-lesson-body="true"]')
+    wait.until(lambda d: any(
+        article.is_displayed() and len(article.text.strip()) > 100
+        for article in d.find_elements(By.CSS_SELECTOR, '[data-lesson-body="true"]')
+    ))
     driver.execute_script(
         "localStorage.removeItem('learnml_completed_lessons_v1'); "
         "localStorage.removeItem('learnml_last_visited_topic');"
