@@ -843,11 +843,7 @@ print(export_text(model, feature_names=list(X.columns)))`}
         simulateRun={(params) => {
           const depth = Number(params.max_depth) || 3;
           const crit = params.criterion || 'gini';
-          const treeAscii = depth === 1
-            ? `|--- Age <= 36.50\n|   |--- class: 0\n|--- Age >  36.50\n|   |--- class: 1`
-            : depth === 2
-            ? `|--- Age <= 36.50\n|   |--- Income <= 26000.00\n|   |   |--- class: 0\n|   |--- Income >  26000.00\n|   |   |--- class: 0\n|--- Age >  36.50\n|   |--- class: 1`
-            : `|--- Age <= 36.50\n|   |--- class: 0\n|--- Age >  36.50\n|   |--- Income <= 54000.00\n|   |   |--- class: 1\n|   |--- Income >  54000.00\n|   |   |--- class: 1`;
+          const treeAscii = `|--- Age <= 36.50\n|   |--- class: 0\n|--- Age >  36.50\n|   |--- class: 1`;
 
           return {
             stdout: `Max Depth: ${depth}\nSplitting Criterion: '${crit}'\nTest Accuracy: 1.00\n\nLearned Decision Rules (ASCII Tree):\n${treeAscii}`,
@@ -857,8 +853,8 @@ print(export_text(model, feature_names=list(X.columns)))`}
               { label: 'Accuracy', value: '100%', highlight: true }
             ],
             observation: depth === 1
-              ? "With max_depth=1 (a Decision Stump), the tree makes only a single split on the most informative feature (Age <= 36.5). This provides maximum interpretability and zero risk of overfitting."
-              : `With max_depth=${depth}, the tree evaluated feature thresholds using ${crit === 'gini' ? 'Gini Impurity' : 'Information Gain'} and isolated clean leaf clusters.`
+              ? "With max_depth=1 (a Decision Stump), the tree makes only a single split on the most informative feature (Age <= 36.5). A single split is easy to interpret and limits complexity, but even a stump can overfit noisy or unrepresentative data."
+              : `With max_depth=${depth}, the tree can grow deeper, but this training sample already has pure leaves after one split. Maximum depth is a limit, not a required depth.`
           };
         }}
       />
@@ -876,7 +872,7 @@ print(export_text(model, feature_names=list(X.columns)))`}
       </div>
       <p className="text-sm text-slate-600 mb-12">
         This is a deliberately simple teaching dataset, so the test split is
-        easy. A perfect score here does <strong>not</strong> mean Decision Trees
+        easy: both leaves are already pure after one split, so increasing maximum depth does not force extra splits. A perfect score here does <strong>not</strong> mean Decision Trees
         will achieve 100% accuracy on real-world data.
       </p>
 
