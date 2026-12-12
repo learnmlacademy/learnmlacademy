@@ -70,9 +70,12 @@ for (const page of results) titles.set(page.title, (titles.get(page.title) || 0)
 const duplicateTitles = [...titles].filter(([, count]) => count > 1).map(([title, count]) => ({ title, count }));
 
 const homepage = await (await load(base + '/')).text();
+// React SSR can separate dynamic text nodes with empty HTML comments.
+// Remove only comments before checking the same required visible text.
+const homepageText = homepage.replace(/<!--[\s\S]*?-->/g, '');
 assert(homepage.includes('Build 12 real ML'), 'Homepage lost its main hands-on project link');
 for (const marker of ['Your Learning Journey', 'Start Lesson 1', 'Explore the complete curriculum', 'Begin first lesson', '0 of 167 lessons completed']) {
-  assert(homepage.includes(marker), 'Public homepage is missing learner navigation: ' + marker);
+  assert(homepageText.includes(marker), 'Public homepage is missing learner navigation: ' + marker);
 }
 for (const route of ['/learn/what-is-ml', '/curriculum', '/projects']) {
   assert(homepage.includes('href="' + route + '"'), 'Public homepage is missing destination: ' + route);
