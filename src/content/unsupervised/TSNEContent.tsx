@@ -277,6 +277,7 @@ Final Visualization`}
           <p className="text-slate-800 leading-relaxed">
             Different perplexity values can produce noticeably different shapes, sizes and spacing. In Scikit-learn, perplexity must also be smaller than the number of samples. It is sensible to inspect more than one reasonable value rather than declaring one plot to be the truth.
           </p>
+          <p className="mt-3">For new data, ordinary scikit-learn TSNE has no transform method that maps a new observation into a previously fitted embedding. Re-fitting on combined data may move the old points as well. For a predictive pipeline, consider a transformation such as PCA that can be fitted on training data and applied consistently to new samples.</p>
         </div>
 
         <h3 className="text-2xl font-bold text-slate-800 mb-4">What must not be over-interpreted?</h3>

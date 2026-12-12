@@ -436,6 +436,7 @@ Mark Remaining Points as Noise`}
             <li>Plot them</li>
           </ul>
           <p className="mt-2 italic">A bend can suggest a candidate eps value. Real datasets may have a weak or ambiguous bend, so validate the resulting clusters and use domain knowledge.</p>
+          <p className="mt-3">When min_samples is 5, count the query point itself as neighbor 1: use the distance to the fifth neighbor including itself (equivalently the fourth other sample). For a fitted NearestNeighbors(n_neighbors=5), call kneighbors(X_scaled) explicitly to include self-neighbors; calling kneighbors() without X excludes the query sample and changes the convention.</p>
         </div>
       </div>
 
@@ -616,6 +617,17 @@ print(f"ARI vs generated labels: {ari:.3f}")`}</code></pre>
               <p>ARI vs generated labels: 0.987</p>
             </div>
             <p className="text-sm text-slate-600 mt-3">The high ARI is possible here because this is a controlled synthetic dataset with reference labels. Do not expect ARI to be available in an ordinary unlabeled clustering task.</p>
+          <p className="text-sm text-slate-600 mt-3">If you change eps or min_samples, the non-noise silhouette calculation can fail when there are no retained samples, only one cluster, or one cluster per retained sample. Use this guarded version for experiments. ARI above includes noise as a label; it is not a measure of noise-detection accuracy.</p><pre className="overflow-x-auto"><code>{`import numpy as np
+from sklearn.metrics import silhouette_score
+
+mask = labels != -1
+n = int(mask.sum())
+k = len(np.unique(labels[mask]))
+print("Coverage:", n / len(labels))
+if 2 <= k < n:
+    print("Non-noise silhouette:", silhouette_score(X_scaled[mask], labels[mask]))
+else:
+    print("Silhouette undefined for this clustering")`}</code></pre>
           </div>
         </div>
       </div>
