@@ -933,14 +933,22 @@ plt.show()`}</code></pre>
       <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-5 mb-10">
         <p className="font-bold text-indigo-900 mb-2">Scikit-learn shortcut</p>
         <p className="text-indigo-900 mb-3">
-          <code>RidgeCV</code> can compare multiple alpha values using cross-validation.
+          <code>RidgeCV</code> can compare multiple alpha values using cross-validation when the feature representation is fixed. Here scaling is learned, so use <code>GridSearchCV</code> around a complete pipeline: the scaler must be fitted separately inside each training fold, not once before cross-validation.
         </p>
-        <pre className="bg-white border border-indigo-100 rounded p-3 overflow-x-auto text-sm"><code>{`from sklearn.linear_model import RidgeCV
+        <pre className="bg-white border border-indigo-100 rounded p-3 overflow-x-auto text-sm"><code>{`from sklearn.linear_model import Ridge
+from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
-ridge_cv = RidgeCV(alphas=[0.01, 0.1, 1, 10, 100])
-ridge_cv.fit(X_train_scaled, y_train)
+ridge_cv = GridSearchCV(
+    make_pipeline(StandardScaler(), Ridge()),
+    {"ridge__alpha": [0.01, 0.1, 1, 10, 100]},
+    cv=5,
+    scoring="neg_mean_squared_error"
+)
+ridge_cv.fit(X_train, y_train)
 
-print(ridge_cv.alpha_)`}</code></pre>
+print(ridge_cv.best_params_["ridge__alpha"])`}</code></pre>
       </div>
 
       <h2 className="text-2xl font-bold mt-10 mb-5 text-slate-800 border-b pb-2">

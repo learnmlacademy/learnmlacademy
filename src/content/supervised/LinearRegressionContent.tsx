@@ -9,12 +9,12 @@ import { RunnableCodeBlock } from '../../components/interactive/RunnableCodeBloc
 
 export function LinearRegressionContent() {
   const noisyData = [
-    { hours: 1, score: 38, trend: 40 },
-    { hours: 2, score: 52, trend: 50 },
-    { hours: 3, score: 56, trend: 60 },
-    { hours: 4, score: 72, trend: 70 },
-    { hours: 5, score: 78, trend: 80 },
-    { hours: 6, score: 94, trend: 90 },
+    { hours: 1, score: 38, trend: 38.285714 },
+    { hours: 2, score: 52, trend: 48.971429 },
+    { hours: 3, score: 56, trend: 59.657143 },
+    { hours: 4, score: 72, trend: 70.342857 },
+    { hours: 5, score: 78, trend: 81.028571 },
+    { hours: 6, score: 94, trend: 91.714286 },
   ];
 
   const gdData = [
@@ -114,7 +114,7 @@ export function LinearRegressionContent() {
       <div className="mb-10">
         <h2 className="text-3xl font-bold text-indigo-800 mb-6">Visual Understanding of Linear Regression</h2>
         <p className="text-lg leading-relaxed mb-4">
-          The main objective is to find the best-fit line, minimize prediction errors, and predict future continuous values. Below is a visual representation of the best-fit Regression line based on study hours versus exam score.
+          The main objective is to find the best-fit line, minimize prediction errors, and predict future continuous values. Below is a separate six-observation example: the red ordinary least-squares line is y ≈ 10.6857x + 27.6, fitted to the blue points. It is not the exact straight line from the introductory four-observation example.
         </p>
 
         <div className="h-[400px] w-full max-w-3xl mb-8 bg-slate-50 border border-slate-200 rounded-lg p-4">
@@ -385,7 +385,7 @@ export function LinearRegressionContent() {
               return <g key={v}><line x1="54" y1={y} x2="60" y2={y} stroke="#94a3b8" strokeWidth="1.5"/><text x="50" y={y+4} textAnchor="end" fill="#64748b" fontSize="10">{v}</text></g>
             })}
             {/* Best-fit line for this sample: y ≈ 0.04019x - 0.639 */}
-            <line x1="64" y1={270-((800*0.04019)-0.639)*3} x2="515" y2={270-((1800*0.04019)-0.639)*3} stroke="#4f46e5" strokeWidth="2.5"/>
+            <line x1={60+(800-700)*0.23} y1={270-((800*0.04019)-0.639)*3} x2={60+(1800-700)*0.23} y2={270-((1800*0.04019)-0.639)*3} stroke="#4f46e5" strokeWidth="2.5"/>
             <text x="480" y="78" fill="#4f46e5" fontSize="11" fontWeight="bold">Best-fit</text>
             <text x="480" y="91" fill="#4f46e5" fontSize="11" fontWeight="bold">line</text>
             {/* Data points */}
