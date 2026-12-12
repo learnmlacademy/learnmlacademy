@@ -335,6 +335,7 @@ export function KMeansContent() {
               <p className="font-bold text-indigo-900">Calculate a silhouette score</p>
               <p>On a number line, let one cluster contain 0, 2 and 4 and another contain 8 and 10. For the point 2, the mean distance to the other points in its cluster is a = (2 + 2) / 2 = 2. The mean distance to the other cluster is b = (6 + 8) / 2 = 7.</p>
               <p>Its silhouette is (b − a) / max(a, b) = (7 − 2) / 7 ≈ 0.714. Compute each point's silhouette and average to compare candidate clusterings. A singleton receives silhouette zero in scikit-learn; at least two distinct labels and fewer labels than observations are required.</p>
+          <p className="mt-3">Use the same samples and feature representation when comparing silhouette scores. Cluster identifiers are arbitrary: two runs can give identical group memberships with different label numbers. For stability checks across seeds, compare memberships with adjusted Rand index rather than directly comparing numeric IDs. ARI equals 1 for identical partitions even when cluster labels are permuted.</p>
             </div>
             <h4 className="font-bold text-slate-800 text-xl mt-6 mb-3 border-b pb-2">3. Gap Statistic & 4. Davies-Bouldin</h4>
             <p className="text-lg text-slate-700 mb-0">
