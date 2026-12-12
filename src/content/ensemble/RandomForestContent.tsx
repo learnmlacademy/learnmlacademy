@@ -365,8 +365,9 @@ export function RandomForestContent() {
       <div className="pl-4 border-l-4 border-amber-400 bg-amber-50 py-4 pr-4 rounded-r-md mb-10 text-lg">
         <p className="font-bold text-amber-900 mb-2">Out-of-Bag (OOB) Samples</p>
         <p className="text-amber-800">
-          During bootstrap sampling, some training rows are not selected for a particular tree. These are <strong>Out-of-Bag (OOB) samples</strong> for that tree. When <code>oob_score=True</code> and bootstrapping is enabled, Scikit-learn can use these held-out observations to produce an OOB performance estimate. For each row, aggregate predictions only from trees that did not train on that row, then compare the result with its known label. With very few trees some rows may have no OOB prediction; inspect warnings and coverage before interpreting the score. When each tree draws N times from N training rows, the expected omitted fraction approaches 36.8%; using a different bootstrap sample size changes that fraction. This is an additional estimate of generalization, not a replacement for independent evaluation after model selection.
+          During bootstrap sampling, some training rows are not selected for a particular tree. These are <strong>Out-of-Bag (OOB) samples</strong> for that tree. When <code>oob_score=True</code> and bootstrapping is enabled, Scikit-learn can use these held-out observations to produce an OOB performance estimate. This is useful for an additional estimate of generalization, but it should not be treated as a reason to repeatedly tune against the final test set or to skip a final independent evaluation when one is needed.
         </p>
+        <p className="text-amber-800 mt-3">For each row, aggregate predictions only from trees that did not train on that row. With very few trees some rows may have no OOB prediction; inspect warnings and coverage. For N draws from N rows, the expected omitted fraction approaches 36.8%; a different bootstrap sample size changes that fraction.</p>
       </div>
 
       <h2 className="text-2xl font-bold mt-12 mb-4 text-slate-800 border-b pb-2 flex items-center">
