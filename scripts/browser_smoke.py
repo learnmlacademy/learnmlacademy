@@ -185,17 +185,25 @@ def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
         )
 
 
-def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot: bool = False, runner_index: int = 0) -> None:
+def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot: bool = False, runner_index: int | str = 0) -> None:
     """Wait for React hydration before a real click; require genuine worker output."""
     from selenium.common.exceptions import TimeoutException
 
     driver.get(BASE + "/learn/" + slug)
     ready_selector = '[data-python-runner][data-python-ready="true"]'
-    def ready_button(d):
+    def selected_runner(d):
         runners = d.find_elements(By.CSS_SELECTOR, ready_selector)
-        if len(runners) <= runner_index:
+        if isinstance(runner_index, str):
+            matches = [r for r in runners if any(p.text.strip() == runner_index for p in r.find_elements(By.CSS_SELECTOR, 'p'))]
+            assert len(matches) <= 1, f'{slug}: duplicate runner title {runner_index!r}'
+            return matches[0] if matches else None
+        return runners[runner_index] if len(runners) > runner_index else None
+
+    def ready_button(d):
+        runner = selected_runner(d)
+        if runner is None:
             return False
-        buttons = runners[runner_index].find_elements(By.XPATH, ".//button[normalize-space()='Run Code']")
+        buttons = runner.find_elements(By.XPATH, ".//button[normalize-space()='Run Code']")
         return buttons[0] if buttons and buttons[0].is_enabled() and buttons[0].is_displayed() else False
 
     # Use a native click after the effect-driven readiness flag, not a click
@@ -211,7 +219,8 @@ def check_python_pilot(driver: webdriver.Chrome, slug: str, expected: str, plot:
             }));
         """)
         raise AssertionError(f"{slug}: Python runner {runner_index} not visible/ready; states={states}; browser={driver.get_log('browser')[-10:]}") from error
-    runner = driver.find_elements(By.CSS_SELECTOR, ready_selector)[runner_index]
+    runner = selected_runner(driver)
+    assert runner is not None, f'{slug}: selected Python runner disappeared'
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
     button.click()
     try:
@@ -517,7 +526,8 @@ def main() -> None:
                         ("neural-networks", "0.60825903", False, 0),
                         ("neural-networks", "Estimated pass chance: 67%", False, 1),
                         ("activation-functions", "[0.659 0.242 0.099]", False, 0),
-                        ("loss-functions-deep-learning", "0.375 0.5", False, 0),
+                        ("loss-functions-deep-learning", "0.375 0.5", False, "Calculate regression and binary classification losses"),
+                        ("loss-functions-deep-learning", "1000 0 1000.0", False, "Test stable binary cross-entropy"),
                         ("backpropagation", "New loss: 0.5", False, 0),
                         ("deep-learning-optimizers", "Step 2: SGD=3.750, momentum=3.615", False, 0),
                         ("deep-learning-optimizers", "AdamW weight: 3.896", False, 1),
