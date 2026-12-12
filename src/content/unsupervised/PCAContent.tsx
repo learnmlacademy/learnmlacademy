@@ -523,6 +523,10 @@ Cumulative explained variance: 0.9581`}</pre>
             <p className="text-sm text-slate-600 mt-3">
               In this standardized Iris example, the first two components represent about <strong>95.81%</strong> of total feature variance. That does not mean they preserve 95.81% of every possible task-relevant signal.
             </p>
+          <p className="text-sm text-slate-600 mt-3">To measure reconstruction, transform the two component coordinates back into the standardized feature space. The omitted variance fraction is about 1 − 0.9581 = 0.0419. The mean squared reconstruction error over all standardized entries is also about 0.0419 here, because the mean squared standardized input is 1. For other scalings these two quantities need not be equal.</p><pre className="overflow-x-auto"><code>{`import numpy as np
+X_reconstructed = pca.inverse_transform(X_pca)
+print("Standardized reconstruction MSE:", round(np.mean((X_scaled - X_reconstructed)**2), 4))
+# Expected: 0.0419`}</code></pre>
           </div>
         </div>
 
