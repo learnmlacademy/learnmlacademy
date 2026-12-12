@@ -257,6 +257,17 @@ export function RegularizationContent() {
         <p className="text-lg leading-relaxed">An <strong>epoch</strong> is one pass through the training set. If training continues after the validation result has stopped improving, the network may become increasingly specialized to its training examples. Early stopping treats the number of training epochs as a choice to validate.</p>
         <EarlyStoppingFigure />
         <p className="text-lg leading-relaxed"><strong>Patience</strong> is how many checks we tolerate without sufficient improvement. A <strong>minimum change</strong> can prevent tiny numerical fluctuations from resetting patience. Most importantly, save the weights at each new best validation result and restore those weights when stopping. Keeping epoch 6 in the example would defeat the purpose.</p>
+        <p className="text-sm text-slate-700">In PyTorch, assigning best_state = model.state_dict() alone does not freeze the parameter tensors; later training can change them. Use deepcopy(model.state_dict()) for an independent in-memory snapshot, or serialize it immediately to a file. Restore with model.load_state_dict(best_state) before final evaluation. If resuming training rather than just inference, also save optimizer and scheduler state, epoch and relevant random-number state.</p><pre className="overflow-x-auto rounded-xl bg-slate-900 p-4 text-slate-100"><code>{`from copy import deepcopy
+# Initialize before the training loop:
+best_loss = float("inf")
+best_state = None
+# Inside the loop, after computing validation loss:
+if val_loss < best_loss:
+    best_loss = val_loss
+    best_state = deepcopy(model.state_dict())
+# After training (outside the loop):
+# if best_state is not None:
+#     model.load_state_dict(best_state)`}</code></pre>
         <div className="not-prose rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm leading-relaxed text-rose-950"><strong>Do not watch the test set:</strong> use validation data for early stopping and hyperparameter decisions. Reserve the test set for a final, less-biased estimate after decisions are complete.</div>
       </section>
 
