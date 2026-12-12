@@ -67,7 +67,7 @@ export const classicalProjectLabs = {
       {
         "title": "From training to a browser prediction",
         "concept": "Persistence saves the fitted pipeline, not a new training algorithm. Inference is applying an already fitted model to a new row. Joblib files are executable serialization; load only your own trusted artifacts.",
-        "example": "If an example returns probability 0.73 for class 1, the model estimates 73% survival under its historical training patterns; this does not prove causation or guarantee a correct classification.",
+        "example": "If an example returns probability 0.73 for class 1, that is an uncalibrated model score from historical training patterns. It does not establish that 73 out of 100 similar people would survive; that frequency interpretation requires a separate calibration check. It does not prove causation or guarantee a correct classification.",
         "action": "Read save_and_reload() then app.py; follow one form submission to the saved model. Repeat the same input after restarting the app and inspect the prediction.",
         "checkpoint": "You can identify the saved artifact and explain why the application must not fit again."
       }
@@ -147,7 +147,7 @@ export const classicalProjectLabs = {
       },
       {
         "title": "Fit a simple line before complex models",
-        "concept": "A coefficient expresses the change in predicted value per unit of a numeric input when other inputs are held fixed. Ordinary least squares minimizes the sum of squared residuals.",
+        "concept": "A linear coefficient expresses the change in predicted value per unit of the model input when other model inputs are held fixed. In this project's scaled linear pipelines, a one-unit change in a standardized numeric input represents one training standard deviation, not one raw square foot. Divide its coefficient by the fitted scale to express a slope per raw unit, holding other model inputs fixed. Ordinary least squares minimizes the sum of squared residuals.",
         "example": "Illustrative y=50,000+100×area predicts $200,000 for 1,500 sq ft; for an actual price $210,000 the residual is $10,000.",
         "action": "Read candidate_models(). Compare the linear regression baseline with more flexible models using the same evaluation data.",
         "checkpoint": "You can distinguish an estimated association from a guarantee about adding square footage."
@@ -262,7 +262,7 @@ export const classicalProjectLabs = {
       },
       {
         "title": "Understand class weighting and SMOTE",
-        "concept": "Weighting increases the penalty for missed minority training examples. SMOTE instead generates artificial minority observations between existing minority neighbors. Fit resampling only within training folds.",
+        "concept": "Class weighting gives minority-labelled training rows more influence on the fitting objective; it does not directly set the prediction threshold. SMOTE instead generates artificial minority observations between existing minority neighbors. Here the SMOTE pipeline scales numeric inputs before finding neighbors and fits resampling only inside training folds.",
         "example": "For minority feature vectors A=(2,4) and B=(6,8), interpolation with fraction 0.25 gives (3,5). That point is synthetic, not a newly observed transaction.",
         "action": "Read candidate_models(); identify the imbalanced-learn pipeline that applies SMOTE after splitting, never to validation/test rows.",
         "checkpoint": "Explain why oversampling before a split leaks near-duplicate information."
@@ -276,7 +276,7 @@ export const classicalProjectLabs = {
       },
       {
         "title": "Interpret the sealed test",
-        "concept": "A threshold is a decision policy; it is not the model's learned weights. After selecting the policy, score the untouched test once and report limitations.",
+        "concept": "A threshold is a decision policy; it is not the model's learned weights. This implementation keeps the exact model fitted on the training partition for validation-threshold selection, final test evaluation and saved inference. Refitting on training plus validation could change the score distribution and invalidate the selected threshold. Score the untouched test once and report limitations.",
         "example": "If missed fraud costs 100 units and unnecessary review costs 2, the toy policy above costs 20×100+40×2=2,080 units. These are hypothetical costs, not bank estimates.",
         "action": "Follow metrics_at_threshold() and save_figures(); compare confusion matrix and precision-recall curve against your arithmetic.",
         "checkpoint": "Do not retune after seeing test errors; propose a new validation experiment instead."
@@ -357,7 +357,7 @@ export const classicalProjectLabs = {
     "steps": [
       {
         "title": "Build a clean customer record",
-        "concept": "InvoiceNo identifies an order; Quantity×UnitPrice gives line value. Remove cancellations and invalid purchases according to the actual cleaning function; aggregate by CustomerID, not by individual item.",
+        "concept": "InvoiceNo identifies an order; Quantity×UnitPrice gives line value. Remove rows missing CustomerID, invoices beginning with C (case-insensitive), and nonpositive quantities or prices; aggregate retained purchases by CustomerID, not by individual item. Recency uses a fixed snapshot at midnight one calendar day after the latest retained purchase, not today's date.",
         "example": "Illustrative customer has two invoice IDs with three lines worth £20, £15 and £40. Frequency=2 distinct orders, monetary=£75. If most recent purchase was 5 days before reference date, recency=5.",
         "action": "Read clean_transactions() and build_rfm() in src/build_segments.py. Inspect one real customer and manually aggregate their retained rows.",
         "checkpoint": "One row per customer; two lines in one invoice count as one order."
