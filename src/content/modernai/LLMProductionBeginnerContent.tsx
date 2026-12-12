@@ -314,7 +314,8 @@ function LLMOpsLesson() {
       <section className="space-y-4">
         <h2>Retries need classification and idempotency</h2>
         <p>A transient timeout may justify a bounded retry. But if the operation can bill a customer, send an email, or mutate data, blindly retrying can perform the same side effect twice.</p>
-        <Callout role="warning" title="Safer retry pattern"><p>Classify retryable failures, use bounded retries with backoff, and use idempotency keys or equivalent safeguards where the downstream operation supports them.</p></Callout>
+        <Callout role="warning" title="Safer retry pattern"><p>Classify retryable failures, use bounded retries with backoff, and use idempotency keys or equivalent safeguards where the downstream operation supports them.</p>
+        <p>For a write whose outcome is unknown, first query its status if possible. Reuse the same unique logical-operation ID only for a retry of the same approved payload. If a service does not support safe deduplication or status lookup, do not blindly repeat a consequential write. A changed amount or target requires new validation and may require new approval; reconcile the previous operation before sending the revised one.</p></Callout>
       </section>
 
       <section className="space-y-4">
