@@ -479,7 +479,7 @@ print(f"Accuracy: {accuracy_score(y_test, predictions):.2%}")
                       {[
                         {aspect:'Feature value', mult:'Word count (0,1,2,...)', bern:'Word present? (0 or 1)'},
                         {aspect:'Email "free free free"', mult:'free = 3', bern:'free = 1'},
-                        {aspect:'Absent word impact', mult:'No penalty', bern:'Absence contributes evidence'},
+                        {aspect:'Absent word impact', mult:'No penalty', bern:'Explicitly penalised'},
                         {aspect:'Typical representation', mult:'Counts / frequencies', bern:'Presence / absence'},
                       ].map(r=>(
                         <tr key={r.aspect} className="border-t border-slate-100">
@@ -492,6 +492,7 @@ print(f"Accuracy: {accuracy_score(y_test, predictions):.2%}")
                   </table>
                 </div>
               </div>
+              <p className="text-sm text-slate-600 mb-4">Clarification: in Bernoulli NB, absence contributes class-dependent evidence; it does not always penalize a class more than presence. A missing word can favor the class in which that word is usually absent.</p>
               <div>
                 <p className="font-bold text-slate-800 text-sm mb-2">Use cases:</p>
                 <ul className="text-sm text-slate-600 space-y-1 list-disc pl-4">
@@ -553,6 +554,19 @@ print(np.round(model.predict_proba(new_email), 3))
             </div>
             <div className="bg-slate-900 rounded-xl overflow-hidden">
               <div className="bg-slate-800 px-4 py-2 text-slate-400 text-xs font-mono">Python — Complement NB (imbalanced dataset)</div>
+              <pre className="p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`from sklearn.naive_bayes import ComplementNB
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Complement NB is a drop-in replacement for MultinomialNB
+# Best for: imbalanced text classification tasks
+vectorizer = TfidfVectorizer()
+X_train_tfidf = vectorizer.fit_transform(X_train_text)
+X_test_tfidf  = vectorizer.transform(X_test_text)
+
+model = ComplementNB(alpha=1.0)  # alpha = Laplace smoothing
+model.fit(X_train_tfidf, y_train)
+print(f"Accuracy: {model.score(X_test_tfidf, y_test):.2%}")`}</pre>
+              <p className="text-sm text-slate-300 p-4">The original fragment above assumes that training and test text and labels already exist. Use this complete standalone fictional example when running the lesson independently:</p>
               <pre className="p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`from sklearn.naive_bayes import ComplementNB
 from sklearn.feature_extraction.text import TfidfVectorizer
 
