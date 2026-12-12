@@ -71,6 +71,22 @@ const duplicateTitles = [...titles].filter(([, count]) => count > 1).map(([title
 
 const homepage = await (await load(base + '/')).text();
 assert(homepage.includes('Build 12 real ML'), 'Homepage lost its main hands-on project link');
+for (const marker of ['Your Learning Journey', 'Start Lesson 1', 'Explore the complete curriculum', 'Begin first lesson', '0 of 167 lessons completed']) {
+  assert(homepage.includes(marker), 'Public homepage is missing learner navigation: ' + marker);
+}
+for (const route of ['/learn/what-is-ml', '/curriculum', '/projects']) {
+  assert(homepage.includes('href="' + route + '"'), 'Public homepage is missing destination: ' + route);
+}
+const releaseEvidence = [
+  ['/learn/loss-functions-deep-learning', 'Why stable binary cross-entropy matters'],
+  ['/learn/semantic-search-embeddings', 'Zero-vector safeguard'],
+  ['/learn/advanced-rag', 'Precision complements recall'],
+];
+for (const [route, marker] of releaseEvidence) {
+  const page = await (await load(base + route)).text();
+  assert(page.includes(marker), route + ': recent teaching correction not found on public site: ' + marker);
+}
+console.log('Public beginner homepage and recent lesson release evidence PASS.');
 const catalog = await (await load(base + '/projects')).text();
 assert(catalog.includes('HANDS-ON PROJECT HANDBOOKS'), 'Project catalog content is missing');
 assert(!catalog.includes('BUILDING NEXT'), 'Project catalog is showing an unfinished project');
