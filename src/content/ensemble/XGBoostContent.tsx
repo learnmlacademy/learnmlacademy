@@ -252,7 +252,8 @@ export function XGBoostContent() {
             <p className="font-serif text-xl text-indigo-800 mb-2">gᵢ = ∂l/∂ŷ &nbsp;&nbsp;&nbsp; hᵢ = ∂²l/∂ŷ²</p>
             <p className="text-sm text-slate-600 mb-0">Gradient tells the direction of improvement; Hessian describes local curvature.</p>
           </div>
-          <p>For one leaf, define <code>G = Σgᵢ</code> and <code>H = Σhᵢ</code>. The derivatives are with respect to the current raw prediction (for binary logistic loss, the log-odds score, not its sigmoid probability). With L2 regularization and no L1 penalty or additional leaf-weight constraint, the optimal leaf score of this quadratic approximation is:</p>
+          <p>The derivatives below are with respect to the current raw prediction (the log-odds score for binary logistic loss, not its sigmoid probability). The formula assumes no L1 penalty or additional leaf-weight constraint.</p>
+          <p>For one leaf, define <code>G = Σgᵢ</code> and <code>H = Σhᵢ</code>. With L2 regularization, the optimal leaf score is:</p>
           <div className="bg-white border rounded p-4 text-center font-serif text-xl text-indigo-800">w* = -G / (H + λ)</div>
           <p><strong>Example:</strong> if <code>G = -6</code>, <code>H = 4</code>, and <code>λ = 2</code>:</p>
           <div className="font-mono bg-white border p-3 rounded">w* = -(-6) / (4 + 2) = 6 / 6 = 1</div>
@@ -476,8 +477,9 @@ ROC AUC: 0.995`}</pre>
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-10">
         <p className="font-bold text-amber-900 mb-2">About Early Stopping</p>
         <p className="text-amber-900 mb-0">
-          XGBoost supports early stopping when you configure it and supply validation data. Use a separate validation set to choose the boosting round rather than the final test set. In the example above, no early stopping is configured: all 100 boosting rounds are fitted. The reported ROC AUC uses class 1 (benign) as the positive class; the corresponding malignant-class interpretation requires selecting its probability column and defining the labels consistently.
+          XGBoost supports early stopping when you supply validation data. Use a separate validation set for this purpose rather than repeatedly looking at the final test set while tuning the model.
         </p>
+        <p className="text-amber-900 mt-3">Early stopping must also be configured explicitly. This example fits all 100 boosting rounds without early stopping. The ROC AUC uses class 1 (benign) as the positive class. To interpret malignant as positive, select its probability column and define the labels consistently.</p>
       </div>
 
       <hr className="border-slate-200 mt-10 mb-10" />
