@@ -25,7 +25,8 @@
     },
     "/learn/feature-selection": {
       "path": "src/content/preprocessing/FeatureSelectionContent.tsx",
-      "blob": "723ef80c960546350ff1a0cff26dab954baac753"
+      "blob": "1f42c2441a1f15c891e2d3635387951601096f1f",
+      "revisionNote": " 2026-12-12: Clarify RFE estimator-importance ranking vs validation-based subset scoring and scaling within training folds. Previous approved Git blob 723ef80c960546350ff1a0cff26dab954baac753; corrected blob 1f42c2441a1f15c891e2d3635387951601096f1f. Structural and quiz checks retained; exact rendered baseline refresh remains required."
     },
     "/learn/regression-intro": {
       "path": "src/content/supervised/RegressionIntroContent.tsx",
@@ -33,8 +34,8 @@
     },
     "/learn/linear-regression": {
       "path": "src/content/supervised/LinearRegressionContent.tsx",
-      "blob": "c41b51e795f9a8caabfd75ce28eb944ce32ff229",
-      "revisionNote": "2026-12-08: verified exact reversal of the executionPackages prop and the now-accurate runner description restores the already approved source (1e27791df35966f1ffd0d5bfa8d69f9755b7019e). Preserve structural and quiz checks."
+      "blob": "d8e13b73c21bfba1081496fec9a2c76825817c62",
+      "revisionNote": "2026-12-08: verified exact reversal of the executionPackages prop and the now-accurate runner description restores the already approved source (1e27791df35966f1ffd0d5bfa8d69f9755b7019e). Preserve structural and quiz checks. 2026-12-12: Replace illustrative six-point trend with calculated OLS predictions and align house-price SVG line endpoints with the point coordinate transform. Previous approved Git blob c41b51e795f9a8caabfd75ce28eb944ce32ff229; corrected blob d8e13b73c21bfba1081496fec9a2c76825817c62. Structural and quiz checks retained; exact rendered baseline refresh remains required."
     },
     "/learn/polynomial-regression": {
       "path": "src/content/supervised/PolynomialRegressionContent.tsx",
@@ -43,8 +44,8 @@
     },
     "/learn/ridge-regression": {
       "path": "src/content/supervised/RidgeRegressionContent.tsx",
-      "blob": "90c6be0c9ec4609a9ad0b56847ad43b6f18e21ea",
-      "revisionNote": "2026-12-08: residual diagnostics addition only; removing the single inserted section restores the previously approved source exactly (788ef4929dbdebf9f9402b28938df9b0c9ad5ff2). All prior structural and quiz safeguards remain. 2026-12-08: exact removal of only the PythonCodeRunner import and additive runner restores prior approved blob 2274cc8edd66a478181a6d719daa7c8da31a2631; runner code exactly matches the existing displayed program. All structural and quiz checks retained."
+      "blob": "abd114c4a8aa0f9c38808a33d2dd8fa21d0ecde0",
+      "revisionNote": "2026-12-08: residual diagnostics addition only; removing the single inserted section restores the previously approved source exactly (788ef4929dbdebf9f9402b28938df9b0c9ad5ff2). All prior structural and quiz safeguards remain. 2026-12-08: exact removal of only the PythonCodeRunner import and additive runner restores prior approved blob 2274cc8edd66a478181a6d719daa7c8da31a2631; runner code exactly matches the existing displayed program. All structural and quiz checks retained. 2026-12-12: Use a complete scaler-plus-Ridge pipeline in GridSearchCV so preprocessing is fitted inside each fold; preserve the RidgeCV explanation. Previous approved Git blob 90c6be0c9ec4609a9ad0b56847ad43b6f18e21ea; corrected blob abd114c4a8aa0f9c38808a33d2dd8fa21d0ecde0. Structural and quiz checks retained; exact rendered baseline refresh remains required."
     }
   }
 }
