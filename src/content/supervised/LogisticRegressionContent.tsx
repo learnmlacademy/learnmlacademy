@@ -1343,7 +1343,7 @@ print(classification_report(y_test, y_pred, target_names=data.target_names))`}
         ROC AUC: 0.9953703703703703
       </div>
       <p className="text-sm text-slate-600 mb-12">
-        Example output from the fixed split shown above. Small numerical differences
+        Example output from the fixed split shown above. In this dataset class 0 is malignant and class 1 is benign. The probability column [:, 1] and ROC AUC therefore use benign as the positive class. The one false positive is a malignant example predicted benign; the one false negative is a benign example predicted malignant. For a different positive-class definition, select the corresponding probability column and relabel the metrics consistently. Small numerical differences
         can occur across library versions. A strong score on this teaching dataset
         should not be interpreted as proof of clinical readiness.
       </p>
