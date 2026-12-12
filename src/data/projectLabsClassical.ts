@@ -516,7 +516,7 @@ export const classicalProjectLabs = {
       },
       {
         "title": "Measure MAE, RMSE and WAPE",
-        "concept": "MAE is mean absolute error in pounds, RMSE is root mean squared error in pounds, WAPE is total absolute error divided by total absolute actual value (percentage). A near-zero denominator makes percentage interpretation unstable.",
+        "concept": "MAE is mean absolute error in pounds, RMSE is root mean squared error in pounds, WAPE is total absolute error divided by total absolute actual value (percentage). The implementation floors the denominator at 1e-9 to avoid division by zero. When total actual sales are zero, the returned number is only a numerical safeguard, not a meaningful percentage; report MAE in pounds instead. A near-zero denominator also makes percentage interpretation unstable.",
         "example": "Actual [100,125], predicted [110,100]: absolute errors [10,25]; MAE=17.5; RMSE=sqrt((100+625)/2)=19.04; WAPE=100×35/225=15.56%.",
         "action": "Read scores() and reproduce these numbers independently. Then use actual and predicted columns in artifacts/test_predictions.csv.",
         "checkpoint": "Your calculation agrees with the same formula; actual UCI results must come from executing train.py."
@@ -537,7 +537,7 @@ export const classicalProjectLabs = {
       },
       {
         "title": "Troubleshoot and extend",
-        "concept": "A missing workbook means download or extraction failed. A missing date, nonfinite value or too-short series causes make_features() to reject the input. A missing artifact means training did not finish.",
+        "concept": "A missing workbook means download or extraction failed. A missing date, nonfinite or negative value, duplicate date, unsorted index or series shorter than 130 consecutive days causes make_features() to reject the input. A missing artifact means training did not finish.",
         "example": "If test data is used to choose lag_14 versus lag_7, the reported holdout is no longer independent; use validation to compare and reserve fresh dates for final evaluation.",
         "action": "Try another lag set in a separate copy using training/validation only. Keep original artifacts untouched. Review holidays, promotions and outages as unmodeled factors.",
         "checkpoint": "Explain why the chosen change might help and how you would test it fairly."
@@ -658,7 +658,7 @@ export const classicalProjectLabs = {
       },
       {
         "title": "Evaluate ranking rather than appearance",
-        "concept": "Leave-one-out hides a latest rating for selected users before fitting signals, uses a remaining movie seed and excludes known-rated titles. Hit Rate@10 measures whether the hidden item appears in the first ten.",
+        "concept": "Leave-one-out hides the latest rating for up to 120 deterministically selected users with at least three distinct rated movies, then rebuilds the rating-based signals. It uses the latest remaining movie as a seed and excludes known-rated titles. Hit Rate@10 measures whether the hidden item appears in the first ten, regardless of its rating. This is a per-user holdout, not a global chronological backtest: other users' later interactions may remain in training. It does not establish future-time recommendation accuracy or personalized satisfaction.",
         "example": "For 20 users with 6 hits, Hit Rate@10=6/20=0.30. This is illustrative, not the model's actual measured result.",
         "action": "Run build_recommender.py; inspect outputs/holdout_hit_rate.json and try the same movie under different methods.",
         "checkpoint": "Report the measured ranking result and its synthetic-data limitations."

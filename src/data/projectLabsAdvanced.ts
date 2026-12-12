@@ -82,7 +82,7 @@ export const advancedProjectLabs = {
       },
       {
         "title": "Choose a model and threshold fairly",
-        "concept": "The code checks thresholds .3,.4,.5,.6,.7 on validation probabilities for each candidate; it maximizes F1, then recall, then closeness to .5. It refits the chosen pipeline on train+validation before final test.",
+        "concept": "The code checks thresholds .3,.4,.5,.6,.7 on validation probabilities for each candidate; it maximizes F1, then recall, then closeness to .5. It refits the chosen pipeline on train+validation before final test while retaining the original validation-selected threshold. Refitting can change the vocabulary, IDF weights and score distribution, so the same threshold may behave differently. The reported test metrics describe the resulting pipeline, not a guarantee of the validation precision or recall. A separate experiment could keep the originally fitted model or reserve an independent threshold-calibration partition.",
         "example": "For a score of .45, threshold .4 predicts class 1 while .5 predicts class 0. For TP=8, FP=2, FN=4, TN=6, precision=.8, recall=2/3, F1=16/22≈.727.",
         "action": "Follow train_and_evaluate(), winner and metrics(). Inspect chosen_from_validation in artifacts/metrics.json.",
         "checkpoint": "Do not optimize thresholds using test_predictions.csv."
@@ -248,7 +248,7 @@ export const advancedProjectLabs = {
         "title": "Track validation and evaluate test",
         "concept": "model.eval() and torch.no_grad() are used during validation and final test. The current training loop records the last mini-batch loss under train_loss, not a sample-weighted epoch mean; interpret it accordingly. New training runs also record epoch_train_loss: add each batch mean loss multiplied by its sample count, then divide by the total number of training samples. Use that field for the training curve; older metrics files do not contain it. Accuracy counts correct labels; the confusion matrix reveals errors per digit.",
         "example": "For 360 test images with 342 correct, accuracy=342/360=95%. This is illustrative, not a measured project result. For a confusion-matrix row with 33 correct 3s and 3 predicted 8s, recall for 3=33/36≈91.7%.",
-        "action": "Run python train.py; inspect artifacts/metrics.json and the 10×10 confusion matrix. Use validation for experiments and avoid retuning repeatedly on test.",
+        "action": "Run python train.py; inspect artifacts/metrics.json and the 10×10 confusion matrix. Use validation for experiments and avoid retuning repeatedly on test. The implementation saves the final epoch, not the epoch with the best validation accuracy. The epoch loss averages batches observed while the weights are changing, so it is not a fresh loss evaluation of the final saved model.",
         "checkpoint": "Read actual test accuracy from your generated file and distinguish it from validation accuracy."
       },
       {
@@ -261,7 +261,7 @@ export const advancedProjectLabs = {
       {
         "title": "Experiment without damaging the reference build",
         "concept": "A different number of epochs, learning rate or input resolution changes training behavior; a larger model may overfit. Do experiments in a separate copy, keeping the original source and model intact.",
-        "example": "If validation accuracy stops improving while training behavior improves, consider overfitting; the recorded last-batch loss is noisy and cannot alone establish the trend.",
+        "example": "If validation accuracy stops improving while the sample-weighted epoch training loss decreases, consider possible overfitting; the legacy last-batch loss is noisy and cannot alone establish the trend. For older runs without epoch_train_loss, do not invent an epoch-average curve.",
         "action": "Run the existing tests, then in a separate copy compare two training runs by validation metrics. Do not use test to choose the settings.",
         "checkpoint": "Explain how you would obtain an independent evaluation for camera images."
       }
