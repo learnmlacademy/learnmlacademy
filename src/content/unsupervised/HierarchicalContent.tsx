@@ -491,6 +491,7 @@ export function HierarchicalContent() {
         <h3 className="text-xl font-bold text-slate-800 mb-3">Metric and Linkage Must Be Compatible</h3>
         <p className="text-slate-700 mb-3">Scikit-learn supports several metrics for agglomerative clustering, but not every metric works with every linkage.</p>
         <p className="text-slate-700 mb-0"><strong>Example:</strong> <code>linkage='ward'</code> requires Euclidean distance. For <code>single</code>, <code>complete</code>, or <code>average</code>, other supported metrics may be used.</p>
+          <p className="text-slate-700 mt-3">Scikit-learn AgglomerativeClustering produces labels for the observations used to fit it; it does not provide a predict method for a new customer. A separate, explicitly chosen assignment rule (for example nearest centroid) can be useful, but it is not the original hierarchical clustering algorithm.</p>
       </div>
 
       <div className="bg-amber-50/50 border border-amber-200 p-6 rounded-xl my-6 shadow-sm">
