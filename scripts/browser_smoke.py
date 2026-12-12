@@ -104,6 +104,50 @@ def check_view(driver: webdriver.Chrome, project_id: str, mobile: bool = False) 
     print(f"Interactive browser check PASS: {project_id} {device}")
 
 
+def check_beginner_journey(driver: webdriver.Chrome, mobile: bool) -> None:
+    """Exercise the real first-time learner path and persisted progress."""
+    driver.get(BASE + "/")
+    driver.execute_script(
+        "localStorage.removeItem('learnml_completed_lessons_v1'); "
+        "localStorage.removeItem('learnml_last_visited_topic');"
+    )
+    driver.refresh()
+    wait = WebDriverWait(driver, 25)
+    journey = (By.CSS_SELECTOR, 'section[aria-labelledby="learning-journey-heading"]')
+    wait.until(lambda d: "0 of 167 lessons completed" in d.find_element(*journey).text)
+    first, second = curriculum_topic_ids()[:2]
+    section = driver.find_element(*journey)
+    assert len(section.find_elements(By.CSS_SELECTOR, "details")) == 17
+    assert len(section.find_elements(By.CSS_SELECTOR, "details a[href^='/learn/']")) == 167
+    start = section.find_element(By.LINK_TEXT, "Begin first lesson")
+    assert start.get_attribute("href").endswith("/learn/" + first)
+    driver.save_screenshot(str(ARTIFACTS / ("homepage-mobile.png" if mobile else "homepage-desktop.png")))
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", start)
+    start.click()
+    wait.until(lambda d: d.current_url.endswith("/learn/" + first))
+    complete = wait.until(lambda d: d.find_element(By.XPATH, "//button[normalize-space()='Mark Lesson as Complete']"))
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", complete)
+    complete.click()
+    wait.until(lambda d: first in (d.execute_script(
+        "return JSON.parse(localStorage.getItem('learnml_completed_lessons_v1') || '[]')"
+    )))
+    next_links = driver.find_elements(By.CSS_SELECTOR, f"a[href='/learn/{second}']")
+    assert next_links, "First lesson does not link to the second curriculum lesson"
+    driver.get(BASE + "/")
+    wait.until(lambda d: "1 of 167 lessons completed" in d.find_element(*journey).text)
+    next_link = driver.find_element(*journey).find_element(By.LINK_TEXT, "Next incomplete lesson")
+    assert next_link.get_attribute("href").endswith("/learn/" + second)
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", next_link)
+    next_link.click()
+    wait.until(lambda d: d.current_url.endswith("/learn/" + second))
+    assert driver.find_elements(By.CSS_SELECTOR, '[data-lesson-body="true"]')
+    driver.execute_script(
+        "localStorage.removeItem('learnml_completed_lessons_v1'); "
+        "localStorage.removeItem('learnml_last_visited_topic');"
+    )
+    print("Beginner homepage, all curriculum links, completion and next-lesson navigation PASS:", "mobile" if mobile else "desktop")
+
+
 def check_returning_learner_hydration(driver: webdriver.Chrome) -> None:
     """SSR HTML must hydrate without React recovery for visitors with saved state."""
     driver.get(BASE + "/")
@@ -420,6 +464,7 @@ def main() -> None:
                     driver.save_screenshot(str(ARTIFACTS / "projects-desktop.png"))
                 for project in PROJECTS:
                     check_view(driver, project, mobile=mobile)
+                check_beginner_journey(driver, mobile)
                 if mobile:
                     lesson_ids = curriculum_topic_ids()
                     for index, topic_id in enumerate(lesson_ids, start=1):
