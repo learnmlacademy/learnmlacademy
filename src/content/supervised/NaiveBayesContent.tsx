@@ -492,6 +492,7 @@ print(f"Accuracy: {accuracy_score(y_test, predictions):.2%}")
                   </table>
                 </div>
               </div>
+              <p className="text-sm text-slate-600 mb-4">Clarification: in Bernoulli NB, absence contributes class-dependent evidence; it does not always penalize a class more than presence. A missing word can favor the class in which that word is usually absent.</p>
               <div>
                 <p className="font-bold text-slate-800 text-sm mb-2">Use cases:</p>
                 <ul className="text-sm text-slate-600 space-y-1 list-disc pl-4">
@@ -558,6 +559,29 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 # Complement NB is a drop-in replacement for MultinomialNB
 # Best for: imbalanced text classification tasks
+vectorizer = TfidfVectorizer()
+X_train_tfidf = vectorizer.fit_transform(X_train_text)
+X_test_tfidf  = vectorizer.transform(X_test_text)
+
+model = ComplementNB(alpha=1.0)  # alpha = Laplace smoothing
+model.fit(X_train_tfidf, y_train)
+print(f"Accuracy: {model.score(X_test_tfidf, y_test):.2%}")`}</pre>
+              <p className="text-sm text-slate-300 p-4">The original fragment above assumes that training and test text and labels already exist. Use this complete standalone fictional example when running the lesson independently:</p>
+              <pre className="p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`from sklearn.naive_bayes import ComplementNB
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Fictional, imbalanced training set; 6 ham, 2 spam
+X_train_text = [
+    "team meeting tomorrow", "project report attached",
+    "meeting agenda", "team project update",
+    "report due tomorrow", "project planning meeting",
+    "win free prize", "claim free money"
+]
+y_train = [0, 0, 0, 0, 0, 0, 1, 1]
+X_test_text = ["team report", "free prize", "meeting update"]
+y_test = [0, 1, 0]
+
+# Fit vocabulary and IDF on training text only
 vectorizer = TfidfVectorizer()
 X_train_tfidf = vectorizer.fit_transform(X_train_text)
 X_test_tfidf  = vectorizer.transform(X_test_text)

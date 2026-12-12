@@ -1347,6 +1347,7 @@ print(classification_report(y_test, y_pred, target_names=data.target_names))`}
         can occur across library versions. A strong score on this teaching dataset
         should not be interpreted as proof of clinical readiness.
       </p>
+      <p className="text-sm text-slate-600 mb-6">Class 0 is malignant and class 1 is benign. The probability column [:, 1] and ROC AUC use benign as the positive class. One malignant case predicted benign is a false positive under this convention; one benign case predicted malignant is a false negative. Select the appropriate probability column and relabel metrics consistently when changing the positive class.</p>
 
       <hr className="border-slate-200 mt-8 mb-10" />
 

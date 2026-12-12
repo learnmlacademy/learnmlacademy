@@ -569,25 +569,27 @@ print(f"Accuracy: {acc:.2f}")`}
         simulateRun={(params) => {
           const kVal = Number(params.n_neighbors) || 3;
           const wVal = params.weights || 'uniform';
-          const predictions = [0, 1];
+          const predictions = kVal === 7 && wVal === 'uniform' ? [1, 1] : [0, 1];
           const actual = [0, 1];
-          const acc = 1.0;
+          const correct = predictions.filter((value, index) => value === actual[index]).length;
+          const acc = correct / actual.length;
           return {
-            stdout: `Nearest Neighbors K = ${kVal}\nWeighting Scheme: '${wVal}'\nTest Set Predictions: [0, 1]\nTest Set Ground Truth: [0, 1]\nAccuracy: ${acc.toFixed(2)}\n\n[Evaluation Summary]\n- Sample 1 (Age: 25, Salary: $25k) -> Predicted: 0 (No Buy)\n- Sample 2 (Age: 52, Salary: $60k) -> Predicted: 1 (Buy)\n- Correct: 2/2 (100.0%)`,
+            stdout: `Nearest Neighbors K = ${kVal}\nWeighting Scheme: '${wVal}'\nTest Set Predictions: [${predictions.join(', ')}]\nTest Set Ground Truth: [${actual.join(', ')}]\nAccuracy: ${acc.toFixed(2)}\n\n[Evaluation Summary]\n- Sample 1 (Age: 31, Salary: $30k) -> Predicted: ${predictions[0]}\n- Sample 2 (Age: 46, Salary: $52k) -> Predicted: ${predictions[1]}\n- Correct: ${correct}/2 (${(acc * 100).toFixed(1)}%)`,
             metrics: [
               { label: 'K', value: kVal, highlight: true },
               { label: 'Weighting', value: wVal },
-              { label: 'Accuracy', value: '100%', highlight: true }
+              { label: 'Accuracy', value: `${acc * 100}%`, highlight: true }
             ],
             observation: kVal === 1
               ? "With K=1, the model strictly copies its single nearest neighbor. While accuracy on this clean dataset is 100%, K=1 is highly vulnerable to noise in messy production data."
-              : `With K=${kVal} and ${wVal} weighting, the prediction averages multiple local samples, creating a smooth and robust consensus boundary.`
+              : `With K=${kVal} and ${wVal} weighting, the classifier combines neighbor votes. Larger K can include distant points and obscure local patterns.`
           };
         }}
       />
 
       <hr className="border-slate-200 mt-10 mb-10" />
 
+      <p className="text-sm text-slate-600 mb-6">For the fixed split, the two held-out examples are age 31 with salary $30,000 (class 0) and age 46 with salary $52,000 (class 1). With K=3 both weighting methods predict [0, 1]. With K=7, uniform voting predicts [1, 1] (50% accuracy), while distance weighting predicts [0, 1] (100%). These are results on only two illustrative test rows, not a reliable performance estimate. In a real experiment choose K and weighting on validation data or training-only cross-validation before opening the final test set.</p>
       {/* Pros Cons */}
       <h2 className="text-2xl font-bold mt-10 mb-6 text-slate-800 border-b pb-2">
         Advantages vs Disadvantages
