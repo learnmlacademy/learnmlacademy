@@ -330,6 +330,7 @@ function DecodingLesson() {
           ]}
         />
         <p>Top-k uses a fixed candidate count. Top-p uses a probability-mass threshold, so the number of retained tokens can change from one generation step to the next.</p>
+        <p><strong>Worked nucleus sampling example:</strong> suppose the sorted next-token probabilities are [0.60, 0.25, 0.10, 0.05] and top-p is 0.80. The first token alone gives 0.60; adding the second reaches 0.85, so both are retained. Renormalize their probabilities before sampling: 0.60/0.85 ≈ 0.7059 and 0.25/0.85 ≈ 0.2941. The other candidates get zero sampling probability in this step. When several filters are combined, the exact order depends on the decoding implementation.</p>
       </section>
 
       <section className="space-y-4">

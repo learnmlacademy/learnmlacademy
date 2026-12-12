@@ -78,6 +78,7 @@ export const agenticLessonDetails: Record<string, AgenticLessonDetail> = {
         title: "Retries depend on what the tool does",
         paragraphs: [
           "A read-only lookup is usually safe to retry after a transient timeout. A write may already have succeeded even when its response was lost. Use an idempotency key for side effects so the service can recognize a repeated logical request and return the earlier result instead of performing the action twice.",
+          "The refund key in the worked example is a shorthand for one logical request. In production, generate a unique operation ID for each approved refund, bind it to the authorized identity and canonical payload, and store the result durably. An order ID plus amount alone can collide with a distinct legitimate refund of the same amount. Reject a reused key with a different payload, handle concurrent attempts atomically, and reconcile ambiguous outcomes before issuing a new operation.",
         ],
       },
     ],

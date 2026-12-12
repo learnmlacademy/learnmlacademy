@@ -148,6 +148,7 @@ function SemanticSearchLesson() {
           <p className="font-bold text-indigo-800">cos(q,d) = 1 / √2 ≈ 0.707</p>
         </div>
         <p>For <strong>dB = [2,2]</strong>, the direction is exactly the same as q, so cosine similarity is <strong>1.0</strong> even though dB has a larger magnitude.</p>
+        <p><strong>Zero-vector safeguard:</strong> a vector such as [0,0] has norm 0, so cosine similarity is mathematically undefined. Some libraries return a conventional zero rather than raising an error. Validate dimensions and finite, nonzero norms before ranking; do not silently treat an invalid embedding as trustworthy evidence. A high cosine score is not a calibrated probability that the answer is correct.</p>
       </section>
 
       <p className="tutorial-transition">The arithmetic measures similarity between representations; it does not prove that a passage answers the question. Inspect the returned text and its conditions as well as its score before using it as evidence.</p>
@@ -294,6 +295,7 @@ function AdvancedRAGLesson() {
         <p>Suppose an evaluation query has <strong>2 known relevant chunks</strong>. If only <strong>1</strong> appears in the top 3 retrieved results:</p>
         <FormulaBlock expression="Recall@3 = relevant chunks retrieved in top 3 / all known relevant chunks = 1 / 2 = 0.50" explanation="Recall@k measures whether retrieval found the known relevant items. It does not prove the final generated answer is correct." />
         <p>If Recall@3 improves from 0.50 to 1.00 for that case, retrieval found both labelled relevant chunks in the top 3. Generation, citation support, latency, and safety still need separate evaluation.</p>
+        <p><strong>Precision complements recall:</strong> if one of the top three unique retrieved chunks is relevant and two are irrelevant, Precision@3 = 1/3 ≈ 0.333. If two are relevant, Precision@3 = 2/3 ≈ 0.667 and Recall@3 = 2/2 = 1.0. Define the evaluation unit (chunk or document), deduplicate repeated IDs, specify how queries with no known relevant results are scored, and use held-out questions. Overlapping chunks from one document should not inflate evidence coverage.</p>
       </section>
 
       <Bridge question="We can now measure retrieval quality. How do we evaluate the whole LLM application—including answer quality, latency, structure, safety, and product constraints?" to="/learn/llm-evaluation" label="LLM Evaluation" />
