@@ -1130,7 +1130,7 @@ export function HomePage() {
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-emerald-600">Production-Grade Software</p>
               <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-                {projectCount} Machine Learning & AI Projects
+                12 Real Machine Learning & AI Projects
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600 leading-relaxed">
                 Full-fidelity handbooks with reproducible data pipelines, baseline comparisons, unit tests,
