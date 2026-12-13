@@ -546,7 +546,7 @@ export function HomePage() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-xs font-bold text-violet-800 transition hover:border-violet-500"
                 >
                   <FolderKanban className="h-4 w-4" aria-hidden="true" />
-                  Explore {projectCount} projects
+                  Build 12 real ML & AI projects
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
 
@@ -555,7 +555,7 @@ export function HomePage() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-xs font-bold text-violet-800 transition hover:border-violet-500"
                 >
                   <BookOpen className="h-4 w-4 text-violet-700" aria-hidden="true" />
-                  Explore {tutorialCount} lessons
+                  Explore 167 Free Lessons
                 </Link>
 
                 <a
@@ -566,7 +566,7 @@ export function HomePage() {
                   className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-violet-200 bg-white px-3.5 py-2.5 text-xs font-bold text-violet-800 transition hover:border-violet-500"
                 >
                   <GraduationCap className="h-4 w-4 text-violet-700" aria-hidden="true" />
-                  {interviewHandbookCount} interview handbooks
+                  10 Free Interview Handbooks
                   <ArrowRight className="h-3.5 w-3.5 text-violet-700" aria-hidden="true" />
                 </a>
               </div>
