@@ -105,6 +105,8 @@ GitHub recorded success for the [production deployment](https://vercel.com/machi
 | Test the bare domain, trailing slash and .html variants of Apriori | Each reached the www clean URL in one redirect |
 | Open the customer segmentation project from Apriori, return to the lesson and follow its module link | Verified live in Chromium at 375 and 1,366 px, including canonical, article metadata cleanup and keyboard focus |
 
+[PR #178](https://github.com/learnmlacademy/learnmlacademy/pull/178) merged as [0f2817e](https://github.com/learnmlacademy/learnmlacademy/commit/0f2817e2a13f6d70f8385758c98e7c6412b1daf1) after all five GitHub workflows, including [browser QA](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49344594168), and the Vercel check passed. The [responsive production release](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/5fc7BgMikqpckTz6azAMPBkP7LLB) was visible at 17:33 UTC. The public production smoke test passed on 201 URLs with 201 unique titles, all 12 project handbooks and all 12 starter ZIPs. Live Chromium checks confirmed zero horizontal overflow in each of the three updated lessons at all six widths. The audit CSV was cross-checked against this second build.
+
 ## Outstanding evidence
 
 The public PageSpeed Insights API returned a quota error (429). Field vitals remain unverified.
