@@ -3,12 +3,12 @@ import React from 'react';
 import { AlertTriangle, Columns, Layers } from 'lucide-react';
 
 const FoldRow = ({ label, validation }: { label: string; validation: number }) => (
-  <div className="grid grid-cols-[88px_repeat(5,minmax(44px,1fr))] gap-2 items-center text-sm">
+  <div className="grid grid-cols-[3.75rem_repeat(5,minmax(0,1fr))] items-center gap-1 text-xs sm:grid-cols-[88px_repeat(5,minmax(0,1fr))] sm:gap-2 sm:text-sm">
     <div className="font-bold text-slate-700">{label}</div>
     {[1, 2, 3, 4, 5].map((fold) => (
       <div
         key={fold}
-        className={`rounded-md border px-2 py-3 text-center font-mono font-bold ${
+        className={`rounded-md border py-3 text-center font-mono font-bold sm:px-2 ${
           fold === validation
             ? 'bg-amber-100 border-amber-300 text-amber-900'
             : 'bg-emerald-50 border-emerald-200 text-emerald-800'
@@ -55,7 +55,7 @@ export function CrossValidationContent() {
 
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
           <p className="font-bold text-slate-900 mb-3">Tiny 5-fold picture</p>
-          <div className="space-y-2 overflow-x-auto min-w-[620px]">
+          <div className="space-y-2">
             <FoldRow label="Round 1" validation={1} />
             <FoldRow label="Round 2" validation={2} />
             <FoldRow label="Round 3" validation={3} />

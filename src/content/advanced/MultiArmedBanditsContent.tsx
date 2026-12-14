@@ -352,8 +352,8 @@ print(f"% rounds on best arm: {(choices == np.argmax(true_probs)).mean()*100:.1f
           ['self.values[arm] += (reward - self.values[arm]) / n', 'Incremental mean update — mathematically equivalent to recomputing the full average but uses O(1) memory. As n grows, each new reward has less impact on the estimate.'],
           ['np.random.binomial(1, true_probs[arm])', 'Simulates a coin flip with the arm\'s true probability. Returns 1 (win) or 0 (loss). In a real system, this would be a user clicking an ad or buying a product.'],
         ].map(([code, exp]) => (
-          <div key={String(code)} className="bg-white border border-slate-200 rounded-xl p-4 flex gap-4">
-            <div className="flex-shrink-0 font-mono text-xs bg-slate-100 text-indigo-700 px-3 py-1 rounded h-fit mt-1 whitespace-nowrap max-w-xs truncate">{code}</div>
+          <div key={String(code)} className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-4 sm:flex-row">
+            <div className="flex-shrink-0 font-mono text-xs bg-slate-100 text-indigo-700 px-3 py-1 rounded h-fit mt-1 max-w-full break-words sm:max-w-xs">{code}</div>
             <p className="text-sm text-slate-700 leading-relaxed">{exp}</p>
           </div>
         ))}
@@ -623,8 +623,8 @@ for i in range(5):
           ['if reward == 1: self.alpha[arm] += 1', 'A success increments α — the "success count" parameter of the Beta distribution. The posterior mean of Beta(α,β) is α/(α+β), so more successes shift the estimated probability higher.'],
           ['self.beta[arm] += 1', 'A failure increments β. After 3 successes and 7 failures on arm 1: Beta(4,8), posterior mean = 4/12 = 0.33. The Beta distribution automatically encodes our uncertainty — narrow when N is large, wide when N is small.'],
         ].map(([code, exp]) => (
-          <div key={String(code)} className="bg-white border border-slate-200 rounded-xl p-4 flex gap-4">
-            <div className="flex-shrink-0 font-mono text-xs bg-slate-100 text-indigo-700 px-3 py-1 rounded h-fit mt-1">{code}</div>
+          <div key={String(code)} className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-4 sm:flex-row">
+            <div className="flex-shrink-0 font-mono text-xs bg-slate-100 text-indigo-700 px-3 py-1 rounded h-fit mt-1 max-w-full break-words sm:max-w-xs">{code}</div>
             <p className="text-sm text-slate-700 leading-relaxed">{exp}</p>
           </div>
         ))}
