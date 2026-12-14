@@ -453,7 +453,7 @@ df.drop_duplicates(inplace=True)`}
         </table>
       </div>
 
-      <div className="md:grid-cols-2 grid my-6 gap-8">
+      <div className="my-6 grid grid-cols-1 gap-8 md:grid-cols-2">
         <div>
           <CodeBlock 
             code={`# Histogram Example
@@ -569,7 +569,7 @@ plt.show()`}
       <h2 className="text-2xl font-bold mt-10 mb-4 text-slate-800 border-b pb-2">
         Best Practices & Challenges
       </h2>
-      <div className="md:grid-cols-2 grid my-6 gap-8">
+      <div className="my-6 grid grid-cols-1 gap-8 md:grid-cols-2">
         <div>
           <h3 className="text-xl font-bold text-emerald-700">Best Practices for EDA</h3>
           <ul className="list-disc pl-6 text-slate-700">
