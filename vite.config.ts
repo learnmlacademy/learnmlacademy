@@ -48,9 +48,8 @@ export default defineConfig({
           if (id.includes('agenticLessonDetails') || id.includes('agenticLessonEnhancements')) {
             return 'modernai-agentic-details';
           }
-          if (id.includes('AgenticAIDiagrams') || id.includes('AgenticTutorialDiagrams')) {
-            return 'modernai-agentic-diagrams';
-          }
+          // Keep the shared preload helper out of feature-specific diagram bundles.
+          if (id.includes('vite/preload-helper')) return 'preload-helper';
           if (id.includes('src/data/quizzes') || id.includes('Quizzes.ts')) {
             return 'data-quizzes';
           }

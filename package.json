@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build --mode production --configLoader runner && npm run prerender && npm run verify:prerender && npm run verify:projects && npm run verify:quality && npm run verify:content-preservation && npm run test:preservation-negatives",
+    "build": "vite build --mode production --configLoader runner && npm run prerender && npm run verify:prerender && npm run verify:discovery && npm run verify:projects && npm run verify:quality && npm run verify:content-preservation && npm run test:preservation-negatives",
     "prerender": "node scripts/prerender.mjs",
     "verify:prerender": "node scripts/verify-prerender.mjs",
     "preview": "vite preview",
@@ -17,7 +17,8 @@
     "verify:quality": "node scripts/verify-learner-quality.mjs && node --test tests/contact-security.test.mjs && node --test tests/newsletter-security.test.mjs && node --test tests/unified-search.test.mjs && node --test tests/curriculum-numbering.test.mjs && node --test tests/project-taxonomy.test.mjs && node --test tests/homepage-discovery.test.mjs && node --test tests/curriculum-tracks.test.mjs && node --test tests/rate-limiter.test.mjs && node --test tests/seo-schema-consistency.test.mjs && node --test tests/modernai-source-coverage.test.mjs && node --test tests/deferred-recharts.test.mjs && node --test tests/heading-hierarchy.test.mjs && node --test scripts/approved-lesson-corrections.test.mjs && node --test tests/project-visuals.test.mjs && node --test tests/project-data-guides.test.mjs && node --test tests/project-mastery.test.mjs && node --test tests/project-paragraph-corrections.test.mjs && node --test tests/digit-epoch-loss-revision.test.mjs && node --test scripts/parameterized-code-row-corrections.test.mjs && node --test tests/python-execution-contract.test.mjs",
     "verify:content-preservation": "node scripts/verify-content-preservation.mjs",
     "update:content-preservation": "node scripts/generate-content-preservation-manifest.mjs",
-    "test:preservation-negatives": "node scripts/test-content-preservation-negatives.mjs"
+    "test:preservation-negatives": "node scripts/test-content-preservation-negatives.mjs",
+    "verify:discovery": "node scripts/verify-discovery.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

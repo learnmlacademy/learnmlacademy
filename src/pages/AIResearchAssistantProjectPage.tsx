@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, FileText, Code2, ShieldCheck } from 'lucide-react';
 import { CodeBlock } from '../components/content/CodeBlock';
@@ -50,14 +50,6 @@ const allFiles: Array<[string, string]> = [
 ];
 
 export function AIResearchAssistantProjectPage() {
-  useEffect(() => {
-    document.title = 'AI Research Assistant: Agent Tools & Citations | LearnMLAcademy';
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', 'Build a Perplexity-style educational research assistant from scratch using a bounded agent, source reading, exact citations, tests and Streamlit.');
-    let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
-    link.href = 'https://www.learnmlacademy.com/projects/ai-research-assistant';
-  }, []);
 
   return <div className="min-h-screen bg-slate-50">
     <header className="bg-slate-950 text-white">

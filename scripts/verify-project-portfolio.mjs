@@ -38,7 +38,7 @@ function getPortfolio(source) {
 
 const projects = getPortfolio(await read('src/data/projectPortfolio.ts'));
 const app = await read('src/App.tsx');
-const prerender = await read('scripts/prerender.mjs');
+const prerender = await read('src/utils/pageMetadata.ts');
 const sitemapGenerator = await read('generate_sitemap.cjs');
 const sitemap = await read('dist/sitemap.xml');
 const index = await read('dist/projects.html');

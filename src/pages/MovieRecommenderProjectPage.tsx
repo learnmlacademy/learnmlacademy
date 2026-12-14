@@ -63,23 +63,7 @@ function Step({
 }
 
 export function MovieRecommenderProjectPage() {
-  useEffect(() => {
-    const title = 'Movie Recommendation System Project Handbook | LearnMLAcademy';
-    const description =
-      'Build a Netflix-style educational movie recommender with a CC0 synthetic ratings dataset, content similarity, collaborative filtering, hybrid ranking, tests and Streamlit.';
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', description);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://www.learnmlacademy.com/projects/movie-recommender';
-    window.scrollTo(0, 0);
-  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const tools = [
     'Python',

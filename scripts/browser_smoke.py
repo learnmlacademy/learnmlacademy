@@ -196,6 +196,48 @@ def curriculum_topic_ids() -> list[str]:
     return ids
 
 
+def check_discovery(driver: webdriver.Chrome) -> None:
+    """Check actual in-app transitions, including stale article tags and hash focus."""
+    site = "https://www.learnmlacademy.com"
+    wait = WebDriverWait(driver, 20)
+    driver.get(BASE + "/learn/apriori")
+    wait.until(lambda d: d.execute_script("return document.activeElement?.id === 'main-scroll'"))
+    driver.execute_script("window.discoveryTest = true")
+
+    def follow(selector: str, path: str) -> None:
+        link = wait.until(lambda d: d.find_element(By.CSS_SELECTOR, selector))
+        driver.execute_script("arguments[0].click()", link)
+        wait.until(lambda d: d.execute_script("""
+          return location.pathname === arguments[0] &&
+            document.querySelector('link[rel=canonical]')?.href === arguments[1] &&
+            document.querySelector('meta[property="og:url"]')?.content === arguments[1] &&
+            document.querySelector('meta[property="og:title"]')?.content === document.title &&
+            document.querySelector('meta[name=description]')?.content ===
+              document.querySelector('meta[name="twitter:description"]')?.content
+        """, path, site + path))
+        assert driver.execute_script("return !!window.discoveryTest"), "Expected client-side navigation"
+
+    follow('[data-study-path] a[href="/projects/customer-segmentation"]', "/projects/customer-segmentation")
+    assert driver.execute_script("""
+      return JSON.parse(document.querySelector('#schema-topic').textContent)['@graph'][0].url === arguments[0]
+        && document.querySelector('meta[property="og:image"]').content.includes('/project-handbooks/')
+    """, site + "/projects/customer-segmentation")
+    follow('[data-study-path] a[href="/learn/apriori"]', "/learn/apriori")
+    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, 'nav[aria-label="Breadcrumb"] a[href*="#module-"]'))
+    follow('nav[aria-label="Breadcrumb"] a[href*="#module-"]', "/curriculum")
+    wait.until(lambda d: d.execute_script("""
+      return location.hash === '#module-unsupervised-learning'
+        && document.activeElement?.id === location.hash.slice(1)
+        && document.activeElement.getBoundingClientRect().top < window.innerHeight
+    """))
+    assert not driver.find_elements(By.CSS_SELECTOR, '#schema-topic, meta[property="article:section"]')
+    assert driver.execute_script("""
+      const main = document.querySelector('main');
+      return main.scrollWidth <= main.clientWidth + 1
+    """), "Curriculum overflows on small screens"
+    print("Discovery navigation, canonical, structured data and module focus PASS")
+
+
 def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
     url = BASE + "/learn/" + topic_id
     driver.get(url)
@@ -468,6 +510,7 @@ def main() -> None:
                 for project in PROJECTS:
                     check_view(driver, project, mobile=mobile)
                 check_beginner_journey(driver, mobile)
+                check_discovery(driver)
                 if mobile:
                     lesson_ids = curriculum_topic_ids()
                     for index, topic_id in enumerate(lesson_ids, start=1):

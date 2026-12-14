@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, FolderTree, Target } from 'lucide-react';
 import {
@@ -28,17 +28,6 @@ const versionCommands = "python -m src.train --version v2 --c 0.5\npython -m scr
 export function ModelToProductionProjectPage() {
   const project = projectPortfolioById['model-to-production'];
 
-  useEffect(() => {
-    document.title = 'Model to Production: FastAPI, Docker & CI | LearnMLAcademy';
-    const description = 'Take a trained churn model from laptop to a tested FastAPI service with strict validation, Docker, CI, model versioning, drift checks and rollback.';
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute('content', description);
-  }, []);
 
   if (!project) return null;
 

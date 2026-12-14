@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, FileText, Code2 } from "lucide-react";
 import { CodeBlock } from "../components/content/CodeBlock";
@@ -35,14 +35,6 @@ const files: Array<[string, string]> = [
 ];
 
 export function PdfRagProjectPage() {
-  useEffect(() => {
-    document.title = "Chat With Your PDFs — RAG Project Handbook | LearnMLAcademy";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Build a page-aware PDF RAG assistant with real Python code, TF-IDF vectors, cosine similarity, source citations, Streamlit, screenshots and tests.");
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://www.learnmlacademy.com/projects/pdf-rag";
-  }, []);
 
   return <div className="min-h-screen bg-slate-50">
     <header className="border-b border-slate-800 bg-slate-950 text-white">

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, Tag, ArrowRight, BookOpen, Rss } from 'lucide-react';
 import { blogPosts, blogCategories, type BlogPost } from '../data/blog';
@@ -26,7 +26,7 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
         <p className="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-2">{post.excerpt}</p>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 text-xs text-slate-400">
-            <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/>{new Date(post.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span>
+            <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/>{new Date(post.date).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})}</span>
             <span className="flex items-center gap-1"><Clock className="w-3 h-3"/>{post.readTime} min read</span>
           </div>
           <span className="text-indigo-600 text-xs font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
@@ -52,25 +52,6 @@ export function BlogPage() {
   const featured = filtered.filter(p => p.featured);
   const rest = filtered.filter(p => !p.featured);
 
-  useEffect(() => {
-    document.title = 'ML Academy Blog | Machine Learning Tips, Guides & Career Advice';
-    const setMeta = (selector: string, attr: string, value: string) => {
-      let el = document.querySelector(selector) as HTMLMetaElement | null;
-      if (el) el.setAttribute(attr, value);
-    };
-    const desc = 'Read the ML Academy blog for practical Machine Learning guides, algorithm comparisons, interview prep tips, and career advice for aspiring data scientists.';
-    setMeta('meta[name="description"]', 'content', desc);
-    setMeta('meta[property="og:title"]', 'content', 'ML Academy Blog');
-    setMeta('meta[property="og:description"]', 'content', desc);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://www.learnmlacademy.com/blog');
-  }, []);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

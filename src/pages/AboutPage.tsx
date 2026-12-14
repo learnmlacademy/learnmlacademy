@@ -1,26 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Mail, Award, Target, BookOpen, Users, Shield, Code, Cloud, Database, Linkedin, ExternalLink } from 'lucide-react';
 
 export function AboutPage() {
-  useEffect(() => {
-    document.title = 'About LearnMLAcademy: AI & Machine Learning Education';
-    const setMeta = (selector: string, attr: string, value: string) => {
-      let el = document.querySelector(selector) as HTMLMetaElement | null;
-      if (el) el.setAttribute(attr, value);
-    };
-    const desc = 'Learn about LearnMLAcademy and its beginner-first approach to teaching Machine Learning, Deep Learning, Generative AI, LLMs, and Agentic AI with code.';
-    setMeta('meta[name="description"]', 'content', desc);
-    setMeta('meta[property="og:title"]', 'content', 'About LearnMLAcademy: AI & Machine Learning Education');
-    setMeta('meta[property="og:description"]', 'content', desc);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://www.learnmlacademy.com/about');
-  }, []);
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
@@ -74,7 +55,7 @@ export function AboutPage() {
               </a>
               <a
                 href="mailto:machinelearningacademy83@gmail.com"
-                className="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-600 font-semibold px-4 py-2 rounded-lg text-sm transition-colors shadow-sm"
+                className="inline-flex max-w-full items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-600 font-semibold px-4 py-2 rounded-lg text-sm transition-colors shadow-sm"
               >
                 <Mail className="w-4 h-4" />
                 Send an email
@@ -161,6 +142,21 @@ export function AboutPage() {
         </div>
       </section>
 
+      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 className="text-2xl font-bold text-slate-900">How to check a lesson or report an error</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          LearnMLAcademy publishes the lessons and project handbooks. Where a lesson has a recorded
+          revision date, it appears beside the lesson details. You can inspect the
+          {' '}<a className="text-indigo-700 underline" href="https://github.com/learnmlacademy/learnmlacademy/tree/main/projects">project source and tests</a>
+          {' '}to compare your results with the examples.
+        </p>
+        <p className="mt-3 leading-7 text-slate-700">
+          To <a className="text-indigo-700 underline" href="/contact">report a correction</a>, include the page address,
+          section heading and the step you could not reproduce. For code, include the library version
+          and the error message, with any private information removed.
+        </p>
+      </section>
+
       {/* Closing + Contact */}
       <section className="bg-indigo-600 rounded-2xl p-8 text-center">
         <Users className="w-12 h-12 text-white/60 mx-auto mb-4" />
@@ -170,7 +166,7 @@ export function AboutPage() {
         </p>
         <a
           href="mailto:machinelearningacademy83@gmail.com"
-          className="inline-flex items-center gap-2 bg-white text-indigo-700 font-bold px-6 py-3 rounded-xl hover:bg-indigo-50 transition-colors shadow-sm"
+          className="inline-flex max-w-full items-center gap-2 bg-white text-indigo-700 font-bold px-6 py-3 rounded-xl hover:bg-indigo-50 transition-colors shadow-sm"
         >
           <Mail className="w-5 h-5" />
           machinelearningacademy83@gmail.com

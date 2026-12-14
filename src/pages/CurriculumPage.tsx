@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
   curriculum,
   curriculumTracks,
@@ -27,6 +27,17 @@ export function CurriculumPage() {
   const { isCompleted, toggleCompleted, getCategoryProgress } = useProgress();
   const [filter, setFilter] = useState<FilterStatus>('all');
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash.startsWith('#module-')) return;
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById(hash.slice(1));
+      section?.scrollIntoView({ block: 'start' });
+      section?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
 
   const trackParam = searchParams.get('track');
   const matchedTrack = trackParam ? getTrackById(trackParam) : undefined;
@@ -78,25 +89,6 @@ export function CurriculumPage() {
   );
   const trackIncludesProjects = displayedCategories.some((c) => c.id === 'projects');
 
-  useEffect(() => {
-    document.title = 'Machine Learning Roadmap for Beginners | LearnMLAcademy';
-    const setMeta = (selector: string, attr: string, value: string) => {
-      let el = document.querySelector(selector) as HTMLMetaElement | null;
-      if (el) el.setAttribute(attr, value);
-    };
-    const desc = 'Follow a free machine learning roadmap from Python and data preparation to ML algorithms, projects, deep learning, generative AI and production systems.';
-    setMeta('meta[name="description"]', 'content', desc);
-    setMeta('meta[property="og:title"]', 'content', 'Machine Learning Roadmap for Beginners | LearnMLAcademy');
-    setMeta('meta[property="og:description"]', 'content', desc);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://www.learnmlacademy.com/curriculum');
-  }, [tutorialCount]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
@@ -284,7 +276,7 @@ export function CurriculumPage() {
       </section>
 
       {/* Curriculum Categories Grid */}
-      <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         {displayedCategories.map((category) => {
           if (category.id === 'projects') {
             const catProgress = getCategoryProgress(category.id);
@@ -298,6 +290,8 @@ export function CurriculumPage() {
             return (
               <div
                 key={category.id}
+                id={`module-${category.id}`}
+                tabIndex={-1}
                 className="md:col-span-2 flex flex-col overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-xs transition-shadow hover:shadow-md"
               >
                 {/* Module Header with Progress */}
@@ -457,7 +451,7 @@ export function CurriculumPage() {
                                 }}
                                 title={completed ? 'Mark as incomplete' : 'Mark as completed'}
                                 aria-label={`Mark ${topic.title} as ${completed ? 'incomplete' : 'completed'}`}
-                                className="h-10 w-10 sm:h-8 sm:w-8 -ml-1 mt-0.5 flex items-center justify-center rounded-lg text-slate-300 hover:text-emerald-600 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0"
+                                className="h-11 w-11 sm:h-8 sm:w-8 -ml-1 mt-0.5 flex items-center justify-center rounded-lg text-slate-300 hover:text-emerald-600 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0"
                               >
                                 {completed ? (
                                   <CheckCircle2 className="w-5 h-5 text-emerald-600 fill-emerald-50" />
@@ -529,6 +523,8 @@ export function CurriculumPage() {
           return (
             <div
               key={category.id}
+              id={`module-${category.id}`}
+              tabIndex={-1}
               className={`flex flex-col bg-white border rounded-2xl p-5 sm:p-6 shadow-xs transition-shadow hover:shadow-md ${
                 catProgress.percentage === 100
                   ? 'border-emerald-200/90 bg-gradient-to-b from-white to-emerald-50/20'
@@ -572,7 +568,7 @@ export function CurriculumPage() {
                       style={{ width: `${catProgress.percentage}%` }}
                     />
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-400 w-8 text-right">
+                  <span className="text-[11px] font-semibold text-slate-600 w-8 text-right">
                     {catProgress.percentage}%
                   </span>
                 </div>
@@ -607,7 +603,7 @@ export function CurriculumPage() {
                             }}
                             title={completed ? 'Mark as incomplete' : 'Mark as completed'}
                             aria-label={`Mark ${topic.title} as ${completed ? 'incomplete' : 'completed'}`}
-                            className="h-10 w-10 sm:h-8 sm:w-8 -ml-1 flex items-center justify-center rounded-lg text-slate-300 hover:text-emerald-600 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0"
+                            className="h-11 w-11 sm:h-8 sm:w-8 -ml-1 flex items-center justify-center rounded-lg text-slate-300 hover:text-emerald-600 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 shrink-0"
                           >
                             {completed ? (
                               <CheckCircle2 className="w-5 h-5 text-emerald-600 fill-emerald-50" />
@@ -623,13 +619,13 @@ export function CurriculumPage() {
                           >
                             <span
                               aria-hidden="true"
-                              className="font-mono text-xs text-slate-400 group-hover:text-indigo-600 shrink-0 tabular-nums"
+                              className="font-mono text-xs text-slate-600 group-hover:text-indigo-600 shrink-0 tabular-nums"
                             >
                               {topicIndex + 1}.
                             </span>
                             {' '}
                             <span
-                              className={`text-sm font-medium transition-colors group-hover:text-indigo-600 block truncate ${
+                              className={`text-sm font-medium transition-colors group-hover:text-indigo-600 block break-words ${
                                 completed
                                   ? 'text-slate-500 line-through decoration-slate-300'
                                   : 'text-slate-800'

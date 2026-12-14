@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, FolderTree, Target } from 'lucide-react';
 import {
@@ -31,17 +31,6 @@ const modelRows = [
 export function CreditCardFraudProjectPage() {
   const project = projectPortfolioById['credit-card-fraud'];
 
-  useEffect(() => {
-    document.title = 'Credit Card Fraud Detector Project Handbook | LearnMLAcademy';
-    const description = 'Build an imbalanced credit card fraud detector using OpenML data, SMOTE, class weighting, Random Forest, precision-recall tuning, tests, and Streamlit.';
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute('content', description);
-  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">

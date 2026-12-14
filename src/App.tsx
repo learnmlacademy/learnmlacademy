@@ -3,10 +3,9 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { GoogleAnalytics } from './components/GoogleAnalytics';
 import { AppLayout } from './components/layout/AppLayout';
 import { HomePage } from './pages/HomePage';
-import { ProjectsPage } from './pages/ProjectsPage';
 import { ProgressProvider } from './context/ProgressContext';
 
-
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(module => ({ default: module.ProjectsPage })));
 const ProjectLearningSupport = lazy(() => import('./components/projects/ProjectLearningSupport').then(module => ({ default: module.ProjectLearningSupport })));
 const TopicPage = lazy(() => import('./pages/TopicPage').then(module => ({ default: module.TopicPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then(module => ({ default: module.AboutPage })));
@@ -64,7 +63,7 @@ export function AppRoutes() {
           <Route path="blog" element={<DeferredRoute><BlogPage /></DeferredRoute>} />
           <Route path="blog/:slug" element={<DeferredRoute><BlogPostPage /></DeferredRoute>} />
           <Route path="cheatsheet" element={<DeferredRoute><CheatsheetPage /></DeferredRoute>} />
-          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="projects" element={<DeferredRoute><ProjectsPage /></DeferredRoute>} />
           <Route path="projects/titanic-survival" element={<DeferredRoute><ProjectLearningSupport projectId="titanic-survival"><TitanicProjectPage /></ProjectLearningSupport></DeferredRoute>} />
           <Route path="projects/house-price" element={<DeferredRoute><ProjectLearningSupport projectId="house-price"><HousePriceProjectPage /></ProjectLearningSupport></DeferredRoute>} />
           <Route path="projects/movie-recommender" element={<DeferredRoute><ProjectLearningSupport projectId="movie-recommender"><MovieRecommenderProjectPage /></ProjectLearningSupport></DeferredRoute>} />

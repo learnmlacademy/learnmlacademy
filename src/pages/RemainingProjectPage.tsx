@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React from "react";
 import {Link} from "react-router-dom";
 import {ArrowLeft, CheckCircle2, FileCode2, ShieldCheck} from "lucide-react";
 import {HandbookCode} from "../components/projects/HandbookPrimitives";
@@ -137,20 +137,6 @@ const projects: Record<Key,Detail> = {
 };
 export function RemainingProjectPage({kind}:{kind:Key}) {
  const project = projects[kind];
- useEffect(() => {
-  const titles: Record<Key, string> = {
-    "digit-recognizer": "Digit Recognizer — Complete CNN Handbook | LearnMLAcademy",
-    "retail-forecasting": "Retail Sales Forecasting Handbook | LearnMLAcademy",
-    "disaster-tweets": "Disaster Tweet Detector — Complete NLP Handbook | LearnMLAcademy",
-  };
-  document.title = titles[kind] ?? (project.title + " | LearnMLAcademy");
-  const description = project.finish.slice(0, 165);
-  const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute("content", description);
-  let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-  if (!canonical) {canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical);}
-  canonical.href="https://www.learnmlacademy.com/projects/" + kind;
- }, [kind,project]);
  return <div className="min-h-screen bg-slate-50">
    <header className="bg-slate-950 text-white">
     <div className="mx-auto max-w-6xl px-4 py-12">

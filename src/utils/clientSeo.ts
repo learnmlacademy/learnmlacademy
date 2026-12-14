@@ -1,71 +1,44 @@
-import { getSEOData, fitMetaDescription } from './seoData';
+import { BASE_URL, getPages } from './pageMetadata';
 
-export { getSEOData, fitMetaDescription };
+/** Use the same page definition after navigation as in the built HTML. */
+export function applyPageMetadata(path: string) {
+  const [page] = getPages(path);
+  if (!page) return;
 
-export interface ClientMeta {
-  title: string;
-  description: string;
-}
-
-const BASE_URL = 'https://www.learnmlacademy.com';
-
-export function getCanonicalUrl(topicId?: string): string {
-  if (topicId) return `${BASE_URL}/learn/${topicId}`;
-  return BASE_URL;
-}
-
-/**
- * Updates head metadata in the browser SPA without bundling heavy schema/quiz data.
- */
-export function updateClientMeta({
-  title,
-  description,
-  topicId,
-  categoryTitle,
-}: {
-  title: string;
-  description: string;
-  topicId?: string;
-  categoryTitle?: string;
-}) {
-  if (typeof document === 'undefined') return;
-
+  const { title, description, canonical, category, schema } = page;
   document.title = title;
+  const link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? document.createElement('link');
+  link.rel = 'canonical';
+  link.href = canonical;
+  if (!link.isConnected) document.head.append(link);
 
-  const setMeta = (selector: string, attr: string, value: string) => {
-    let el = document.querySelector(selector);
-    if (!el) {
-      el = document.createElement('meta');
-      document.head.appendChild(el);
+  function setMeta(key: string, value?: string) {
+    const attribute = key.startsWith('og:') || key.startsWith('article:') ? 'property' : 'name';
+    const tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`) ?? document.createElement('meta');
+    if (!value) {
+      tag.remove();
+      return;
     }
-    el.setAttribute(attr, value);
-  };
-
-  setMeta('meta[name="description"]', 'content', description);
-
-  const canonicalUrl = getCanonicalUrl(topicId);
-  let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
+    tag.setAttribute(attribute, key);
+    tag.content = value;
+    if (!tag.isConnected) document.head.append(tag);
   }
-  canonical.setAttribute('href', canonicalUrl);
-
-  // OpenGraph tags
-  setMeta('meta[property="og:title"]', 'content', title);
-  setMeta('meta[property="og:description"]', 'content', description);
-  setMeta('meta[property="og:url"]', 'content', canonicalUrl);
-  setMeta('meta[property="og:site_name"]', 'content', 'Learn ML Academy');
-  setMeta('meta[property="og:type"]', 'content', 'article');
-  setMeta('meta[property="og:image"]', 'content', `${BASE_URL}/og-image.png`);
-  if (categoryTitle) {
-    setMeta('meta[property="article:section"]', 'content', categoryTitle.replace(/^\d+\.\s*/, ''));
+  setMeta('description', description);
+  for (const prefix of ['og', 'twitter']) {
+    setMeta(prefix + ':title', title);
+    setMeta(prefix + ':description', description);
+    setMeta(prefix + ':image', BASE_URL + (page.image ?? '/og-image.png'));
   }
+  setMeta('og:url', canonical);
+  setMeta('og:type', schema ? 'article' : 'website');
+  setMeta('article:section', category?.replace(/^\d+\.\s*/, ''));
 
-  // Twitter Card tags
-  setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
-  setMeta('meta[name="twitter:title"]', 'content', title);
-  setMeta('meta[name="twitter:description"]', 'content', description);
-  setMeta('meta[name="twitter:image"]', 'content', `${BASE_URL}/og-image.png`);
+  document.getElementById('schema-topic')?.remove();
+  if (schema) {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'schema-topic';
+    script.textContent = schema;
+    document.head.append(script);
+  }
 }

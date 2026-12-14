@@ -106,23 +106,7 @@ function ExternalGuideLink({ href, children }: { href: string; children: React.R
 }
 
 export function HousePriceProjectPage() {
-  useEffect(() => {
-    const title = 'House Price Predictor Project Handbook | LearnMLAcademy';
-    const description =
-      'Build a house price predictor from an empty Windows folder to a tested Streamlit app using Ames Housing, Python, scikit-learn and XGBoost.';
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', description);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://www.learnmlacademy.com/projects/house-price';
-    window.scrollTo(0, 0);
-  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const topics = [
     'Machine Learning',

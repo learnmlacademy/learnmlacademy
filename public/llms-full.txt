@@ -16,10 +16,10 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Total Lessons: 7
 - Lessons:
   - [What is Machine Learning?](https://www.learnmlacademy.com/learn/what-is-ml): Understand machine learning definitions, core workflow, and paradigms, with worked examples, practical Python tasks, and concept-check questions.
-  - [Types of Machine Learning](https://www.learnmlacademy.com/learn/types-of-ml): Master the four main types of machine learning and real applications, with worked examples, practical Python tasks, and concept-check questions.
+  - [Types of Machine Learning](https://www.learnmlacademy.com/learn/types-of-ml): Compare supervised, unsupervised and reinforcement learning. See how labels, rewards and available data guide your choice of learning method.
   - [Supervised Learning](https://www.learnmlacademy.com/learn/supervised-learning-intro): Learn supervised learning algorithms, labelled datasets, and metrics, with worked examples, practical Python tasks, and concept-check questions.
   - [Unsupervised Learning](https://www.learnmlacademy.com/learn/unsupervised-learning-intro): Explore unsupervised learning techniques, clustering, and latent patterns, with worked examples, practical Python tasks, and concept-check questions.
-  - [Reinforcement Learning](https://www.learnmlacademy.com/learn/reinforcement-learning-intro): Understand reinforcement learning agents, reward signals, and Q-learning, with worked examples, practical Python tasks, and concept-check questions.
+  - [Reinforcement Learning](https://www.learnmlacademy.com/learn/reinforcement-learning-intro): Follow an agent as it takes actions and receives rewards. Explore the tradeoff between trying new actions and using what the agent has learned.
   - [Batch vs Online Learning](https://www.learnmlacademy.com/learn/batch-vs-online): Compare batch training versus streaming online incremental ML updates, with worked examples, practical Python tasks, and concept-check questions.
   - [ML Life Cycle](https://www.learnmlacademy.com/learn/ml-lifecycle): Follow the complete machine learning lifecycle from data to deployment, with worked examples, practical Python tasks, and concept-check questions.
 
@@ -30,9 +30,9 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Total Lessons: 4
 - Lessons:
   - [Python for Machine Learning](https://www.learnmlacademy.com/learn/python-for-ml): Master essential Python programming for machine learning and data science, with Python exercises, array tasks, and practical library walkthroughs.
-  - [NumPy Essentials for ML](https://www.learnmlacademy.com/learn/numpy-essentials): Master NumPy array indexing, broadcasting, matrix math, and operations, with Python exercises, array tasks, and practical library walkthroughs.
+  - [NumPy Essentials for ML](https://www.learnmlacademy.com/learn/numpy-essentials): Create and slice NumPy arrays, compare them with Python lists and use vectorized operations and summary statistics to work with machine learning data.
   - [Pandas Essentials for ML](https://www.learnmlacademy.com/learn/pandas-essentials): Manipulate DataFrames, clean tabular data, and compute aggregations, with Python exercises, array tasks, and practical library walkthroughs.
-  - [Scikit-learn Essentials](https://www.learnmlacademy.com/learn/scikit-learn-essentials): Build scikit-learn preprocessing pipelines, models, and transformers, with Python exercises, array tasks, and practical library walkthroughs.
+  - [Scikit-learn Essentials](https://www.learnmlacademy.com/learn/scikit-learn-essentials): Train and evaluate a model in Python with scikit-learn. Follow the steps from splitting data and preprocessing to fitting a pipeline and tuning it.
 
 
 ### Module 3: 3. Data Preprocessing & Feature Engineering
@@ -41,12 +41,12 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Total Lessons: 8
 - Lessons:
   - [Exploratory Data Analysis (EDA)](https://www.learnmlacademy.com/learn/eda): Perform exploratory data analysis with statistical summaries and plots, with cleaning recipes, feature workflows, and before-and-after examples.
-  - [Handling Missing Data](https://www.learnmlacademy.com/learn/handling-missing-data): Handle missing data using mean, median, KNN, and iterative imputation, with cleaning recipes, feature workflows, and before-and-after examples.
+  - [Handling Missing Data](https://www.learnmlacademy.com/learn/handling-missing-data): Detect missing values, investigate why data is absent and compare dropping rows with imputation. Practice preparing incomplete data for a model in Python.
   - [Encoding Categorical Data](https://www.learnmlacademy.com/learn/encoding-categorical): Encode categorical features with one-hot, target, and ordinal methods, with cleaning recipes, feature workflows, and before-and-after examples.
   - [Bias-Variance Tradeoff](https://www.learnmlacademy.com/learn/bias-variance): Diagnose bias-variance tradeoff, generalization error, and tradeoffs, with cleaning recipes, feature workflows, and before-and-after examples.
   - [Feature Scaling](https://www.learnmlacademy.com/learn/feature-scaling): Apply feature scaling with StandardScaler, MinMaxScaler, and RobustScaler, with cleaning recipes, feature workflows, and before-and-after examples.
   - [Feature Engineering](https://www.learnmlacademy.com/learn/feature-engineering): Engineer predictive features, interaction terms, and temporal signals, with cleaning recipes, feature workflows, and before-and-after examples.
-  - [Feature Selection & Extraction](https://www.learnmlacademy.com/learn/feature-selection): Select optimal feature subsets using variance thresholds and elimination, with cleaning recipes, feature workflows, and before-and-after examples.
+  - [Feature Selection & Extraction](https://www.learnmlacademy.com/learn/feature-selection): Learn feature selection and extraction with filter, wrapper and embedded methods, PCA, leakage prevention, and practical Python examples.
   - [Data Visualization for ML](https://www.learnmlacademy.com/learn/data-visualization): Create informative data visualizations with Matplotlib, Seaborn, and plots, with cleaning recipes, feature workflows, and before-and-after examples.
 
 
@@ -56,17 +56,17 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Total Lessons: 12
 - Lessons:
   - [Regression Algorithms Overview](https://www.learnmlacademy.com/learn/regression-intro): Understand continuous target estimation, baseline models, and metrics, with equations, fitted examples, residual analysis, and Python practice.
-  - [Linear Regression](https://www.learnmlacademy.com/learn/linear-regression): Derive linear regression with Ordinary Least Squares and gradient descent, with equations, fitted examples, residual analysis, and Python practice.
-  - [Gradient Descent](https://www.learnmlacademy.com/learn/gradient-descent): Implement gradient descent optimization, learning rates, and updates, with equations, fitted examples, residual analysis, and Python practice.
+  - [Linear Regression](https://www.learnmlacademy.com/learn/linear-regression): Learn ordinary least squares, gradient descent updates, linear regression assumptions, worked numerical examples, and practical Python implementation.
+  - [Gradient Descent](https://www.learnmlacademy.com/learn/gradient-descent): Follow the steps of a gradient descent update, from calculating the cost and gradient to choosing a learning rate and checking whether the loss falls.
   - [Polynomial Regression](https://www.learnmlacademy.com/learn/polynomial-regression): Fit polynomial regression curves while preventing high-variance overfitting, with equations, fitted examples, residual analysis, and Python practice.
-  - [Ridge Regression](https://www.learnmlacademy.com/learn/ridge-regression): Constrain regression coefficients using Ridge L2 regularization penalties, with equations, fitted examples, residual analysis, and Python practice.
-  - [Lasso Regression](https://www.learnmlacademy.com/learn/lasso-regression): Perform automated feature selection using Lasso L1 regularization sparsity, with equations, fitted examples, residual analysis, and Python practice.
+  - [Ridge Regression](https://www.learnmlacademy.com/learn/ridge-regression): Learn Ridge L2 regularization, coefficient shrinkage, correlated predictors, cross-validated penalty tuning, equations, and practical Python examples.
+  - [Lasso Regression](https://www.learnmlacademy.com/learn/lasso-regression): Learn how Lasso regression uses an L1 penalty to shrink coefficients to zero, select features and control overfitting. Compare its behavior with Ridge.
   - [Classification Algorithms Overview](https://www.learnmlacademy.com/learn/classification-intro): Categorize discrete target classes with decision boundaries and probabilities, with decision-boundary visuals, prediction cases, and metric calculations.
-  - [Logistic Regression](https://www.learnmlacademy.com/learn/logistic-regression): Master logistic regression, sigmoid activation, and decision boundaries, with decision-boundary visuals, prediction cases, and metric calculations.
+  - [Logistic Regression](https://www.learnmlacademy.com/learn/logistic-regression): See how logistic regression turns a weighted sum into a probability. Explore the sigmoid function and how a threshold converts a score into a class.
   - [Decision Trees](https://www.learnmlacademy.com/learn/decision-trees): Construct decision tree classifiers with Gini impurity and cost pruning, with decision-boundary visuals, prediction cases, and metric calculations.
-  - [Naive Bayes](https://www.learnmlacademy.com/learn/naive-bayes): Apply Bayes theorem with conditional independence assumptions for text, with decision-boundary visuals, prediction cases, and metric calculations.
+  - [Naive Bayes](https://www.learnmlacademy.com/learn/naive-bayes): Work through a prediction using Bayes’ theorem. Explore the independence assumption, compare Naive Bayes variants and handle zero probabilities.
   - [K-Nearest Neighbors (KNN)](https://www.learnmlacademy.com/learn/knn): Implement K-Nearest Neighbors classification and Euclidean distance, with decision-boundary visuals, prediction cases, and metric calculations.
-  - [Support Vector Machines (SVM)](https://www.learnmlacademy.com/learn/svm): Maximize classification margins with Support Vector Machines and kernels, with decision-boundary visuals, prediction cases, and metric calculations.
+  - [Support Vector Machines (SVM)](https://www.learnmlacademy.com/learn/svm): See how an SVM chooses a decision boundary using support vectors. Compare hard and soft margins and explore how kernels handle nonlinear data.
 
 
 ### Module 5: 5. Ensemble Learning
@@ -75,11 +75,11 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Total Lessons: 6
 - Lessons:
   - [Random Forest](https://www.learnmlacademy.com/learn/random-forest): Train Random Forest ensembles with bootstrap aggregation and tree bagging, with model comparisons, tuning walkthroughs, and result interpretation.
-  - [Bagging](https://www.learnmlacademy.com/learn/bagging): Reduce model variance using bootstrap sampling and parallel bagging estimators, with model comparisons, tuning walkthroughs, and result interpretation.
+  - [Bagging](https://www.learnmlacademy.com/learn/bagging): See how bootstrap samples create different training sets, why combining predictions reduces variance and how bagging differs from a random forest.
   - [Boosting Overview](https://www.learnmlacademy.com/learn/boosting): Train sequential boosting ensembles that correct earlier errors iteratively, with model comparisons, tuning walkthroughs, and result interpretation.
-  - [AdaBoost](https://www.learnmlacademy.com/learn/adaboost): Understand AdaBoost iterative sample weighting and sequential corrections, with model comparisons, tuning walkthroughs, and result interpretation.
+  - [AdaBoost](https://www.learnmlacademy.com/learn/adaboost): Follow a loan example to see how AdaBoost changes sample weights after each error, combines weak learners and makes a final classification in Python.
   - [Gradient Boosting](https://www.learnmlacademy.com/learn/gradient-boosting): Build Gradient Boosting models that fit successive pseudo-residuals, with model comparisons, tuning walkthroughs, and result interpretation.
-  - [XGBoost](https://www.learnmlacademy.com/learn/xgboost): Optimize XGBoost hyperparameters with second-order Taylor expansions, with model comparisons, tuning walkthroughs, and result interpretation.
+  - [XGBoost](https://www.learnmlacademy.com/learn/xgboost): Follow how XGBoost adds trees to improve earlier predictions. Explore its objective, regularization and efficiency, then try the algorithm in Python.
 
 
 ### Module 6: 6. Unsupervised Learning
@@ -87,13 +87,13 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 7
 - Lessons:
-  - [K-Means Clustering](https://www.learnmlacademy.com/learn/kmeans): Cluster unlabelled data with K-Means, inertia curves, and centroid updates, with distance calculations, cluster visuals, and worked Python tasks.
+  - [K-Means Clustering](https://www.learnmlacademy.com/learn/kmeans): Learn how K-Means assigns points to the nearest centroid, updates cluster centers and measures distance. Follow the steps and try the method in Python.
   - [Hierarchical Clustering](https://www.learnmlacademy.com/learn/hierarchical): Build agglomerative hierarchical tree dendrograms and compute linkages, with distance calculations, cluster visuals, and worked Python tasks.
-  - [DBSCAN](https://www.learnmlacademy.com/learn/dbscan): Discover arbitrary-shaped density clusters and isolate outliers with DBSCAN, with distance calculations, cluster visuals, and worked Python tasks.
-  - [Principal Component Analysis (PCA)](https://www.learnmlacademy.com/learn/pca): Reduce high-dimensional feature spaces using Principal Component Analysis, with distance calculations, cluster visuals, and worked Python tasks.
-  - [t-SNE](https://www.learnmlacademy.com/learn/tsne): Visualize high-dimensional data clusters with non-linear t-SNE probability maps, with distance calculations, cluster visuals, and worked Python tasks.
-  - [Association Rules](https://www.learnmlacademy.com/learn/association-rules): Mine associative purchase rules using support, confidence, and lift metrics, with distance calculations, cluster visuals, and worked Python tasks.
-  - [Apriori Algorithm](https://www.learnmlacademy.com/learn/apriori): Extract frequent itemsets and association rules with the Apriori algorithm, with distance calculations, cluster visuals, and worked Python tasks.
+  - [DBSCAN](https://www.learnmlacademy.com/learn/dbscan): Learn how DBSCAN groups nearby points by density. Identify core, border and noise points, choose eps and min_samples and try clustering in Python.
+  - [Principal Component Analysis (PCA)](https://www.learnmlacademy.com/learn/pca): Use variance and covariance to understand how PCA creates new axes. Follow the steps to reduce dimensions and check how much variation is retained.
+  - [t-SNE](https://www.learnmlacademy.com/learn/tsne): Explore how t-SNE maps high-dimensional data into two dimensions. Prepare inputs in Python and learn what nearby points in the plot can tell you.
+  - [Association Rules](https://www.learnmlacademy.com/learn/association-rules): Use a small market basket to calculate support, confidence and lift. Learn when an association rule is useful and how to generate rules in Python.
+  - [Apriori Algorithm](https://www.learnmlacademy.com/learn/apriori): Find frequent itemsets in a shopping basket, prune candidates using minimum support and run Apriori in Python with mlxtend. Compare it with FP-Growth.
 
 
 ### Module 7: 7. Model Evaluation & Optimization
@@ -101,14 +101,14 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 8
 - Lessons:
-  - [Train/Test Split](https://www.learnmlacademy.com/learn/train-test-split): Partition datasets with stratified sampling to preserve label balances, with metric calculations, threshold examples, and validation guidance.
-  - [Cross-Validation](https://www.learnmlacademy.com/learn/cross-validation): Evaluate generalization performance using K-Fold and stratified validation, with metric calculations, threshold examples, and validation guidance.
+  - [Train/Test Split](https://www.learnmlacademy.com/learn/train-test-split): Split data into training, validation and test sets with scikit-learn. Compare random, stratified, grouped and time-based splits to prevent data leakage.
+  - [Cross-Validation](https://www.learnmlacademy.com/learn/cross-validation): See why a single train test split can mislead you. Compare validation strategies, count model fits in nested cross-validation and avoid data leakage.
   - [Overfitting & Underfitting](https://www.learnmlacademy.com/learn/overfitting-underfitting): Diagnose model variance and bias issues using empirical learning curves, with metric calculations, threshold examples, and validation guidance.
   - [Cost Functions](https://www.learnmlacademy.com/learn/cost-functions): Compare convex optimization landscapes and loss functions in machine learning, with equations, fitted examples, residual analysis, and Python practice.
   - [Hyperparameter Tuning](https://www.learnmlacademy.com/learn/hyperparameter-tuning): Optimize machine learning hyperparameters using systematic tuning methods, with metric calculations, threshold examples, and validation guidance.
   - [Grid & Random Search](https://www.learnmlacademy.com/learn/grid-random-search): Compare Grid Search exhaustive exploration against fast Random Search sweeps, with metric calculations, threshold examples, and validation guidance.
-  - [Confusion Matrix](https://www.learnmlacademy.com/learn/confusion-matrix): Interpret confusion matrices, precision, recall, and harmonic F1-scores, with metric calculations, threshold examples, and validation guidance.
-  - [ROC-AUC](https://www.learnmlacademy.com/learn/roc-auc): Evaluate binary classifiers across all decision thresholds with ROC curves, with metric calculations, threshold examples, and validation guidance.
+  - [Confusion Matrix](https://www.learnmlacademy.com/learn/confusion-matrix): Read a confusion matrix, identify false positives and false negatives, then calculate accuracy, precision, recall and F1 from the same predictions.
+  - [ROC-AUC](https://www.learnmlacademy.com/learn/roc-auc): Trace the true and false positive rates as a classification threshold changes. Calculate AUC from ranked pairs, including tied scores, and interpret it.
 
 
 ### Module 8: 8. Time Series & Forecasting
@@ -130,7 +130,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
   - [Semi-Supervised Learning](https://www.learnmlacademy.com/learn/semi-supervised): Leverage large unlabelled datasets with pseudo-labelling and label spreading, with reward calculations, policy examples, and agent-training exercises.
   - [Online Learning](https://www.learnmlacademy.com/learn/online-learning): Stream machine learning updates continuously using incremental SGD algorithms, with reward calculations, policy examples, and agent-training exercises.
   - [Reinforcement Learning (Advanced)](https://www.learnmlacademy.com/learn/reinforcement-learning-adv): Implement Deep Q-Networks and policy gradient algorithms for game agents, with reward calculations, policy examples, and agent-training exercises.
-  - [Multi-Armed Bandits](https://www.learnmlacademy.com/learn/multi-armed-bandits): Solve exploration-exploitation trade-offs with UCB algorithms, with reward calculations, policy examples, and agent-training exercises.
+  - [Multi-Armed Bandits](https://www.learnmlacademy.com/learn/multi-armed-bandits): Use a three-choice example to see how a bandit learns from rewards. Decide when to explore an uncertain option and when to exploit the best one so far.
 
 
 ### Module 10: 10. Deep Learning
@@ -138,7 +138,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 24
 - Lessons:
-  - [Deep Learning Basics and Model Types](https://www.learnmlacademy.com/learn/deep-learning-intro): Understand deep neural network fundamentals, layers, and representations, with tensor walkthroughs, gradient calculations, and PyTorch practice.
+  - [Deep Learning Basics and Model Types](https://www.learnmlacademy.com/learn/deep-learning-intro): Trace how a neural network turns pixels into a prediction. See how hidden layers learn features and why deep learning depends on data and computing power.
   - [How Neural Networks Learn](https://www.learnmlacademy.com/learn/neural-networks): Follow how artificial neurons compute activations and update synaptic weights, with tensor walkthroughs, gradient calculations, and PyTorch practice.
   - [Essential Math for Neural Networks](https://www.learnmlacademy.com/learn/math-foundations-deep-learning): Master the linear algebra and multivariate calculus powering neural networks, with tensor walkthroughs, gradient calculations, and PyTorch practice.
   - [Activation Functions](https://www.learnmlacademy.com/learn/activation-functions): Compare non-linear activation functions including ReLU, LeakyReLU, and GeLU, with tensor walkthroughs, gradient calculations, and PyTorch practice.
@@ -252,7 +252,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
   - [Customer Churn Prediction — End-to-End ML Project](https://www.learnmlacademy.com/learn/project-customer-churn): Build an end-to-end customer churn prediction pipeline with scikit-learn, with reproducible setup, model evaluation, and an end-to-end project task.
   - [Credit Risk Prediction with Explainable ML](https://www.learnmlacademy.com/learn/project-credit-risk): Predict loan defaults with gradient boosted trees and explainable SHAP values, with reproducible setup, model evaluation, and an end-to-end project task.
   - [Sales Forecasting — End-to-End Time-Series Project](https://www.learnmlacademy.com/learn/project-sales-forecasting): Forecast multi-store retail sales using lag features and chronological splits, with reproducible setup, model evaluation, and an end-to-end project task.
-  - [Image Classification with Transfer Learning](https://www.learnmlacademy.com/learn/project-image-classification): Train an image classifier from scratch using transfer learning with ResNet, with reproducible setup, model evaluation, and an end-to-end project task.
+  - [Image Classification with Transfer Learning](https://www.learnmlacademy.com/learn/project-image-classification): Plan an image classification project using transfer learning. Follow the workflow from preparing images and setup to evaluating predictions.
   - [Build a Generative AI Application End-to-End](https://www.learnmlacademy.com/learn/project-genai-app): Develop an interactive Generative AI application with streaming responses, with reproducible setup, model evaluation, and an end-to-end project task.
   - [Build a Document Q&A System with RAG](https://www.learnmlacademy.com/learn/project-rag-document-qa): Construct an enterprise PDF question-answering system using RAG retrieval, with reproducible setup, model evaluation, and an end-to-end project task.
   - [Build an AI Agent with Tools & Memory](https://www.learnmlacademy.com/learn/project-ai-agent): Implement a fully autonomous AI agent with tool execution and memory state, with reproducible setup, model evaluation, and an end-to-end project task.
@@ -284,7 +284,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
   - [AI Engineer Roadmap](https://www.learnmlacademy.com/learn/ai-engineer-roadmap): Master the 2026 AI Engineer curriculum covering LLMs, RAG, and agent frameworks, with skill checklists, worked cases, and role-specific interview drills.
   - [Generative AI / LLM Engineer Roadmap](https://www.learnmlacademy.com/learn/genai-llm-engineer-roadmap): Accelerate your career with the Generative AI and LLM Engineer roadmap, with skill checklists, worked cases, and role-specific interview drills.
   - [Data Scientist Roadmap](https://www.learnmlacademy.com/learn/data-scientist-roadmap): Explore the modern Data Scientist roadmap covering statistics and ML, with skill checklists, worked cases, and role-specific interview drills.
-  - [How AI/ML Interviews Work & How to Prepare](https://www.learnmlacademy.com/learn/interview-preparation-strategy): Prepare effectively for technical AI and machine learning interviews, with skill checklists, worked cases, and role-specific interview drills.
+  - [How AI/ML Interviews Work & How to Prepare](https://www.learnmlacademy.com/learn/interview-preparation-strategy): Build a weekly practice plan for machine learning interviews. Identify gaps in your skills, rehearse technical answers and explain your project decisions.
   - [ML, Statistics & Model Evaluation Interview Questions](https://www.learnmlacademy.com/learn/ml-interview-questions): Ace machine learning interviews with top 100 solved theory and math questions, with skill checklists, worked cases, and role-specific interview drills.
   - [Deep Learning Interview Questions](https://www.learnmlacademy.com/learn/deep-learning-interview-questions): Master essential Deep Learning interview questions on CNNs and LLMs, with skill checklists, worked cases, and role-specific interview drills.
   - [Generative AI, LLM & RAG Interview Questions](https://www.learnmlacademy.com/learn/genai-llm-rag-interview): Prepare for Generative AI, LLM, and RAG interview rounds with solved questions, with skill checklists, worked cases, and role-specific interview drills.
@@ -356,7 +356,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 
 ### Can AI Detect a Real Disaster Tweet?
 - Route: https://www.learnmlacademy.com/projects/disaster-tweets
-- Summary: Move from classic text features to modern Transformers while solving a recognizable NLP classification problem.
+- Summary: Build a classical NLP disaster-language classifier using TF-IDF, Multinomial Naive Bayes and Logistic Regression.
 - Build: A working TF-IDF disaster-language classifier comparing Naive Bayes and Logistic Regression with validation threshold tuning, a held-out test and Streamlit input.
 - Tools: Python 3.12, VS Code, Kaggle Disaster Tweets, Pandas, Regex, Scikit-learn, TF-IDF, Naive Bayes, Logistic Regression, Streamlit, Pytest
 - Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/disaster-tweets
@@ -365,7 +365,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 
 ### Teach AI to Read Handwritten Numbers - Build Your Own Digit Recognizer
 - Route: https://www.learnmlacademy.com/projects/digit-recognizer
-- Summary: Train a neural network and CNN on handwritten digits, then turn the model into a small image prediction app.
+- Summary: Train a convolutional neural network from scratch on 8×8 handwritten digits, then build an image prediction app.
 - Build: A PyTorch convolutional neural network trained from scratch on 1,797 labelled 8×8 digit images, plus a Streamlit image-upload inference app and ten-class confusion matrix.
 - Tools: Python 3.12, VS Code, Scikit-learn load_digits, NumPy, PyTorch, Pillow, CNN, Streamlit, Pytest
 - Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/digit-recognizer

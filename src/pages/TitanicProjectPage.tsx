@@ -111,23 +111,7 @@ const modelRows = [
 export function TitanicProjectPage() {
   const project = projectPortfolioById['titanic-survival'];
 
-  useEffect(() => {
-    const title = 'Titanic Survival Predictor Project Handbook | LearnMLAcademy';
-    const description =
-      'Build a complete Titanic machine-learning classifier from an empty Windows folder to a tested Streamlit app with five models, cross-validation, tuning and real evaluation.';
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', description);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://www.learnmlacademy.com/projects/titanic-survival';
-    window.scrollTo(0, 0);
-  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -219,7 +203,7 @@ export function TitanicProjectPage() {
           </p>
         </section>
 
-        <section className="grid gap-4 lg:grid-cols-2">
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-2xl border border-indigo-200 bg-indigo-50 p-5">
             <h2 className="flex items-center gap-2 text-lg font-black text-indigo-950">
               <Target className="h-5 w-5" aria-hidden="true" />
@@ -268,7 +252,7 @@ export function TitanicProjectPage() {
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
           <h2 className="text-xl font-black text-slate-950">How the whole system fits together</h2>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm leading-7 text-indigo-950">
               <strong>Training:</strong> Kaggle train.csv → notebook inspection → 80/20 stratified split → preprocessing pipeline →
               five-model cross-validation → Random Forest tuning → one final holdout evaluation → saved Joblib pipeline.
@@ -391,7 +375,7 @@ export function TitanicProjectPage() {
           <p><strong>What:</strong> Instead of starting with a wall of code, build the training logic mentally in four connected blocks.</p>
           <p><strong>Why:</strong> Each block solves one problem. If you understand those problems first, the final file becomes a readable assembly rather than something to copy blindly.</p>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
               <p className="font-black text-indigo-950">Part A — turn messy columns into model-ready numbers</p>
               <p className="mt-2 text-sm leading-6 text-indigo-950">
@@ -534,7 +518,7 @@ export function TitanicProjectPage() {
             title="The real application"
             caption={<>Captured automatically from the running Streamlit server during verification, not drawn or generated.</>}
           />
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Screenshot
               src="/project-handbooks/titanic/titanic-prediction-survived.png"
               alt="Real Titanic Streamlit prediction showing the survived result for the default first-class female profile"

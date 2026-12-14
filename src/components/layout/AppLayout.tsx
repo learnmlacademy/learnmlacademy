@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { CurriculumNav } from '../navigation/CurriculumNav';
 import { MobileNavDrawer } from '../navigation/MobileNavDrawer';
 import { SiteFooter } from './SiteFooter';
+import { StudyPath } from '../navigation/StudyPath';
 import { SiteHeader } from './SiteHeader';
 
 export function AppLayout() {
@@ -22,11 +23,26 @@ export function AppLayout() {
     setDrawerOpen(false);
     mainRef.current?.scrollTo({ top: 0, behavior: 'auto' });
 
+    // A linked curriculum module manages focus when its lazy page mounts.
+    if (location.pathname === '/curriculum' && location.hash.startsWith('#module-')) return;
     const focusFrame = window.requestAnimationFrame(() => {
       mainRef.current?.focus({ preventScroll: true });
     });
 
     return () => window.cancelAnimationFrame(focusFrame);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const path = location.pathname.replace(/\/+$/, '') || '/';
+    const url = 'https://www.learnmlacademy.com' + path;
+    // A direct visit already has the complete head. Avoid loading the SEO
+    // module until an in-app navigation actually changes the canonical.
+    if (document.querySelector('link[rel="canonical"]')?.getAttribute('href') === url) return;
+    let cancelled = false;
+    void import('../../utils/clientSeo').then(({ applyPageMetadata }) => {
+      if (!cancelled) applyPageMetadata(path);
+    });
+    return () => { cancelled = true; };
   }, [location.pathname]);
 
   const openDrawer = (focusSearch = false) => {
@@ -44,7 +60,7 @@ export function AppLayout() {
   }, []);
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[var(--lma-canvas)] font-sans text-[var(--lma-text-primary)]">
+    <div className="flex h-screen supports-[height:100dvh]:h-dvh flex-col overflow-hidden bg-[var(--lma-canvas)] font-sans text-[var(--lma-text-primary)]">
       <a href="#main-scroll" className="lma-skip-link" data-nosnippet="">
         Skip to main content
       </a>
@@ -73,9 +89,10 @@ export function AppLayout() {
           tabIndex={-1}
           className="lma-scrollbar relative flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto bg-[var(--lma-canvas)]"
         >
-          <div className="flex-1">
+          <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
             <Outlet context={{ openDrawer, activeTopicId }} />
           </div>
+          {!activeTopicId && <StudyPath route={location.pathname} />}
           <SiteFooter />
         </main>
       </div>

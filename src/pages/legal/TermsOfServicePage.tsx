@@ -1,19 +1,10 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 export function TermsOfServicePage() {
-  useEffect(() => {
-    document.title = 'Terms of Service | ML Academy';
-    let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
-    if (meta) meta.setAttribute('content', 'Read the ML Academy Terms of Service governing use of our free Machine Learning tutorials, content, and website.');
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel', 'canonical'); document.head.appendChild(canonical); }
-    canonical.setAttribute('href', 'https://www.learnmlacademy.com/terms');
-  }, []);
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <h1 className="text-4xl font-bold text-slate-900 mb-8 tracking-tight">Terms of Service</h1>
-      
       <div className="prose prose-slate max-w-none text-lg text-slate-700 leading-relaxed space-y-8">
         <p>
           Last updated: 11/1/2026
@@ -56,7 +47,6 @@ export function TermsOfServicePage() {
             In no event shall ML.ACADEMY or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on our website.
           </p>
         </section>
-        
         <section>
           <h2 className="text-2xl font-bold text-indigo-800 mb-4">5. Governing Law</h2>
           <p>

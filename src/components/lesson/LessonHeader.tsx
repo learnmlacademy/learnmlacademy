@@ -18,12 +18,23 @@ type LessonHeaderProps = {
   title: string;
   description: string;
   category: string;
+  categoryId?: string;
   module?: string;
   topicId?: string;
   difficulty?: 'Beginner' | 'Intermediate' | 'Advanced';
   readTimeMinutes?: number;
   updatedDate?: string;
   learningOutcomes?: [string, string, string];
+};
+
+const outcomes: Record<string, [string, string, string]> = {
+  apriori: ['Count itemsets in a basket of purchases', 'Prune candidates using minimum support', 'Compare Apriori with FP-Growth'],
+  'association-rules': ['Read the two sides of a rule', 'Calculate support, confidence and lift', 'Spot a misleading rule with high confidence'],
+  'scikit-learn-essentials': ['Fit a model and predict on held-out rows', 'Combine preprocessing and training in a pipeline', 'Compare settings with GridSearchCV'],
+  'interview-preparation-strategy': ['Identify the rounds for your target role', 'Build a weekly practice schedule', 'Rehearse an answer and review the gaps'],
+  'train-test-split': ['Separate training, validation and test data', 'Keep one customer in a single split', 'Choose when to stratify or split by time'],
+  'confusion-matrix': ['Read predicted and actual classes', 'Distinguish false alarms from missed cases', 'Calculate precision, recall and F1'],
+  'cross-validation': ['Explain why one split can be misleading', 'Choose a validation strategy', 'Count the fits in a nested evaluation'],
 };
 
 // Helper to determine difficulty based on category
@@ -43,6 +54,7 @@ export function LessonHeader({
   title,
   description,
   category,
+  categoryId,
   module,
   topicId,
   difficulty,
@@ -70,7 +82,7 @@ export function LessonHeader({
         'Explore the explanations and examples provided',
         'Connect the topic to your next learning step',
       ];
-  const effectiveOutcomes = learningOutcomes ?? defaultOutcomes;
+  const effectiveOutcomes = learningOutcomes ?? outcomes[topicId ?? ""] ?? defaultOutcomes;
 
   const difficultyColors = {
     Beginner: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
@@ -117,7 +129,7 @@ export function LessonHeader({
           </li>
           <li aria-hidden="true">›</li>
           <li>
-            <span className="text-slate-700 font-semibold">{cleanCategory}</span>
+            <Link to={categoryId ? `/curriculum#module-${categoryId}` : "/curriculum"} className="font-semibold text-slate-700 underline-offset-4 hover:underline">{cleanCategory}</Link>
           </li>
           {module && (
             <>
@@ -128,7 +140,7 @@ export function LessonHeader({
             </>
           )}
           <li aria-hidden="true">›</li>
-          <li className="text-slate-600 truncate max-w-xs sm:max-w-md" aria-current="page">
+          <li className="min-w-0 break-words text-slate-600" aria-current="page">
             <span>{title}</span>
           </li>
         </ol>
@@ -210,7 +222,7 @@ export function LessonHeader({
         </div>
       </div>
 
-      <p data-nosnippet="" className="mt-3 text-xs text-slate-600">Published by <Link to="/about" className="font-semibold text-indigo-700 underline underline-offset-2">LearnMLAcademy</Link></p>
+      <p data-nosnippet="" className="mt-3 text-xs text-slate-600">Published by <Link to="/about" className="font-semibold text-indigo-700 underline underline-offset-2">LearnMLAcademy</Link> · <Link to="/contact" className="text-indigo-700 underline underline-offset-2">Suggest a correction</Link></p>
 
       {/* Main Title */}
       <h1 className="mt-3.5 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl leading-[1.2]">
