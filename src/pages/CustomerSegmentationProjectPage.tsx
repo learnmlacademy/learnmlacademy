@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, FolderTree, Target } from 'lucide-react';
 import {
@@ -28,17 +28,6 @@ const compareSnippet = "kmeans = KMeans(n_clusters=selected_k, n_init=30, random
 export function CustomerSegmentationProjectPage() {
   const project = projectPortfolioById['customer-segmentation'];
 
-  useEffect(() => {
-    document.title = 'Customer Segmentation: RFM, K-Means & PCA | LearnMLAcademy';
-    const description = 'Build a real customer-segmentation system from 541,909 UCI Online Retail transactions using RFM, K-Means, hierarchical clustering, DBSCAN, silhouette analysis, PCA and Streamlit.';
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute('content', description);
-  }, []);
 
   if (!project) return null;
 

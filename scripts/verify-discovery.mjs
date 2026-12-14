@@ -1,0 +1,111 @@
+import fs from 'node:fs';
+import { strict as assert } from 'node:assert';
+import { outputPathForRoute } from './prerender.mjs';
+
+const origin = 'https://www.learnmlacademy.com';
+const read = file => fs.readFileSync(file, 'utf8');
+const routes = new Set([...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, raw]) => {
+  const url = new URL(raw);
+  assert.equal(raw, origin + url.pathname);
+  return url.pathname;
+}));
+const errors = new Set();
+function check(ok, message) {
+  if (!ok) errors.add(message);
+}
+
+const robots = read('dist/robots.txt');
+check(/^User-agent: \*\s+Allow: \/\s*$/m.test(robots) && !/^Disallow:\s*\//im.test(robots), 'Check crawler access');
+check(robots.includes('Sitemap: ' + origin + '/sitemap.xml'), 'Missing sitemap directive');
+const hosting = JSON.parse(read('vercel.json'));
+const redirects = hosting.redirects;
+check(hosting.cleanUrls && hosting.trailingSlash === false, 'Clean routes required');
+check(!hosting.rewrites?.some(rule => rule.destination === '/'), 'Homepage fallback masks 404 responses');
+check(read('dist/404.html').includes('noindex'), 'Error page needs noindex');
+const aliases = [...read('src/pages/TopicPage.tsx').split('const topicAliases:')[1].split('};')[0].matchAll(/"([\w-]+)": "([\w-]+)"/g)];
+for (const [, from, to] of aliases) {
+  check(redirects.some(r => r.source === '/learn/' + from && r.destination === '/learn/' + to && r.permanent), 'Missing HTTP redirect for ' + from);
+}
+for (const { source, destination } of redirects) {
+  check(!routes.has(source) && routes.has(destination), 'Redirect masks a page, chains or misses its target ' + source);
+}
+check(new Set(redirects.map(r => r.source)).size === redirects.length, 'Duplicate redirect');
+const descriptions = new Set();
+const links = new Map();
+const ids = new Map();
+const fragments = new Map();
+const paths = new Map();
+const external = new Set();
+let count = 0;
+let faq = 0;
+let moduleCount = 0;
+for (const route of routes) {
+  const html = read(outputPathForRoute(route));
+  const head = html.split('</head>')[0];
+  const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  check(description && !descriptions.has(description), 'Missing or duplicate description ' + route);
+  descriptions.add(description);
+  check(/<meta name="robots" content="index, follow"/.test(head) && !/content="[^"]*\bno(index|follow)\b/i.test(head), 'Indexing directive ' + route);
+  check((html.match(/<h1\b/gi) ?? []).length === 1, 'Expected one H1 ' + route);
+  const anchors = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  ids.set(route, anchors);
+  if (route === '/curriculum') moduleCount = [...anchors].filter(id => id.startsWith('module-')).length;
+  for (const [, name, content] of html.matchAll(/<nav[^>]*data-study-path="([^"]+)"[^>]*>(.*?)<\/nav>/gs)) {
+    const members = paths.get(name) ?? new Map();
+    members.set(route, new Set([...content.matchAll(/href="([^"]+)"/g)].map(m => m[1])));
+    paths.set(name, members);
+  }
+  const targets = new Set();
+  links.set(route, targets);
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi)) {
+    const url = new URL(href.replaceAll('&amp;', '&'), origin + route);
+    if (!url.protocol.startsWith('http')) continue;
+    if (url.origin !== origin) {
+      external.add(url.origin + url.pathname);
+      continue;
+    }
+    const target = url.pathname;
+    if (!routes.has(target)) {
+      check(fs.statSync('dist' + target, {throwIfNoEntry:false})?.isFile(), 'Broken or redirected internal link ' + target);
+      continue;
+    }
+    if (url.hash) fragments.set(target + url.hash, [target, decodeURIComponent(url.hash.slice(1))]);
+    if (route !== target) targets.add(target);
+  }
+  count += targets.size;
+  for (const [, src] of html.matchAll(/(?:<img\b[^>]*?\ssrc|<meta property="og:image" content)="([^"]+)"/g)) {
+    const url = new URL(src, origin + route);
+    if (url.origin === origin) check(fs.existsSync('dist' + url.pathname), 'Missing image ' + src);
+  }
+  for (const [, raw] of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)) {
+    const data = JSON.parse(raw);
+    for (const item of data['@graph'] ?? [data]) {
+      if (item['@type'] === 'FAQPage') faq++;
+      if (item.codeRepository) {
+        const folder = item.codeRepository.split('/tree/main/')[1];
+        check(folder && fs.existsSync(folder), 'Invalid repository ' + item.codeRepository);
+      }
+      if (item['@type'] === 'BreadcrumbList') {
+        const crumbs = item.itemListElement;
+        check(new Set(crumbs.map(c => c.item)).size === crumbs.length, 'Repeated breadcrumb URL in ' + route);
+        check(crumbs.every((c, i) => c.position === i + 1 && routes.has(new URL(c.item).pathname)), 'Invalid breadcrumb ' + route);
+      }
+    }
+  }
+}
+for (const [key, [target, id]] of fragments) check(ids.get(target).has(id), 'Missing fragment ' + key);
+check(paths.size >= 14, 'Study paths missing');
+for (const [name, members] of paths) {
+  for (const [page, links] of members) {
+    check(links.size >= 2 && !links.has(page), 'Missing steps or self-link in ' + name);
+    for (const link of links) check(members.get(link)?.has(page), 'Missing return link from ' + link + ' to ' + page);
+  }
+}
+const reached = new Set(['/']);
+for (const route of reached) for (const target of links.get(route)) reached.add(target);
+for (const route of routes) check(reached.has(route), 'Unreachable from home ' + route);
+check(moduleCount === 17, 'Expected 17 curriculum module anchors');
+check(!faq, 'Interactive quizzes must not be marked up as FAQs');
+console.log({pages: routes.size, descriptions: descriptions.size, reached: reached.size, count, moduleCount, paths: paths.size, fragments: fragments.size, redirects: redirects.length, faq, external: external.size});
+for (const error of errors) console.error(error);
+assert.equal(errors.size, 0, 'Discovery checks failed');

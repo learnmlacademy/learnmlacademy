@@ -548,6 +548,7 @@ export function LessonShell({
               title={title}
               description={description}
               category={category}
+              categoryId={currentModule?.id}
               module={module}
               topicId={topicId}
               difficulty={difficulty}

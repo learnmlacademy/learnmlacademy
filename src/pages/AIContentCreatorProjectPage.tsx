@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React from "react";
 import {Link} from "react-router-dom";
 import {ArrowLeft, CheckCircle2, Code2, FileText, ShieldCheck} from "lucide-react";
 import {CodeBlock} from "../components/content/CodeBlock";
@@ -35,15 +35,6 @@ const files:Array<[string,string]>=[
 ];
 
 export function AIContentCreatorProjectPage(){
-  useEffect(()=>{
-    document.title="Build Your Own ChatGPT-Style AI Content Creator | LearnMLAcademy";
-    const description="Build a real AI Content Studio with Python, Streamlit, Pydantic, structured JSON, optional OpenAI generation, rewrite, summarize, tests and copyable code.";
-    const meta=document.querySelector('meta[name="description"]');
-    if(meta)meta.setAttribute("content",description);
-    let canonical=document.querySelector('link[rel="canonical"]') as HTMLLinkElement|null;
-    if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical);}
-    canonical.href="https://www.learnmlacademy.com/projects/ai-content-creator";
-  },[]);
   return <div className="min-h-screen bg-slate-50">
     <header className="bg-slate-950 text-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">

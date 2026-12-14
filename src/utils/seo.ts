@@ -1,5 +1,6 @@
-import { getQuizzesForTopicId, type QuizQuestion } from '../data/quizzes';
-export { fitMetaDescription, seoData, getSEOData, getTopicDateModified } from './seoData';
+import { getTopicById } from '../data/curriculum';
+export { fitMetaDescription, getTopicDateModified } from './seoData';
+export { seoData, getSEOData } from './lessonMetadata';
 import { getTopicDateModified } from './seoData';
 
 const BASE_URL = 'https://www.learnmlacademy.com';
@@ -27,13 +28,13 @@ export const getLearningResourceSchema = (
   title: string,
   description: string,
   categoryTitle?: string,
-  difficulty?: 'Beginner' | 'Intermediate' | 'Advanced'
+  difficulty?: 'Beginner' | 'Intermediate' | 'Advanced',
+  lessonTitle = title,
 ): string => {
   const pageUrl = `${BASE_URL}/learn/${topicId}`;
   const cleanCategory = (categoryTitle || 'Machine Learning').replace(/^\d+\.\s*/, '');
   const educationalLevel = getEducationalLevel(categoryTitle, difficulty);
-  const quizzes = getQuizzesForTopicId(topicId) || [];
-  const faqQuestions = quizzes.slice(0, 5);
+  const categoryId = getTopicById(topicId)?.category.id;
   const dateModified = getTopicDateModified(topicId);
 
   const graph: any[] = [
@@ -42,7 +43,7 @@ export const getLearningResourceSchema = (
       "@id": `${pageUrl}#article`,
       "url": pageUrl,
       "headline": title,
-      "name": title,
+      "name": lessonTitle,
       "description": description,
       "educationalLevel": educationalLevel,
       "learningResourceType": "Tutorial",
@@ -50,14 +51,11 @@ export const getLearningResourceSchema = (
       "isAccessibleForFree": true,
       "image": `${BASE_URL}/og-image.png`,
       ...(dateModified ? { "dateModified": dateModified } : {}),
-      "timeRequired": "PT12M",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": pageUrl
       },
-      "author": {
-        "@type": "Person",
-        "name": "Prateek Sharan",
+      "author": { "@type": "Organization", "name": "LearnMLAcademy",
         "url": `${BASE_URL}/about`
       },
       "publisher": {
@@ -69,7 +67,7 @@ export const getLearningResourceSchema = (
           "url": `${BASE_URL}/favicon.svg`
         }
       },
-      "teaches": title,
+      "teaches": lessonTitle,
       "audience": {
         "@type": "EducationalAudience",
         "educationalRole": "student"
@@ -95,32 +93,17 @@ export const getLearningResourceSchema = (
           "@type": "ListItem",
           "position": 3,
           "name": cleanCategory,
-          "item": `${BASE_URL}/curriculum`
+          "item": `${BASE_URL}/curriculum#module-${categoryId}`
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "name": title,
+          "name": lessonTitle,
           "item": pageUrl
         }
       ]
     }
   ];
-
-  if (faqQuestions.length > 0) {
-    graph.push({
-      "@type": "FAQPage",
-      "@id": `${pageUrl}#faq`,
-      "mainEntity": faqQuestions.map((q) => ({
-        "@type": "Question",
-        "name": q.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `${q.options[q.correctAnswerIndex]} — ${q.explanation}`
-        }
-      }))
-    });
-  }
 
   return JSON.stringify({
     "@context": "https://schema.org",

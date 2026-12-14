@@ -1,7 +1,7 @@
 import { lazy, useEffect, Suspense, useRef } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { getTopicById, curriculum } from "../data/curriculum";
-import { getSEOData, updateClientMeta } from "../utils/clientSeo";
+import { getSEOData } from "../utils/lessonMetadata";
 import { getInterviewHandbookForTopic } from "../data/interviewHandbooks";
 
 import { LessonContentRegistry } from "../content/LessonContentRegistry";
@@ -21,6 +21,7 @@ import {
 
 import { AffiliateRecommendation } from "../components/AffiliateRecommendation";
 import { NewsletterSignup } from "../components/NewsletterSignup";
+import { StudyPath } from "../components/navigation/StudyPath";
 import { LessonShell } from "../components/lesson/LessonShell";
 
 // We will dynamically render content based on ID.
@@ -142,23 +143,7 @@ export function TopicPage() {
     }
   }, [topicId, setLastVisitedTopicId]);
  
-   // Scroll to top and set SEO on route change
-   useEffect(() => {
-    window.scrollTo(0, 0);
-
-    if (topicId) {
-      const topicInfo = getTopicById(topicId);
-      if (topicInfo) {
-        const seo = getSEOData(topicId, topicInfo.subtopic.title);
-        updateClientMeta({
-          title: seo.title,
-          description: seo.description,
-          topicId,
-          categoryTitle: topicInfo.category.title,
-        });
-      }
-    }
-  }, [topicId]);
+  useEffect(() => { window.scrollTo(0, 0); }, [topicId]);
 
   if (topicId && topicAliases[topicId]) {
     return <Navigate to={`/learn/${topicAliases[topicId]}`} replace />;
@@ -269,6 +254,7 @@ export function TopicPage() {
       </article>
 
       <div data-nosnippet="">
+        <StudyPath route={`/learn/${topicId}`} />
         <LessonProjectBridge topicId={topicId} categoryId={category.id} />
         <RelatedBlogGuides topicId={topicId} />
 

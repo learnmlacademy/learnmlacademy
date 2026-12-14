@@ -207,6 +207,101 @@
       "source": "/learn/agent-trajectory-evaluation",
       "destination": "/learn/agent-evaluation-safety",
       "permanent": true
+    },
+    {
+      "source": "/learn/random-forests",
+      "destination": "/learn/random-forest",
+      "permanent": true
+    },
+    {
+      "source": "/learn/bias-variance-tradeoff",
+      "destination": "/learn/bias-variance",
+      "permanent": true
+    },
+    {
+      "source": "/learn/diffusion-models-math",
+      "destination": "/learn/diffusion-models",
+      "permanent": true
+    },
+    {
+      "source": "/learn/transformer-architecture",
+      "destination": "/learn/transformers-attention",
+      "permanent": true
+    },
+    {
+      "source": "/learn/regularization",
+      "destination": "/learn/ridge-regression",
+      "permanent": true
+    },
+    {
+      "source": "/learn/learning-curves",
+      "destination": "/learn/overfitting-underfitting",
+      "permanent": true
+    },
+    {
+      "source": "/learn/encoding-categorical-variables",
+      "destination": "/learn/encoding-categorical",
+      "permanent": true
+    },
+    {
+      "source": "/learn/data-cleaning-pandas",
+      "destination": "/learn/pandas-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/learn/handling-imbalanced-data",
+      "destination": "/learn/classification-intro",
+      "permanent": true
+    },
+    {
+      "source": "/learn/time-series-decomposition",
+      "destination": "/learn/forecasting-basics",
+      "permanent": true
+    },
+    {
+      "source": "/learn/model-evaluation",
+      "destination": "/learn/cross-validation",
+      "permanent": true
+    },
+    {
+      "source": "/learn/recommendation-systems",
+      "destination": "/learn/knn",
+      "permanent": true
+    },
+    {
+      "source": "/learn/matrix-factorization",
+      "destination": "/learn/pca",
+      "permanent": true
+    },
+    {
+      "source": "/learn/nearest-neighbors",
+      "destination": "/learn/knn",
+      "permanent": true
+    },
+    {
+      "source": "/learn/text-preprocessing-nlp",
+      "destination": "/learn/deep-learning-nlp",
+      "permanent": true
+    },
+    {
+      "source": "/learn/tfidf",
+      "destination": "/learn/naive-bayes",
+      "permanent": true
+    },
+    {
+      "source": "/learn/classification-metrics",
+      "destination": "/learn/confusion-matrix",
+      "permanent": true
+    },
+    {
+      "source": "/learn/temperature-top-p",
+      "destination": "/learn/text-generation-decoding",
+      "permanent": true
+    },
+    {
+      "source": "/learn/structured-outputs",
+      "destination": "/learn/prompt-engineering",
+      "permanent": true
     }
   ],
   "headers": [
@@ -259,11 +354,5 @@
       "includeFiles": "private/**"
     }
   },
-  "rewrites": [
-    {
-      "source": "/((?!assets/|api/).*)",
-      "destination": "/"
-    }
-  ],
   "trailingSlash": false
 }

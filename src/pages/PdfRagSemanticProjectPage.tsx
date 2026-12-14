@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, BookOpen, CheckCircle2, Code2, ShieldCheck } from "lucide-react";
 import { CodeBlock } from "../components/content/CodeBlock";
@@ -41,17 +41,6 @@ function Step({number, title, why, verify, children}: StepProps) {
 }
 
 export function PdfRagSemanticProjectPage() {
-  useEffect(() => {
-    document.title = "Semantic PDF RAG Assistant Handbook | LearnMLAcademy";
-    const description = "Build semantic PDF search with local MiniLM ONNX embeddings, token chunking, cosine similarity, reranking, citations, a working Streamlit app and 53 engineering tests.";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description);
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical);
-    }
-    canonical.href = "https://www.learnmlacademy.com/projects/pdf-rag/semantic";
-  }, []);
 
   return <div className="min-h-screen bg-slate-50">
     <header className="border-b border-slate-800 bg-slate-950 text-white">

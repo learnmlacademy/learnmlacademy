@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { blogPosts } from '../data/blog';
-import { fitMetaDescription } from '../utils/clientSeo';
 import { Calendar, Clock, Tag, ArrowLeft, ArrowRight, Download } from 'lucide-react';
 import { NewsletterSignup } from '../components/NewsletterSignup';
 import { CorePrerequisitesCard } from '../components/navigation/CorePrerequisitesCard';
@@ -43,14 +42,7 @@ export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const post = blogPosts.find(p => p.slug === slug);
 
-  useEffect(() => {
-    if (post) {
-      document.title = post.seoTitle ?? `${post.title} | ML Academy Blog`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) metaDesc.setAttribute('content', fitMetaDescription(post.excerpt));
-      window.scrollTo(0, 0);
-    }
-  }, [post]);
+  useEffect(() => { window.scrollTo(0, 0); }, [post]);
 
   if (!post || !slug) return <Navigate to="/blog" />;
 
@@ -75,7 +67,7 @@ export function BlogPostPage() {
         <span aria-hidden="true">›</span>
         <Link to="/blog" className="text-slate-600 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-xs transition-colors">Blog</Link>
         <span aria-hidden="true">›</span>
-        <span className="text-slate-600 truncate max-w-xs">{post.title}</span>
+        <span aria-current="page" className="min-w-0 text-slate-600">{post.title}</span>
       </nav>
 
       {/* Post header */}
@@ -83,8 +75,9 @@ export function BlogPostPage() {
         <span className={`inline-block text-xs font-bold px-3 py-1 rounded-full mb-4 ${catColor}`}>{post.category}</span>
         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-4">{post.title}</h1>
         <p className="text-lg text-slate-500 leading-relaxed mb-6">{post.excerpt}</p>
-        <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400 pb-6 border-b border-slate-100">
-          <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4"/>{new Date(post.date).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</span>
+        <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 pb-6 border-b border-slate-100">
+          <Link to="/about" className="font-semibold text-indigo-700 underline">Published by LearnMLAcademy</Link>
+          <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4"/>{new Date(post.date).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</span>
           <span className="flex items-center gap-1.5"><Clock className="w-4 h-4"/>{post.readTime} min read</span>
           <div className="flex flex-wrap gap-1.5">
             {post.tags.map(tag => (

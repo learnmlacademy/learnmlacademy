@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Mail, MessageSquare, Clock, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { isValidEmail } from '../utils/emailValidation';
 
@@ -12,23 +12,6 @@ export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [emailError, setEmailError] = useState('');
 
-  useEffect(() => {
-    document.title = 'Contact Us | Learn ML Academy';
-    const meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        'Get in touch with the Learn ML Academy team for feedback, lesson suggestions, corrections, or partnerships.'
-      );
-    }
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://www.learnmlacademy.com/contact');
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +22,6 @@ export function ContactPage() {
     }
     if (!formData.message.trim()) return;
     setEmailError('');
-    
     // Construct mailto link as direct communication fallback
     const subjectLine = encodeURIComponent(`[LearnMLAcademy] ${formData.subject}: from ${formData.name || 'Learner'}`);
     const bodyContent = encodeURIComponent(

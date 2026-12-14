@@ -25,7 +25,6 @@ import {
   Workflow,
   Zap,
 } from 'lucide-react';
-import { WebsiteSchema } from '../components/SchemaMarkup';
 import { InterviewHandbookShowcase } from '../components/InterviewHandbookShowcase';
 import { LessonSearch } from '../components/search/LessonSearch';
 import { curriculum } from '../data/curriculum';
@@ -359,32 +358,6 @@ export function HomePage() {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
-  useEffect(() => {
-    const title = 'ML Academy — Learn Machine Learning from Zero to Expert';
-    const description =
-      'Free machine learning tutorials covering Machine Learning, Deep Learning, Generative AI, LLMs, RAG and Agentic AI with worked examples and quizzes.';
-
-    document.title = title;
-
-    const setMeta = (selector: string, attribute: string, value: string) => {
-      const element = document.querySelector(selector);
-      if (element) element.setAttribute(attribute, value);
-    };
-
-    setMeta('meta[name="description"]', 'content', description);
-    setMeta('meta[property="og:title"]', 'content', title);
-    setMeta('meta[property="og:description"]', 'content', description);
-    setMeta('meta[name="twitter:title"]', 'content', title);
-    setMeta('meta[name="twitter:description"]', 'content', description);
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://www.learnmlacademy.com/');
-  }, []);
 
   // Filter project handbooks for the showcase
   const filteredProjects = projectPortfolio.filter(project => {
@@ -488,7 +461,6 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-cyan-500/20 selection:text-cyan-900">
-      <WebsiteSchema />
 
       {/* ========================================================================= */}
       {/* 1. HERO SECTION: ULTRA-PREMIUM ARCHITECTURAL COMMAND CENTER */}
@@ -507,7 +479,6 @@ export function HomePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            
             {/* Left Column: Headline, Search, Popular Searches, Primary CTAs */}
             <div className="lg:col-span-7">
               {/* Unboxed clean metadata kicker */}
@@ -731,7 +702,6 @@ export function HomePage() {
       <section className="border-b border-slate-200/90 bg-white py-6 shadow-xs">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-5 items-center">
-            
             <div className="flex items-center gap-3.5">
               <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600">
                 <BookOpen className="h-5 w-5" aria-hidden="true" />
@@ -1124,7 +1094,6 @@ export function HomePage() {
       {/* ========================================================================= */}
       <section id="project-showcase" className="order-2 border-b border-slate-200/90 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
           {/* Section Header with Category Tabs */}
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -1539,7 +1508,6 @@ export function HomePage() {
       {/* ========================================================================= */}
       <section className="border-b border-slate-200/90 bg-slate-50/60 py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          
           {/* Left Column: Interview questions links */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7 shadow-xs">
             <div className="flex items-start gap-4">
@@ -1580,7 +1548,7 @@ export function HomePage() {
           </div>
 
           {/* Right Column: 10 Free Interview Handbooks (PDFs) */}
-          <div className="flex flex-col justify-between rounded-2xl border border-indigo-900/60 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 p-6 sm:p-8 text-white shadow-xl lg:col-span-5">
+          <div id={showHandbooks ? undefined : "free-interview-handbooks"} className="flex flex-col justify-between rounded-2xl border border-indigo-900/60 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 p-6 sm:p-8 text-white shadow-xl lg:col-span-5">
             <div>
               <div className="flex items-center justify-between">
                 <div className="grid h-11 w-11 place-items-center rounded-xl bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20">
