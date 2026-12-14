@@ -531,34 +531,6 @@ export function HomePage() {
                 New to AI? Start with the first lesson and follow the curriculum at your own pace. Learn with clear explanations, worked calculations, Python examples and practical projects.
               </p>
 
-              {/* High-visibility unified search field with keyboard shortcut indicator */}
-              <div className="mt-6 max-w-2xl">
-                <div className="relative rounded-2xl bg-white p-1 shadow-lg ring-1 ring-violet-200 focus-within:ring-2 focus-within:ring-violet-600 transition-all">
-                  <LessonSearch
-                    placeholder="Search tutorials & project handbooks — e.g. RAG, Linear Regression, Titanic..."
-                    className="w-full"
-                    inputClassName="h-13 w-full rounded-xl border border-transparent bg-white pl-11 pr-14 text-sm font-medium text-slate-900 placeholder:text-slate-600 focus:outline-none"
-                  />
-                  <div className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-mono font-medium text-slate-600">
-                    <span>/</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Popular Searches */}
-              <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-xs font-semibold text-slate-600">Explore topics:</span>
-                {popularTopics.map(topic => (
-                  <Link
-                    key={topic.route}
-                    to={topic.route}
-                    className="rounded-lg border border-violet-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition duration-150 hover:border-violet-500 hover:bg-violet-50 hover:text-violet-800"
-                  >
-                    {topic.label}
-                  </Link>
-                ))}
-              </div>
-
               {/* Primary Call to Action buttons */}
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
@@ -598,27 +570,55 @@ export function HomePage() {
                   <ArrowRight className="h-3.5 w-3.5 text-violet-700" aria-hidden="true" />
                 </a>
               </div>
+              {/* High-visibility unified search field with keyboard shortcut indicator */}
+              <div className="mt-6 max-w-2xl">
+                <div className="relative rounded-2xl bg-white p-1 shadow-lg ring-1 ring-violet-200 focus-within:ring-2 focus-within:ring-violet-600 transition-all">
+                  <LessonSearch
+                    placeholder="Search tutorials & project handbooks — e.g. RAG, Linear Regression, Titanic..."
+                    className="w-full"
+                    inputClassName="h-13 w-full rounded-xl border border-transparent bg-white pl-11 pr-14 text-sm font-medium text-slate-900 placeholder:text-slate-600 focus:outline-none"
+                  />
+                  <div className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-mono font-medium text-slate-600">
+                    <span>/</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Popular Searches */}
+              <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-xs font-semibold text-slate-600">Explore topics:</span>
+                {popularTopics.map(topic => (
+                  <Link
+                    key={topic.route}
+                    to={topic.route}
+                    className="rounded-lg border border-violet-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition duration-150 hover:border-violet-500 hover:bg-violet-50 hover:text-violet-800"
+                  >
+                    {topic.label}
+                  </Link>
+                ))}
+              </div>
+
             </div>
 
             {/* Right Column: Distinctive Educational Product Illustration (AI Journey Map) */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl border border-slate-700/80 bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-slate-950/95 p-5 shadow-2xl backdrop-blur-xl">
+              <div className="relative rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-100 via-white to-sky-100 p-5 shadow-2xl backdrop-blur-xl">
                 {/* Header of the Journey visual */}
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                <div className="flex items-center justify-between border-b border-violet-200 pb-3.5">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400" aria-hidden="true" />
-                      <h2 className="text-xs font-black uppercase tracking-wider text-white">
+                      <h2 className="text-xs font-black uppercase tracking-wider text-slate-900">
                         Modern AI Learning Roadmap
                       </h2>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-slate-400">
+                    <p className="mt-0.5 text-[11px] text-slate-600">
                       Step-by-step conceptual progression from zero to production
                     </p>
                   </div>
                   <Link
                     to="/curriculum"
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-800/60 px-2 py-1 text-[11px] font-bold text-cyan-400 hover:border-cyan-400/60 hover:text-cyan-300"
+                    className="inline-flex items-center gap-1 rounded-lg border border-violet-200 bg-white px-2 py-1 text-[11px] font-bold text-violet-700 hover:border-cyan-400/60 hover:text-violet-800"
                   >
                     Roadmap
                     <ChevronRight className="h-3 w-3" aria-hidden="true" />
@@ -641,8 +641,8 @@ export function HomePage() {
                         onMouseEnter={() => setActiveStageIndex(idx)}
                         className={`group relative flex items-center justify-between rounded-xl border p-2.5 transition duration-150 ${
                           isActive
-                            ? 'border-cyan-400/70 bg-slate-800/90 shadow-md ring-1 ring-cyan-400/20'
-                            : 'border-slate-800/90 bg-slate-900/50 hover:border-slate-700 hover:bg-slate-800/50'
+                            ? 'border-cyan-400/70 bg-violet-100 shadow-md ring-1 ring-cyan-400/20'
+                            : 'border-violet-200/90 bg-white hover:border-slate-700 hover:bg-violet-50'
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -653,22 +653,22 @@ export function HomePage() {
 
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-[11px] font-bold text-slate-400">{stage.num}</span>
-                              <h3 className="truncate text-xs font-black text-white group-hover:text-cyan-300 transition-colors">
+                              <span className="font-mono text-[11px] font-bold text-slate-600">{stage.num}</span>
+                              <h3 className="truncate text-xs font-black text-slate-900 group-hover:text-violet-800 transition-colors">
                                 {stage.title}
                               </h3>
                             </div>
-                            <p className="truncate text-[11px] text-slate-400">
+                            <p className="truncate text-[11px] text-slate-600">
                               {stage.sub}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0 pl-2">
-                          <span className="font-mono text-[10px] font-bold text-slate-400">
+                          <span className="font-mono text-[10px] font-bold text-slate-600">
                             {lessonCountFor(stage.categoryIds)} lessons
                           </span>
-                          <ArrowRight className="h-3.5 w-3.5 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-cyan-400" aria-hidden="true" />
+                          <ArrowRight className="h-3.5 w-3.5 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-violet-700" aria-hidden="true" />
                         </div>
                       </Link>
                     );
@@ -676,31 +676,31 @@ export function HomePage() {
                 </div>
 
                 {/* Integrated Interview Handbooks callout at the base of visual */}
-                <div className="mt-4 pt-3.5 border-t border-slate-800">
+                <div className="mt-4 pt-3.5 border-t border-violet-200">
                   <a
                     href="#free-interview-handbooks"
                     onClick={openHandbooks}
                     aria-expanded={showHandbooks}
                     aria-controls="free-interview-handbooks"
-                    className="group flex items-center justify-between rounded-xl border border-violet-500/40 bg-gradient-to-r from-violet-950/70 via-indigo-950/60 to-slate-900/90 p-3 transition duration-150 hover:border-cyan-400/60 hover:bg-slate-800"
+                    className="group flex items-center justify-between rounded-xl border border-violet-500/40 bg-gradient-to-r from-violet-100 via-white to-sky-100 p-3 transition duration-150 hover:border-cyan-400/60 hover:bg-violet-100"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-400/20 text-amber-300">
+                      <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-400/20 text-amber-800">
                         <Sparkles className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-black text-white">10 Free Interview Handbooks</span>
-                          <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-amber-300">
+                          <span className="text-xs font-black text-slate-900">10 Free Interview Handbooks</span>
+                          <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-amber-800">
                             PDFs
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-300">
+                        <p className="text-[11px] text-slate-700">
                           ML, Deep Learning, GenAI, LLM & RAG, System Design
                         </p>
                       </div>
                     </div>
-                    <div className="inline-flex items-center gap-1 text-[11px] font-black text-cyan-300">
+                    <div className="inline-flex items-center gap-1 text-[11px] font-black text-violet-800">
                       <span>Download</span>
                       <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
                     </div>
@@ -837,7 +837,7 @@ export function HomePage() {
               {curriculum.map((category, index) => {
                 const progress = getCategoryProgress(category.id);
                 return (
-                  <details key={category.id} open={index === 0 ? true : undefined} className="rounded-xl border border-slate-200 bg-slate-50">
+                  <details key={category.id} open={index === 0 && completedCount === 0 ? true : undefined} className="rounded-xl border border-slate-200 bg-slate-50">
                     <summary className="cursor-pointer rounded-xl p-3 text-sm font-bold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700">
                       {category.title} <span className="ml-1 text-xs font-medium text-slate-600">({progress.completed}/{category.subtopics.length} complete)</span>
                     </summary>
