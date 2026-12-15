@@ -238,6 +238,23 @@ def check_discovery(driver: webdriver.Chrome) -> None:
     print("Discovery navigation, canonical, structured data and module focus PASS")
 
 
+def check_deferred_plot(driver: webdriver.Chrome) -> None:
+    """Bring the plot into view after hydration and require a visible chart."""
+    wait = WebDriverWait(driver, 20)
+    wait.until(lambda d: d.execute_script("""
+        const slot = document.querySelector('[data-deferred-chart]');
+        if (!slot || document.activeElement?.id !== 'main-scroll') return false;
+        slot.scrollIntoView({block: 'center'});
+        return true;
+    """))
+    wait.until(lambda d: d.execute_script("""
+        const svg = document.querySelector('[data-deferred-chart] svg.recharts-surface');
+        const box = svg?.getBoundingClientRect();
+        return box && box.width > 0 && box.height > 0 &&
+            box.top < window.innerHeight && box.bottom > 0;
+    """), "Generative AI interactive chart did not render in the viewport")
+
+
 def check_lesson_loading(driver: webdriver.Chrome) -> None:
     """Verify chart loading, quiz isolation and in-app lesson changes."""
     wait = WebDriverWait(driver, 20)
@@ -253,8 +270,7 @@ def check_lesson_loading(driver: webdriver.Chrome) -> None:
         return files.filter(url => url.includes('_virtual_quiz-')).length === 1 &&
           !files.some(url => /\/(chartParts|CartesianChart|agenticTutorialLabs|llmTutorialLabs)-/.test(url))
     """), "Unrelated data or offscreen plots loaded on lesson entry"
-    driver.execute_script("document.querySelector('[data-deferred-chart]').scrollIntoView()")
-    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-deferred-chart] svg.recharts-surface'))
+    check_deferred_plot(driver)
     driver.execute_script("""
         window.lessonTest = true;
         document.querySelector('a[href="/learn/generative-vs-discriminative"]').click()
@@ -296,9 +312,7 @@ def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
     ]
     assert not browser_errors, topic_id + ": JavaScript/hydration errors: " + " | ".join(browser_errors[:3])
     if topic_id == "generative-ai-intro":
-        WebDriverWait(driver, 20).until(
-            lambda d: d.find_elements(By.CSS_SELECTOR, "svg.recharts-surface")
-        )
+        check_deferred_plot(driver)
         assert driver.find_elements(By.CSS_SELECTOR, "svg.recharts-surface"), (
             "Generative AI interactive charts did not render after changing chunk strategy"
         )
