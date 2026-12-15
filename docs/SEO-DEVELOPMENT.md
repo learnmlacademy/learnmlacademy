@@ -4,7 +4,73 @@
 
 [Page audit CSV](seo-page-audit.csv) records the final title, description, H1, H2 and H3 counts, canonical URL, robots directive and change flags for every sitemap entry. The heading tests separately check the rendered H1–H6 hierarchy. The inventory comes from the curriculum, portfolio, blog registry, routes and production HTML.
 
-## What changed
+## 15 December 2026 follow-up
+
+[PR #180](https://github.com/learnmlacademy/learnmlacademy/pull/180) · [Implementation a561ff6](https://github.com/learnmlacademy/learnmlacademy/commit/a561ff62f3c5cbcb74b8797e1366e28571f1cc8a) · [Baseline 3bd5c8f](https://github.com/learnmlacademy/learnmlacademy/commit/3bd5c8f0052b7c26e43c9cfe0e7ee24aaffda6f1)
+
+### Search coverage
+
+The second pass changed 140 descriptions and 137 titles. The three title assertions for feature selection, pretraining and fine-tuning, and agent evaluation remain intact. All 167 lesson descriptions and 164 lesson titles now differ from the original 11ab472 baseline. The [201-page CSV](seo-page-audit.csv) uses the original 11ab472 comparison for its change flags. All 201 titles, descriptions and self-canonical URLs are unique. No lesson URLs, H1–H6 outlines or indexing directives changed in this pass.
+
+Search Console supplied page and query evidence for a subset of lessons in the 4–20 position band. For other lessons, the rendered examples, learning goals, exercises and headings guided the wording. This avoided implying search demand for topics outside the export.
+
+| Observed gap | How the existing page addresses it |
+| --- | --- |
+| Feature selection and extraction appeared together in searches | Explain how selecting inputs differs from creating new features with PCA in the description. Preserve the existing comparison heading. |
+| Searches for moving averages covered both rolling windows and statistical models | Distinguish smoothing with SMA, WMA and EMA from MA(q). The exponential smoothing page names Holt, Holt-Winters and the Python example. |
+| General questions about neural networks and data visualization | Describe the prediction path from inputs to errors and the chart choice for different numbers of variables. |
+| Readers comparing learning methods | Separate batch and online training from the decision between batch and online inference. Distinguish bias and variance from their effects on fit. |
+| Generic lab descriptions repeated activities from unrelated lessons | Name the actual calculation, model decision or practice task, including attention weights, retrieval checks, risk controls and deployment choices. |
+| Project and interview titles did not indicate the task or extent of practice | Describe a specific outcome, such as a six-month retail forecast. Use exercise counts only where the existing lesson lists them. |
+
+No additional landing pages were needed. A query about managed training services does not establish that the academy offers those services. The relevant lesson continues to teach SFT, preference feedback and LoRA. Reassess the feature selection title after enough post-release data accumulates, before changing any title contract.
+
+### Loading and preservation
+
+A lesson previously requested a 399,851-byte JavaScript question bank. Vite now emits 167 independently cached quiz modules of 1,468–4,027 bytes each. The shared quiz interface loads the current module on direct visits and after in-app navigation. The app uses the complete metadata registry without sending a second copy of the legacy descriptions.
+
+Generative AI, LLM and agent tutorial data now load by subject. Fourteen Generative AI charts reserve their existing height and request the plotting code within 600 px of the viewport. Chart headings and explanations remain in the static HTML. The original JS budget caught a 486 KiB combined module during development. Separating the subject datasets brought the largest module to 406 KiB under the unchanged 480 KiB limit.
+
+- Local TypeScript, production build, prerender, sitemap and discovery checks, project checks and quality tests passed. All 201 pages were reachable, with 8,568 internal page links, 17 module anchors, 14 study paths and 60 redirects. Heading checks found no violations.
+- The preservation suite passed 192 exact comparisons, nine source-pinned lesson checks and all 48 test cases. Independent comparisons with the last deployed build found identical article text, quiz text and heading markup on 167/167 lessons.
+- The build now loads each emitted quiz and compares the complete result, including answers and explanations, with the reviewed source. Desktop and mobile Selenium checks exercise the deferred plot, client navigation and answer feedback.
+- At 375 px, Chromium visited all 201 pages after hydration. There were zero title, description or canonical mismatches with the static HTML, zero browser exceptions and zero horizontal overflow.
+- A separate browser test covered all 14 deferred plots at 375 and 1,366 px. In all 28 visits the expected quiz loaded, the plot appeared on scroll, its reserved height held, and submitting an answer produced feedback.
+
+### Mobile Lighthouse comparison
+
+Medians of three local runs per build, using Chromium 156, Lighthouse 13.8.0 and Vite preview. The baseline uses the previous responsive production build. Each row compares the same URL before and after the change. Script sizes are decoded JavaScript bytes requested on entry, before scrolling to the chart. The three other Lighthouse categories scored 100 in every run.
+
+| Lesson | JavaScript bytes | Performance | LCP (ms) | Total blocking time (ms) | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Generative AI introduction | 2,109,055 → 1,117,723 | 82 → 94 | 919 → 985 | 726 → 283 | 0.001 → 0.001 |
+| Deep Learning introduction | 1,183,861 → 799,999 | 91 → 92 | 917 → 912 | 385 → 346 | 0.001 → 0.001 |
+| Neural networks | 1,150,748 → 765,525 | 93 → 89 | 914 → 913 | 336 → 433 | 0 → 0 |
+| RAG | 1,612,144 → 1,081,868 | 93 → 93 | 915 → 913 | 334 → 334 | 0.005 → 0.005 |
+
+Generative AI used 47% less JavaScript on entry. Its median LCP increased by 66 ms while blocking time fell. The initial neural networks comparison showed higher blocking time despite smaller scripts. The largest tasks involved the page and React work. To check repeatability, six additional paired runs alternated build order for this lesson. Across all nine runs per build the performance median was 90 → 91, with overlapping ranges of 85–94 and 86–95. Median blocking time was 413 → 378 ms and LCP was 916 → 914 ms. The 33% script reduction was consistent. There is no clear score change for this page.
+
+### Release verification
+
+The [first CI browser run](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49487793716) reached the deferred plot and grading checks on desktop and mobile, then timed out in a separate lesson check waiting for an offscreen SVG. The [browser test correction](https://github.com/learnmlacademy/learnmlacademy/commit/677c34bb6ddf0e3aeba958ed885d0c80f3180984) scrolls into the chart and requires a visible SVG with positive width and height in both journeys. Both checks passed locally at 390 and 1,440 px. The release awaits CI and public production verification.
+
+### Outstanding measurements
+
+- Search Console was available through 12 December at the time of this check. The initial deployment was on 14 December. Traffic, CTR, positions and indexing effects after either release cannot yet be established. When complete data is available, compare equal 28-day periods, keeping page, query, country and device consistent. Review the four target URL groups above and the feature selection and forecasting comparisons separately.
+- Public PageSpeed returned 429 and the Chrome UX Report service returned 403. GSC Wizard required an active subscription. No paid access was added. Real-user LCP, INP and CLS are unverified. Lab blocking time does not measure field INP.
+- Both HTTP and Chromium checks returned 999 for LinkedIn and 503 for the Amazon India product without an affiliate parameter. The destinations remain unconfirmed. All 87 rendered Amazon recommendations retain their disclosure and sponsored link attribute.
+- Video matching remains deferred at the owner's request. No new videos or video schema were published.
+
+### Files in the follow-up
+
+- Search copy and generated indexes — `src/utils/lessonMetadata.ts`, `public/llms.txt`, `public/llms-full.txt`
+- Quiz loading — `scripts/lesson-quizzes.ts`, `src/lesson-quizzes.d.ts`, `src/components/QuizSection.tsx`, `vite.config.ts`
+- Plots — `src/components/diagrams/DeferredChart.tsx`, `src/components/diagrams/GenAIInteractiveCharts.tsx`, `src/components/diagrams/chartParts.ts`
+- Tests and documentation — `scripts/browser_smoke.py`, `scripts/verify-prerender.mjs`, `docs/seo-page-audit.csv`, `docs/SEO-DEVELOPMENT.md`
+
+## 14 December 2026 initial implementation
+
+### What changed
 
 | Measure | Baseline | Release |
 | --- | ---: | ---: |
@@ -107,13 +173,13 @@ GitHub recorded success for the [production deployment](https://vercel.com/machi
 
 [PR #178](https://github.com/learnmlacademy/learnmlacademy/pull/178) merged as [0f2817e](https://github.com/learnmlacademy/learnmlacademy/commit/0f2817e2a13f6d70f8385758c98e7c6412b1daf1) after all five GitHub workflows, including [browser QA](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49344594168), and the Vercel check passed. The [responsive production release](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/5fc7BgMikqpckTz6azAMPBkP7LLB) was visible at 17:33 UTC. The public production smoke test passed on 201 URLs with 201 unique titles, all 12 project handbooks and all 12 starter ZIPs. Live Chromium checks confirmed zero horizontal overflow in each of the three updated lessons at all six widths. The audit CSV was cross-checked against this second build.
 
-## Outstanding evidence
+## Outstanding evidence on 14 December
 
 The public PageSpeed Insights API returned a quota error (429). Field vitals remain unverified.
 
 YouTube denied playlist access from the build environment. The supplied link yielded no verified video IDs, ownership records or lesson titles. No speculative embeds or VideoObject markup were added. Individual official watch links with titles or a verified playlist export are needed to complete this item.
 
-## Changed files
+## Changed files on 14 December
 
 - `index.html`
 - `package.json`
