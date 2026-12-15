@@ -238,6 +238,33 @@ def check_discovery(driver: webdriver.Chrome) -> None:
     print("Discovery navigation, canonical, structured data and module focus PASS")
 
 
+def check_lesson_shortcuts(driver: webdriver.Chrome) -> None:
+    """A shared shortcut must still focus its section after a full reload."""
+    wait = WebDriverWait(driver, 20)
+    for topic in ("scikit-learn-essentials", "apriori", "interview-preparation-strategy"):
+        path = "/learn/" + topic
+        driver.get(BASE + path)
+        wait.until(lambda d: d.execute_script("return document.activeElement?.id === 'main-scroll'"))
+        links = driver.find_elements(By.CSS_SELECTOR, "a[data-lesson-shortcut]")
+        assert len(links) == 3 and len({link.get_attribute("href") for link in links}) == 3
+        fragment = links[-1].get_attribute("href").split("#")[1]
+
+        def at_section(d):
+            return d.execute_script("""
+                const heading = document.getElementById(arguments[0]);
+                const box = heading?.getBoundingClientRect();
+                return heading?.tagName === 'H2' && heading === document.activeElement &&
+                    location.hash === '#' + heading.id && box.top >= 0 && box.top < innerHeight &&
+                    document.querySelector('link[rel=canonical]').href === arguments[1];
+            """, fragment, "https://www.learnmlacademy.com" + path)
+
+        driver.execute_script("arguments[0].click()", links[-1])
+        wait.until(at_section, topic + " shortcut failed")
+        driver.refresh()
+        wait.until(at_section, topic + " shared section failed on reload")
+    print("Lesson section links, keyboard focus and canonicals PASS")
+
+
 def check_deferred_plot(driver: webdriver.Chrome) -> None:
     """Bring the plot into view after hydration and require a visible chart."""
     wait = WebDriverWait(driver, 20)
@@ -555,6 +582,7 @@ def main() -> None:
                     check_view(driver, project, mobile=mobile)
                 check_beginner_journey(driver, mobile)
                 check_discovery(driver)
+                check_lesson_shortcuts(driver)
                 check_lesson_loading(driver)
                 if mobile:
                     lesson_ids = curriculum_topic_ids()

@@ -27,6 +27,25 @@ type LessonHeaderProps = {
   learningOutcomes?: [string, string, string];
 };
 
+// Use the existing table-of-contents IDs so shared links keep working.
+const shortcuts: Record<string, Array<{ label: string; id: string }>> = {
+  'apriori': [
+    { label: 'Worked example', id: 'lesson-section-5-apriori-step-by-step' },
+    { label: 'Apriori in Python', id: 'lesson-section-6-python-implementation-with-mlxtend' },
+    { label: 'Apriori vs FP-Growth', id: 'lesson-section-7-apriori-vs-fp-growth' },
+  ],
+  'scikit-learn-essentials': [
+    { label: 'First model', id: 'lesson-section-3-1-your-first-complete-ml-workflow' },
+    { label: 'Build a pipeline', id: 'lesson-section-10-8-pipeline-chain-preprocessing-model-together' },
+    { label: 'Run Python examples', id: 'lesson-section-12-run-the-practical-examples-in-python' },
+  ],
+  'interview-preparation-strategy': [
+    { label: 'Skills by role', id: 'lesson-section-2-common-rounds-and-role-emphasis' },
+    { label: 'Practice bank', id: 'lesson-section-6-the-interview-practice-bank' },
+    { label: 'Weekly study plan', id: 'lesson-section-7-a-repeatable-weekly-loop' },
+  ],
+};
+
 const outcomes: Record<string, [string, string, string]> = {
   apriori: ['Count itemsets in a basket of purchases', 'Prune candidates using minimum support', 'Compare Apriori with FP-Growth'],
   'association-rules': ['Read the two sides of a rule', 'Calculate support, confidence and lift', 'Spot a misleading rule with high confidence'],
@@ -82,6 +101,7 @@ export function LessonHeader({
         'Explore the explanations and examples provided',
         'Connect the topic to your next learning step',
       ];
+  const sectionLinks = topicId && shortcuts[topicId];
   const effectiveOutcomes = learningOutcomes ?? outcomes[topicId ?? ""] ?? defaultOutcomes;
 
   const difficultyColors = {
@@ -248,6 +268,16 @@ export function LessonHeader({
             </div>
           ))}
         </div>
+        {sectionLinks && (
+          <nav aria-label="Jump to a lesson section" className="mt-3 flex flex-wrap gap-x-4 border-t border-indigo-100 pt-1">
+            {sectionLinks.map(({ label, id }) => (
+              <a key={id} href={`#${id}`} data-lesson-shortcut=""
+                className="inline-flex min-h-11 items-center rounded text-sm font-semibold text-indigo-800 underline underline-offset-4 hover:text-indigo-950 focus-visible:ring-2 focus-visible:ring-indigo-600">
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
       </div>
     </header>
   );

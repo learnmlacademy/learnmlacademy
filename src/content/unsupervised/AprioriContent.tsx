@@ -178,7 +178,7 @@ export function AprioriContent() {
       <hr className="border-slate-200 mt-8 mb-8" />
 
       <div id="step-by-step">
-        <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
+        <h2 id="lesson-section-5-apriori-step-by-step" tabIndex={-1} className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <RefreshCw className="mr-3 text-indigo-600" /> Apriori Step by Step
         </h2>
 
@@ -266,7 +266,7 @@ FREQUENT ITEMSETS
       <hr className="border-slate-200 mt-8 mb-8" />
 
       <div id="applications-and-code">
-        <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
+        <h2 id="lesson-section-6-python-implementation-with-mlxtend" tabIndex={-1} className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <Code className="mr-3 text-indigo-600" /> Python Implementation with mlxtend
         </h2>
 
@@ -370,7 +370,7 @@ print(
       <hr className="border-slate-200 mt-8 mb-8" />
 
       <div id="comparisons-summary">
-        <h2 className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
+        <h2 id="lesson-section-7-apriori-vs-fp-growth" tabIndex={-1} className="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
           <Target className="mr-3 text-indigo-600" /> Apriori vs FP-Growth
         </h2>
 

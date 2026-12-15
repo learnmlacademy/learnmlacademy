@@ -422,6 +422,11 @@ export function LessonShell({
     const root = contentRootRef.current;
     if (!root) return;
 
+    // Headings may appear after the browser has tried to follow a shared
+    // fragment. Restore it once, after the route and its lazy lesson mount.
+    const fragment = window.location.hash.slice(1);
+    let restoredHeading: HTMLElement | undefined;
+    let frame = 0;
     let lastSignature = '';
     const collectHeadings = () => {
       const headings = Array.from(
@@ -440,6 +445,20 @@ export function LessonShell({
         })
         .filter((item) => item.label);
 
+      if (fragment && window.location.hash.slice(1) === fragment) {
+        const target = visibleHeadings.find(heading => heading.id === fragment);
+        if (target && target !== restoredHeading) {
+          restoredHeading = target;
+          window.cancelAnimationFrame(frame);
+          frame = window.requestAnimationFrame(() => {
+            if (!target.isConnected || window.location.hash.slice(1) !== fragment) return;
+            target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+            target.scrollIntoView({ block: 'start' });
+          });
+        }
+      }
+
       const signature = items.map((item) => `${item.id}:${item.label}`).join('|');
       if (signature !== lastSignature) {
         lastSignature = signature;
@@ -453,6 +472,7 @@ export function LessonShell({
     const stopObserving = window.setTimeout(() => observer.disconnect(), 3000);
 
     return () => {
+      window.cancelAnimationFrame(frame);
       window.clearTimeout(stopObserving);
       observer.disconnect();
     };
