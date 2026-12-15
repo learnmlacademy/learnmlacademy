@@ -4,7 +4,51 @@
 
 [Page audit CSV](seo-page-audit.csv) records the final title, description, H1, H2 and H3 counts, canonical URL, robots directive and change flags for every sitemap entry. The heading tests separately check the rendered H1–H6 hierarchy. The inventory comes from the curriculum, portfolio, blog registry, routes and production HTML.
 
-## 15 December 2026 follow-up
+## 15 December 2026 search follow-up
+
+[PR #182](https://github.com/learnmlacademy/learnmlacademy/pull/182) · [Section navigation 7a52506](https://github.com/learnmlacademy/learnmlacademy/commit/7a52506240662dedc23c6c775044cc4ef3c70f1e) · [Scroll timing d7d23a0](https://github.com/learnmlacademy/learnmlacademy/commit/d7d23a0b77e07e78f473c04d8521022513813071) · [Progress restoration 5145102](https://github.com/learnmlacademy/learnmlacademy/commit/51451025a1c5c5992b401900812a146171fd7aa2)
+
+### Search evidence
+
+Windsor.ai returned finalized Google Search Console data through 13 December. The fresh-data option also returned provisional results for 14 December and part of 15 December. The initial releases on these dates leave no complete finalized day for measuring a ranking change. No gains are attributed to the releases.
+
+Comparing the two preceding complete weeks, 30 November–6 December and 7–13 December, impressions increased and average position improved while clicks and CTR declined. The query mix changed substantially. Scikit-learn tutorials, the Apriori algorithm and improving ML skills were visible in the 4–20 position band with no recorded clicks on their respective lessons during the latest complete week. Recent traffic counts and raw query exports stay private.
+
+The three lessons already covered the requested tasks. Their section links lost their position when opened directly. With a 375 px viewport the first scikit-learn workflow began about 4,457 px below the top and runnable examples began about 20,654 px down. The revised headers keep the original goals and add nine links to the existing lesson sections. The links use stable heading IDs in the static HTML, and the lesson restores focus after a direct visit. Titles, descriptions, canonicals and lesson text remain unchanged.
+
+### Page stability and tests
+
+A Lighthouse sample on the interview strategy page exposed an intermittent footer shift. On a cold load, restoring saved progress could replace the prerendered article with a loading screen. React now treats progress restoration as a transition so it can keep the article visible. A new browser check confirms that a returning learner sees saved completion without the page loading screen.
+
+| Measurement | Before | After |
+| --- | ---: | ---: |
+| Valid internal fragment targets | 465 | 474 |
+| Visits showing the footer briefly at the top of the lesson | 8 of 9 | 0 of 9 |
+| Median layout shift in the same local stress test | 0.603 | 0.016 |
+
+The stress test used Chromium at 412 × 820 px with cache disabled and 4× CPU slowdown. It measured three visits to each lesson immediately before and after the progress change. The browser recorded layout shifts without recent input during the initial 2.6 seconds after load. Field Core Web Vitals remain unverified.
+
+Local mobile Lighthouse 13.8.0 on the final build scored 86 for scikit-learn, 92 for Apriori and 94 for interview preparation. CLS was 0, 0.010 and 0.010 respectively. All three scored 100 for accessibility, best practices and SEO. These are individual lab runs.
+
+TypeScript, production build, discovery, prerender and preservation passed with the existing 192 exact comparisons, nine approved lesson checks and 48 preservation cases. Selenium verified navigation, saved progress, plots and quiz feedback at 390 and 1,440 px. The shared section tests check both heading focus and the fragment-free canonical. An intermittent Apriori scroll issue appeared after the progress change. Restoring the section after the table of contents mounted kept the Python heading in view on 10 consecutive mobile reloads.
+
+### Verification on main
+
+[PR #182](https://github.com/learnmlacademy/learnmlacademy/pull/182) merged as [3b8b483](https://github.com/learnmlacademy/learnmlacademy/commit/3b8b48313efc2be669b5cee693333c248d251503) after the Vercel preview and all six workflows passed, including [browser QA](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49585659244), [content preservation](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49585659245) and [Lighthouse](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49585659412). The local 375 px browser sweep of 201 canonical pages found no title, description or canonical mismatch, no horizontal overflow and no browser exception.
+
+The [production deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/bwMxMRMc4ayqTQP3jUafdDadyWrn) was checked starting at 16:29 UTC on 15 December. All nine shortcuts and their unique H2 targets matched the release HTML. Live Chromium followed each link with the keyboard and reloaded it at 375 and 1,366 px. All 36 checks passed for URL fragment, canonical, focus, visibility and overflow.
+
+### Measurement plan
+
+Compare 16–22 December with 7–13 December once the full week is finalized. For a longer view compare 16 December–12 January with 16 November–13 December. Exclude both rollout days. Track the same landing page and query together, with separate device and country checks. Compare CTR, clicks and average position alongside impressions to distinguish a change in exposure from a change in response. Search Console does not measure section clicks.
+
+### Changed files
+
+- Lesson navigation and focus — `src/components/lesson/LessonHeader.tsx`, `src/components/lesson/LessonShell.tsx`, `src/components/layout/AppLayout.tsx`
+- Heading destinations — `src/content/python/ScikitLearnContent.tsx`, `src/content/unsupervised/AprioriContent.tsx`, `src/content/interview/CareerInterviewContent.tsx`, `src/content/interview/careerInterviewLessonData.ts`
+- Progress, verification and report — `src/context/ProgressContext.tsx`, `scripts/browser_smoke.py`, `docs/SEO-DEVELOPMENT.md`
+
+## 15 December 2026 lesson metadata and performance
 
 [PR #180](https://github.com/learnmlacademy/learnmlacademy/pull/180) · [Implementation a561ff6](https://github.com/learnmlacademy/learnmlacademy/commit/a561ff62f3c5cbcb74b8797e1366e28571f1cc8a) · [Baseline 3bd5c8f](https://github.com/learnmlacademy/learnmlacademy/commit/3bd5c8f0052b7c26e43c9cfe0e7ee24aaffda6f1)
 
@@ -69,7 +113,7 @@ Vercel reported a successful [production deployment](https://vercel.com/machinel
 
 ### Outstanding measurements
 
-- Search Console was available through 12 December at the time of this check. The initial deployment was on 14 December. Traffic, CTR, positions and indexing effects after either release cannot yet be established. When complete data is available, compare equal 28-day periods, keeping page, query, country and device consistent. Review the four target URL groups above and the feature selection and forecasting comparisons separately.
+- Search Console was available through 12 December at the time of the morning check. The later search follow-up above covers the newly finalized day. The initial deployment was on 14 December. Traffic, CTR, positions and indexing effects after either release cannot yet be established. When complete data is available, compare equal 28-day periods, keeping page, query, country and device consistent. Review the four target URL groups above and the feature selection and forecasting comparisons separately.
 - Public PageSpeed returned 429 and the Chrome UX Report service returned 403. GSC Wizard required an active subscription. No paid access was added. Real-user LCP, INP and CLS are unverified. Lab blocking time does not measure field INP.
 - Both HTTP and Chromium checks returned 999 for LinkedIn and 503 for the Amazon India product without an affiliate parameter. The destinations remain unconfirmed. All 87 rendered Amazon recommendations retain their disclosure and sponsored link attribute.
 - Video matching remains deferred at the owner's request. No new videos or video schema were published.
