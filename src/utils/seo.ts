@@ -5,6 +5,12 @@ import { getTopicDateModified } from './seoData';
 
 const BASE_URL = 'https://www.learnmlacademy.com';
 
+export const founder = {
+  '@type': 'Person',
+  name: 'Prateek Sharan',
+  url: BASE_URL + '/about',
+};
+
 export const getCanonicalUrl = (topicId?: string): string => {
   if (topicId) return `${BASE_URL}/learn/${topicId}`;
   return BASE_URL;
@@ -60,6 +66,7 @@ export const getLearningResourceSchema = (
       },
       "publisher": {
         "@type": "Organization",
+        founder,
         "name": "LearnMLAcademy",
         "url": BASE_URL,
         "logo": {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export function BlogContent_what_is_rag() {
   return (
@@ -8,6 +9,12 @@ export function BlogContent_what_is_rag() {
       <p className="text-xl text-slate-600 leading-relaxed">
         Large Language Models like GPT-4 and Claude are remarkable — but they have a fundamental limitation: everything they know was frozen at training time. Ask them about last week's news, your company's internal documents, or a product released yesterday and they either hallucinate an answer or admit they don't know. Retrieval-Augmented Generation (RAG) solves this by giving an LLM the ability to look things up before it answers — combining the reasoning power of a language model with the accuracy of a live knowledge base.
       </p>
+
+      <aside className="rounded-xl border border-indigo-200 bg-indigo-50 p-5 text-slate-800">
+        New to retrieval? Start with the <Link to="/learn/rag" className="font-semibold text-indigo-800 underline">RAG lesson</Link>.
+        Here you can <a href="#rag-python" className="font-semibold text-indigo-800 underline">run a Python example</a> and diagnose why
+        a relevant passage sometimes leads to the wrong answer.
+      </aside>
 
       {/* What is RAG */}
       <section className="space-y-4">
@@ -132,9 +139,9 @@ export function BlogContent_what_is_rag() {
 
       {/* Python Implementation */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900">Python Implementation — RAG from Scratch</h2>
+        <h2 id="rag-python" tabIndex={-1} className="text-2xl font-bold text-slate-900">Python Implementation — RAG from Scratch</h2>
         <p className="text-slate-700 leading-relaxed">
-          Let's build a working RAG pipeline step by step using LangChain, FAISS, and OpenAI. We'll build a system that answers questions about a custom document.
+          Build a question-answering pipeline using LangChain and FAISS. Run the retrieval steps locally, inspect the evidence and optionally connect an OpenAI chat model for generation. The fictional refund policy and course catalog below are sample data for this exercise.
         </p>
 
         <div className="space-y-4">
@@ -146,214 +153,160 @@ export function BlogContent_what_is_rag() {
               <span className="w-3 h-3 rounded-full bg-green-500" />
               <span className="text-slate-400 text-xs font-mono ml-2">terminal</span>
             </div>
-            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`pip install langchain langchain-openai faiss-cpu tiktoken openai`}</pre>
+            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`python -m pip install langchain-text-splitters==1.2.0 langchain-core==1.9.5 faiss-cpu==1.16.1 numpy==2.5.5`}</pre>
           </div>
 
+          <p>Use a clean Python 3.12 environment. Run the command above in a terminal, then paste steps 2–4 into consecutive cells of one notebook. The cells share variables. All printed output below comes from the local retrieval run.</p>
           <h3 className="text-lg font-bold text-slate-800">Step 2 — Prepare and chunk documents</h3>
           <div className="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
             <div className="bg-slate-800 px-4 py-2 flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-red-500" />
               <span className="w-3 h-3 rounded-full bg-yellow-500" />
               <span className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="text-slate-400 text-xs font-mono ml-2">step2_chunking.py</span>
+              <span className="text-slate-400 text-xs font-mono ml-2">step2 chunking</span>
             </div>
-            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`from langchain.text_splitter import RecursiveCharacterTextSplitter
+            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# Your source documents — could be PDFs, web pages, database exports
+# Fictional teaching data. One metadata label per source.
 documents = [
-    """
-    ML Academy Refund Policy:
-    All premium courses are eligible for a full refund within 30 days of purchase.
-    To request a refund, email support@mlacademy.com with your order ID.
-    Refunds are processed within 5-7 business days.
-    After 30 days, only partial refunds of 50% are available up to 60 days.
-    After 60 days, no refunds are issued.
-    """,
-    """
-    ML Academy Course Catalogue:
-    We offer courses in Machine Learning, Deep Learning, NLP, and MLOps.
-    The Machine Learning Fundamentals course runs for 12 weeks.
-    The Deep Learning Specialisation runs for 16 weeks.
-    All courses include live mentoring sessions every Saturday at 10 AM IST.
-    Certificate of completion is issued within 7 days of finishing the course.
-    """,
+    "Full refunds within 30 days of purchase. Email help@example.org "
+    "with an order ID. Refunds take 5–7 business days.\\n"
+    "After 30 days, only a 50% refund is available through day 60. "
+    "After 60 days there are no refunds.",
+    "Courses cover ML, deep learning, NLP and MLOps. Machine Learning "
+    "Fundamentals runs for 12 weeks. Deep Learning runs for 16 weeks.\\n"
+    "Live mentoring sessions take place every Saturday at 10 AM IST. "
+    "Certificates are issued within 7 days of completion.",
 ]
-
-# Split documents into chunks
-splitter = RecursiveCharacterTextSplitter(
-    chunk_size=200,      # characters per chunk
-    chunk_overlap=40,    # overlap between consecutive chunks to preserve context
+splitter = RecursiveCharacterTextSplitter(chunk_size=140, chunk_overlap=20)
+chunks = splitter.create_documents(
+    documents, metadatas=[{"source": "policy"}, {"source": "courses"}]
 )
-
-chunks = splitter.create_documents(documents)
-
-print(f"Total chunks created: {len(chunks)}")
 for i, chunk in enumerate(chunks):
-    print(f"\\nChunk {i+1} ({len(chunk.page_content)} chars):")
-    print(chunk.page_content[:100], "...")`}</pre>
+    print(i, chunk.metadata["source"], chunk.page_content)`}</pre>
             <div className="bg-slate-950 border-t border-slate-700 px-4 py-3">
               <p className="text-emerald-400 font-mono text-xs uppercase tracking-wider mb-1">Output</p>
-              <pre className="text-emerald-400 font-mono text-xs">{`Total chunks created: 6
-
-Chunk 1 (198 chars):
-ML Academy Refund Policy:
-All premium courses are eligible for a full refund within 30 days of purchase.
-To request a refund, email support@mlacademy.com ...
-
-Chunk 2 (156 chars):
-To request a refund, email support@mlacademy.com with your order ID.
-Refunds are processed within 5-7 business days.
-After 30 days, only partial ...`}</pre>
+              <pre className="text-emerald-400 font-mono text-xs whitespace-pre-wrap break-words">{`0 policy Full refunds within 30 days of purchase. Email help@example.org with an order ID. Refunds take 5–7 business days.
+1 policy After 30 days, only a 50% refund is available through day 60. After 60 days there are no refunds.
+2 courses Courses cover ML, deep learning, NLP and MLOps. Machine Learning Fundamentals runs for 12 weeks. Deep Learning runs for 16 weeks.
+3 courses Live mentoring sessions take place every Saturday at 10 AM IST. Certificates are issued within 7 days of completion.`}</pre>
             </div>
           </div>
 
+          <p>Here the splitter prefers the newline between paragraphs. The overlap setting is a target. It need not repeat any text when the previous paragraph is longer than the overlap budget. Keep the source label on every chunk so you can check the original policy.</p>
           <h3 className="text-lg font-bold text-slate-800">Step 3 — Create embeddings and vector store</h3>
           <div className="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
             <div className="bg-slate-800 px-4 py-2 flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-red-500" />
               <span className="w-3 h-3 rounded-full bg-yellow-500" />
               <span className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="text-slate-400 text-xs font-mono ml-2">step3_vectorstore.py</span>
+              <span className="text-slate-400 text-xs font-mono ml-2">step3 vectorstore</span>
             </div>
-            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`import os
-from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import FAISS
+            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`import re
+import faiss
+import numpy as np
 
-os.environ["OPENAI_API_KEY"] = "your-openai-api-key"
+# These small vectors count words. They do not capture synonyms.
+def tokens(text):
+    return re.findall(r"[a-z0-9]+", text.lower())
 
-# Embedding model converts text to vectors
-embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
+vocabulary = sorted({t for c in chunks for t in tokens(c.page_content)})
 
-# Build FAISS vector store from chunks
-vectorstore = FAISS.from_documents(chunks, embedding_model)
+def vector(text):
+    words = tokens(text)
+    row = np.array([[words.count(t) for t in vocabulary]], dtype="float32")
+    faiss.normalize_L2(row)
+    return row
 
-# Save to disk so you don't rebuild every time
-vectorstore.save_local("my_knowledge_base")
+index = faiss.IndexFlatIP(len(vocabulary))
+index.add(np.vstack([vector(c.page_content) for c in chunks]))
+print("Indexed", index.ntotal, "vectors")
 
-print("Vector store created and saved.")
-print(f"Indexed {vectorstore.index.ntotal} vectors")
+def search(question, k=2):
+    scores, ids = index.search(vector(question), k)
+    return [(int(i), chunks[i]) for i, score in zip(ids[0], scores[0])
+            if i >= 0 and score > 0]
 
-# Test similarity search
-query = "How many days do I have to request a refund?"
-results = vectorstore.similarity_search(query, k=2)
-
-print(f"\\nTop 2 results for: '{query}'")
-for i, doc in enumerate(results):
-    print(f"\\nResult {i+1}:")
-    print(doc.page_content)`}</pre>
+for i, chunk in search("Refund after 30 days"):
+    print(i, chunk.page_content)`}</pre>
             <div className="bg-slate-950 border-t border-slate-700 px-4 py-3">
               <p className="text-emerald-400 font-mono text-xs uppercase tracking-wider mb-1">Output</p>
-              <pre className="text-emerald-400 font-mono text-xs">{`Vector store created and saved.
-Indexed 6 vectors
-
-Top 2 results for: 'How many days do I have to request a refund?'
-
-Result 1:
-ML Academy Refund Policy:
-All premium courses are eligible for a full refund within 30 days of purchase.
-To request a refund, email support@mlacademy.com with your order ID.
-
-Result 2:
-Refunds are processed within 5-7 business days.
-After 30 days, only partial refunds of 50% are available up to 60 days.
-After 60 days, no refunds are issued.`}</pre>
+              <pre className="text-emerald-400 font-mono text-xs whitespace-pre-wrap break-words">{`Indexed 4 vectors
+1 After 30 days, only a 50% refund is available through day 60. After 60 days there are no refunds.
+0 Full refunds within 30 days of purchase. Email help@example.org with an order ID. Refunds take 5–7 business days.`}</pre>
             </div>
           </div>
 
+          <p>Each vector has one coordinate per vocabulary word. After normalization the inner product is cosine similarity. FAISS looks for the highest scores. The query about day 30 retrieves both sides of the cutoff. Read both chunks before answering, since the second rule starts after day 30.</p>
+          <p>For a larger collection, persist the index with <code>faiss.write_index</code> alongside the vocabulary, ordered chunks and source metadata. Reload only trusted files with <code>faiss.read_index</code>. If you switch to a semantic embedding model, re-encode every chunk and use the same model for queries. Mixing embedding spaces invalidates the scores.</p>
           <h3 className="text-lg font-bold text-slate-800">Step 4 — Build the full RAG chain</h3>
+          <p>The default path shows exactly what the retriever found. For optional generation, install <code>langchain-openai</code>, set <code>OPENAI_API_KEY</code> outside the notebook and enable the final three lines. This sends retrieved text to the provider and may incur charges. Use only the fictional data. Treat model output as a draft and check each claim against its cited chunk.</p>
           <div className="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
             <div className="bg-slate-800 px-4 py-2 flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-red-500" />
               <span className="w-3 h-3 rounded-full bg-yellow-500" />
               <span className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="text-slate-400 text-xs font-mono ml-2">step4_rag_chain.py</span>
+              <span className="text-slate-400 text-xs font-mono ml-2">step4 rag chain</span>
             </div>
-            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`from langchain_openai import ChatOpenAI
-from langchain.chains import RetrievalQA
-from langchain.prompts import PromptTemplate
-from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings
+            <pre className="bg-slate-900 p-4 text-sm font-mono text-slate-200 overflow-x-auto">{`from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
 
-# Load vector store from disk
-embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
-vectorstore = FAISS.load_local(
-    "my_knowledge_base",
-    embedding_model,
-    allow_dangerous_deserialization=True
-)
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "Use only the supplied evidence. Cite its source ID. "
+               "If it cannot answer the question, say 'Insufficient evidence'."),
+    ("human", "Evidence:\\n{context}\\nQuestion: {question}"),
+])
 
-# Create retriever — fetches top 3 most relevant chunks per query
-retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
+def answer(question, model=None):
+    hits = search(question)
+    if not hits:
+        return "Insufficient evidence"
+    context = "\\n".join(
+        f"[{doc.metadata['source']}:{i}] {doc.page_content}" for i, doc in hits
+    )
+    if model is None:
+        return context  # Inspect evidence locally, without a model call.
+    chain = prompt | model | StrOutputParser()
+    return chain.invoke({"context": context, "question": question})
 
-# Prompt template — instructs the LLM to answer only from context
-prompt_template = """You are a helpful assistant. Answer the user's question
-using ONLY the information provided in the context below.
-If the answer is not in the context, say "I don't have that information."
-
-Context:
-{context}
-
-Question: {question}
-
-Answer:"""
-
-prompt = PromptTemplate(
-    template=prompt_template,
-    input_variables=["context", "question"]
-)
-
-# LLM
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-
-# Full RAG chain
-rag_chain = RetrievalQA.from_chain_type(
-    llm=llm,
-    chain_type="stuff",          # stuff = concatenate all retrieved chunks into one prompt
-    retriever=retriever,
-    chain_type_kwargs={"prompt": prompt},
-    return_source_documents=True
-)
-
-# Ask questions
 questions = [
     "What is the refund policy after 30 days?",
     "How long does the Deep Learning course run?",
     "What time are the mentoring sessions?",
     "Do you offer refunds after 90 days?",
+    "Parking permits?",
 ]
-
 for q in questions:
-    result = rag_chain.invoke({"query": q})
-    print(f"Q: {q}")
-    print(f"A: {result['result']}")
-    print(f"Sources used: {len(result['source_documents'])} chunks")
-    print("-" * 60)`}</pre>
+    print(q, answer(q), sep="\\n")
+
+# Optional generation with an already configured API account.
+# from langchain_openai import ChatOpenAI
+# model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+# print(answer(questions[0], model))`}</pre>
             <div className="bg-slate-950 border-t border-slate-700 px-4 py-3">
               <p className="text-emerald-400 font-mono text-xs uppercase tracking-wider mb-1">Output</p>
-              <pre className="text-emerald-400 font-mono text-xs">{`Q: What is the refund policy after 30 days?
-A: After 30 days, only a partial refund of 50% is available up to 60 days.
-   After 60 days, no refunds are issued.
-Sources used: 3 chunks
-------------------------------------------------------------
-Q: How long does the Deep Learning course run?
-A: The Deep Learning Specialisation runs for 16 weeks.
-Sources used: 3 chunks
-------------------------------------------------------------
-Q: What time are the mentoring sessions?
-A: Live mentoring sessions are held every Saturday at 10 AM IST.
-Sources used: 3 chunks
-------------------------------------------------------------
-Q: Do you offer refunds after 90 days?
-A: I don't have that information.
-Sources used: 3 chunks
-------------------------------------------------------------`}</pre>
+              <pre className="text-emerald-400 font-mono text-xs whitespace-pre-wrap break-words">{`What is the refund policy after 30 days?
+[policy:1] After 30 days, only a 50% refund is available through day 60. After 60 days there are no refunds.
+[policy:0] Full refunds within 30 days of purchase. Email help@example.org with an order ID. Refunds take 5–7 business days.
+How long does the Deep Learning course run?
+[courses:2] Courses cover ML, deep learning, NLP and MLOps. Machine Learning Fundamentals runs for 12 weeks. Deep Learning runs for 16 weeks.
+What time are the mentoring sessions?
+[courses:3] Live mentoring sessions take place every Saturday at 10 AM IST. Certificates are issued within 7 days of completion.
+[policy:1] After 30 days, only a 50% refund is available through day 60. After 60 days there are no refunds.
+Do you offer refunds after 90 days?
+[policy:1] After 30 days, only a 50% refund is available through day 60. After 60 days there are no refunds.
+[policy:0] Full refunds within 30 days of purchase. Email help@example.org with an order ID. Refunds take 5–7 business days.
+Parking permits?
+Insufficient evidence`}</pre>
             </div>
           </div>
         </div>
 
         <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-6">
           <p className="font-semibold text-emerald-900 mb-2">Notice the last answer</p>
-          <p className="text-emerald-800 leading-relaxed">The model correctly says "I don't have that information" for the 90-day refund question — because that scenario isn't in the documents. This is RAG preventing hallucination: when the answer isn't in the retrieved context, the model admits it rather than inventing something.</p>
+          <p className="text-emerald-800 leading-relaxed">The parking question shares no vocabulary with the sources. The program stops before calling a model. Day 90 is different. The policy explicitly rules out refunds after day 60, so the correct answer for day 90 is no. For day 31, the same passage supports a 50% refund.</p>
+          <p className="mt-3 text-emerald-800">Now inspect the mentoring question. The second result is a refund rule because a common word matched. Even a positive score can be irrelevant. Try requesting only one result, then revisit the day-30 question. Which evidence did you lose?</p>
+          <p className="mt-3 text-emerald-800">To debug a wrong answer, first check whether the right source arrived. If it did, inspect what the prompt included and whether the answer follows the evidence. If it did not, try another chunk boundary or retrieval strategy. Compare your results with the <Link to="/learn/advanced-rag" className="underline">chunking and reranking lesson</Link>.</p>
         </div>
       </section>
 

@@ -5,38 +5,7 @@ import { Calendar, Clock, Tag, ArrowLeft, ArrowRight, Download } from 'lucide-re
 import { NewsletterSignup } from '../components/NewsletterSignup';
 import { CorePrerequisitesCard } from '../components/navigation/CorePrerequisitesCard';
 import { getInterviewHandbookForBlog } from '../data/interviewHandbooks';
-import { TopMLAlgorithmsContent } from '../content/blog/top-ml-algorithms-explained';
-import { MLInterviewPrepContent } from '../content/blog/ml-interview-prep-guide';
-import { DeepLearningInterviewPrepContent } from '../content/blog/deep-learning-interview-prep-guide';
-import { GenerativeAIInterviewPrepContent } from '../content/blog/generative-ai-interview-prep-guide';
-import { LLMRAGInterviewPrepContent } from '../content/blog/llm-rag-interview-prep-guide';
-import { AgenticAIInterviewPrepContent } from '../content/blog/agentic-ai-interview-prep-guide';
-import { AIEngineeringMLOpsInterviewPrepContent } from '../content/blog/ai-engineering-mlops-interview-prep-guide';
-import { BlogContent_overfitting_underfitting_guide } from '../content/blog/overfitting-underfitting-guide';
-import { BlogContent_feature_engineering_tips } from '../content/blog/feature-engineering-tips';
-import { BlogContent_xgboost_vs_random_forest } from '../content/blog/xgboost-vs-random-forest';
-import { BlogContent_what_is_rag } from '../content/blog/what-is-rag';
-
-// ─────────────────────────────────────────────────────────────────────────────
-// BLOG CONTENT MAP
-// When you add a new blog post:
-// 1. Create the content file in src/content/blog/[slug].tsx
-// 2. Import the component above
-// 3. Add it to this map below with the slug as the key
-// ─────────────────────────────────────────────────────────────────────────────
-const contentMap: Record<string, React.ReactNode> = {
-  'top-ml-algorithms-explained': <TopMLAlgorithmsContent />,
-  'ml-interview-prep-guide': <MLInterviewPrepContent />,
-  'deep-learning-interview-prep-guide': <DeepLearningInterviewPrepContent />,
-  'generative-ai-interview-prep-guide': <GenerativeAIInterviewPrepContent />,
-  'llm-rag-interview-prep-guide': <LLMRAGInterviewPrepContent />,
-  'agentic-ai-interview-prep-guide': <AgenticAIInterviewPrepContent />,
-  'ai-engineering-mlops-interview-prep-guide': <AIEngineeringMLOpsInterviewPrepContent />,
-  'overfitting-underfitting-guide': <BlogContent_overfitting_underfitting_guide />,
-  'feature-engineering-tips': <BlogContent_feature_engineering_tips />,
-  'xgboost-vs-random-forest': <BlogContent_xgboost_vs_random_forest />,
-  'what-is-rag': <BlogContent_what_is_rag />,
-};
+import { contentMap } from '../content/blog/registry';
 
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -77,6 +46,7 @@ export function BlogPostPage() {
         <p className="text-lg text-slate-500 leading-relaxed mb-6">{post.excerpt}</p>
         <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 pb-6 border-b border-slate-100">
           <Link to="/about" className="font-semibold text-indigo-700 underline">Published by LearnMLAcademy</Link>
+          <Link to="/about" className="underline underline-offset-2">Founder Prateek Sharan</Link>
           <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4"/>{new Date(post.date).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</span>
           <span className="flex items-center gap-1.5"><Clock className="w-4 h-4"/>{post.readTime} min read</span>
           <div className="flex flex-wrap gap-1.5">
@@ -87,6 +57,7 @@ export function BlogPostPage() {
             ))}
           </div>
         </div>
+        <p className="mt-3 text-sm text-slate-600">Reading time includes code at 200 words per minute. Allow extra time for practice.</p>
       </header>
 
       {/* PDF download banner for interview preparation posts */}

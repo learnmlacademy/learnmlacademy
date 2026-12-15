@@ -1,3 +1,4 @@
+import { InterviewPractice } from './InterviewPractice';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -71,6 +72,20 @@ export function GenerativeAIInterviewPrepContent() {
           </ul>
         </section>
       ))}
+
+      <InterviewPractice
+        title={"Should a design team fine-tune its image model?"}
+        question={"A catalog team wants product images in a consistent style. Some outputs change the label on the package. A designer suggests training a LoRA adapter. How would you decide whether that solves the problem?"}
+        reasoning={[
+          "I would separate style from identity. A background that misses the brand palette can be reviewed by a designer. A generated image that changes the product label misrepresents the item. I would treat label fidelity as a required check before anyone rates style.",
+          "First I would compare the current prompt with a prompt plus a reference image. I would also try keeping the approved package pixels fixed and generating only the background. If the product must stay identical, preserving the original asset directly gives us a much stronger guarantee than relying on the prompt.",
+          "Suppose we test 40 held-out products. A prompt-only system preserves 32 labels and 28 of those images meet the style brief. A masked workflow preserves 40 labels and 34 images meet the brief. The usable rates are 28 ÷ 40 = 70% and 34 ÷ 40 = 85%. I would show the failures alongside these numbers, since one average can hide an entire product category.",
+          "I would consider an adapter only if a repeatable style gap remains and we have rights to suitable training images. I would keep product families separate between training and evaluation, compare the same prompts and seeds across variants and have reviewers score outputs without knowing which system made them."
+        ]}
+        followUp={"Which result could reverse your recommendation?"}
+        answer={"If the masked workflow preserves every label but produces impossible reflections, it may still fail review. Add a lighting and boundary check, estimate the cost of manual corrections and compare accepted images per hour. An adapter is worth testing only against that baseline."}
+        practice={["/learn/finetuning-image-models", "Compare ways to adapt an image model"]}
+      />
 
       <div className="rounded-2xl border border-rose-100 bg-rose-50 p-6">
         <h3 className="text-lg font-bold text-slate-900 mb-2">Revise the Generative AI curriculum</h3>

@@ -30,6 +30,7 @@ for (const { source, destination } of redirects) {
   check(!routes.has(source) && routes.has(destination), 'Redirect masks a page, chains or misses its target ' + source);
 }
 check(new Set(redirects.map(r => r.source)).size === redirects.length, 'Duplicate redirect');
+const readingTimes = JSON.parse(read('src/data/blogReadingMinutes.json'));
 const descriptions = new Set();
 const links = new Map();
 const ids = new Map();
@@ -42,6 +43,24 @@ let moduleCount = 0;
 for (const route of routes) {
   const html = read(outputPathForRoute(route));
   const head = html.split('</head>')[0];
+  check(!/\b(?:Learn )?ML Academy\b/i.test(head), 'Legacy publisher name in metadata ' + route);
+  if (route.startsWith('/blog/')) {
+    const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+    const minutes = readingTimes[route.slice(6)];
+    check(minutes > 0 && html.replaceAll('<!-- -->', '').includes('>' + minutes + ' min read<') && head.includes('"timeRequired":"PT' + minutes + 'M"'),
+      'Inconsistent reading time ' + route);
+    check(article.length > 0 && !article.includes('Article Coming Soon'), 'Missing article ' + route);
+    if (route.endsWith('-interview-prep-guide')) {
+      check(article.includes('One way to answer') && /<details\b[^>]*>\s*<summary/.test(article), 'Missing worked interview exercise ' + route);
+    }
+    if (route === '/blog/what-is-rag') {
+      check(article.includes('langchain_text_splitters') && !/RetrievalQA|langchain\.text_splitter|support@mlacademy\.com/.test(article),
+        'Check RAG imports and example contact details');
+    }
+  }
+  if (route === '/learn/agent-memory') {
+    check(html.split('Only version 2 is current.').length === 2, 'Missing or repeated memory diagram caption');
+  }
   const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
   check(description && !descriptions.has(description), 'Missing or duplicate description ' + route);
   descriptions.add(description);

@@ -1,3 +1,4 @@
+import { InterviewPractice } from './InterviewPractice';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -65,6 +66,20 @@ export function MLInterviewPrepContent() {
           </ul>
         </div>
       ))}
+
+      <InterviewPractice
+        title={"Should we change the fraud alert threshold?"}
+        question={"Out of 1,000 payments, 20 were fraudulent. Model A flagged 50 payments and caught 15 cases. Model B flagged 100 and caught 18. Reviewers can handle 60 alerts a day. Which model would you ship?"}
+        reasoning={[
+          "I would first ask whether these 1,000 payments represent a typical day. I will assume they do and that every flagged payment needs a review. Review capacity is a hard limit, so I need to compare the models at an operating point we can actually use.",
+          "For A, 15 of the 50 alerts were correct. Precision is 15 ÷ 50 = 30%. Recall is 15 ÷ 20 = 75%. We investigate 35 false alarms and miss five cases. For B, precision is 18 ÷ 100 = 18% and recall is 18 ÷ 20 = 90%. It catches three more cases but leaves 40 alerts beyond daily capacity.",
+          "Only A fits the queue at the stated threshold. That is my temporary choice. To compare the models fairly I would rank transactions by each score, take the top 60 per day and count confirmed cases in each set. We cannot infer how many of B’s 18 cases fall in its first 60 alerts from these totals.",
+          "I would choose the threshold on earlier validation days and evaluate it on later days with mature labels. If fraud outcomes are recorded only for reviewed transactions, I would also ask how we obtain an independent sample of missed cases. Otherwise our measured recall may look artificially high."
+        ]}
+        followUp={"What changes if every missed case costs $200 and a review costs $3?"}
+        answer={"With enough capacity, A costs 5 × $200 + 50 × $3 = $1,150 per day. B costs 2 × $200 + 100 × $3 = $700. This assumes a reviewed fraud is fully prevented. Under the original cap we still need the top-60 results before claiming that B saves money."}
+        practice={["/learn/confusion-matrix", "Rebuild both confusion matrices"]}
+      />
 
       <div className="bg-slate-900 rounded-2xl p-8">
         <h3 className="text-white font-bold text-xl mb-4">📥 Free Download</h3>

@@ -1,3 +1,4 @@
+import { InterviewPractice } from './InterviewPractice';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -71,6 +72,20 @@ export function AIEngineeringMLOpsInterviewPrepContent() {
           </ul>
         </section>
       ))}
+
+      <InterviewPractice
+        title={"Would you roll back a model before labels arrive?"}
+        question={"A new classifier receives 10% of requests. Its positive prediction rate jumps from 4% to 12%. True outcomes arrive a week later. What can you decide in the next ten minutes?"}
+        reasoning={[
+          "I would first confirm what the two percentages compare. If the canary receives mostly new users and the old system serves returning users, the populations may explain the gap. I want both models to score the same sample in shadow mode, with only one result affecting the customer.",
+          "Suppose each model scores the same 1,000 requests. The old model flags 40 and the new one flags 120. That is 80 additional reviews per 1,000 requests, or an eight percentage point increase. It is not evidence that accuracy fell. If reviewers can handle only 60 cases, it is enough evidence to halt expansion.",
+          "I would compare missing values, feature ranges, category mappings and timestamps by model version. For one disagreeing request, I would reconstruct its inputs at decision time and compare the online transformation with the training pipeline. A new default value replacing a missing income field could shift scores even if the model weights were unchanged.",
+          "If the review queue is already at risk, I would return traffic to the known working model and its compatible preprocessing version. I would preserve the affected request IDs, version identifiers and aggregate diagnostics according to the retention policy. Once the labels arrive I can compare error rates on the same cohort and check whether the rollback addressed the actual cause."
+        ]}
+        followUp={"What evidence would justify resuming the rollout?"}
+        answer={"Reproduce the incident on a fixed sample, correct the transformation and confirm that the test now passes. Run a small canary again with explicit limits for queue volume, latency and missing inputs. Wait for outcome metrics before declaring the new model more accurate."}
+        practice={["/learn/ml-monitoring-drift", "Distinguish operational drift from model quality"]}
+      />
 
       <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-6">
         <h3 className="text-lg font-bold text-slate-900 mb-2">Continue with MLOps & production interview scenarios</h3>

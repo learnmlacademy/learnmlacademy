@@ -1,3 +1,4 @@
+import { InterviewPractice } from './InterviewPractice';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -71,6 +72,20 @@ export function LLMRAGInterviewPrepContent() {
           </ul>
         </section>
       ))}
+
+      <InterviewPractice
+        title={"Is the retriever or the generator losing answers?"}
+        question={"For 50 questions with known supporting passages, the correct passage appears in the top five results 40 times. The assistant gives 28 correct, supported answers. Your teammate wants to switch language models. What would you test first?"}
+        reasoning={[
+          "I would inspect the evidence at three points. Capture the ranked passages, the exact text sent to the model and the claims in the final answer. A passage can be retrieved and then disappear during deduplication, reranking or prompt truncation.",
+          "At retrieval we have a hit rate of 40 ÷ 50 = 80%. Suppose all 28 supported answers came from those 40 hits. Conditional success after a retrieval hit is 28 ÷ 40 = 70%. Overall success is 28 ÷ 50 = 56%. We have ten misses before generation and twelve more failures after retrieval. Those twelve still include any prompt assembly failures.",
+          "I would rerun the ten misses with the reference passage supplied directly. If that fixes most answers, inspect chunk boundaries, filters and query wording. For the other twelve, compare the final prompt with the reference. When the evidence is present, ask the model to quote the sentence that supports its answer and check whether the citation really entails the claim.",
+          "To compare two systems I would freeze the question set and corpus version, report the questions each system fixed or broke, and add an unanswerable set. A system that guesses when evidence is missing can raise apparent correctness and make the product less trustworthy."
+        ]}
+        followUp={"Would increasing the retrieval depth from five to ten help?"}
+        answer={"Measure how many of the ten misses become hits, then inspect whether those passages survive the prompt budget. If five become hits but four previously correct answers fail because of distractions, the net gain can be small. Compare supported answers, delay and input tokens together."}
+        practice={["/learn/llm-evaluation", "Design an evaluation for an LLM application"]}
+      />
 
       <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-6">
         <h3 className="text-lg font-bold text-slate-900 mb-2">Practise the dedicated LLM & RAG interview questions</h3>

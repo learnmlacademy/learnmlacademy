@@ -1,3 +1,4 @@
+import { InterviewPractice } from './InterviewPractice';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -71,6 +72,20 @@ export function AgenticAIInterviewPrepContent() {
           </ul>
         </section>
       ))}
+
+      <InterviewPractice
+        title={"What should an agent do after a booking timeout?"}
+        question={"A travel assistant asks a reservation service to book one seat. The request times out just after the service might have accepted it. The customer asks the assistant to try again. Describe a safe recovery path."}
+        reasoning={[
+          "I would record the outcome as unknown. A timeout tells us that the caller did not receive a response. It tells us nothing conclusive about whether a seat was reserved. Creating a second booking immediately could charge the customer twice.",
+          "Before the first request I would save the approved itinerary, price ceiling and a unique operation ID. I would send that ID as an idempotency key if the service supports one. The same logical booking keeps the same key across retries. A new itinerary or a changed price needs fresh approval before it becomes another operation.",
+          "For example, suppose operation B17 times out. I would query the provider for B17. If it returns confirmed reservation R42, I save R42 and show the receipt. If it is pending, I wait within a bounded retry budget. If the service guarantees safe replay, I can resubmit the same request with B17 within its documented retention window.",
+          "The agent should explain uncertainty to the customer and stop when it cannot reconcile the outcome. I would test a timeout before the request arrives, one after the booking commits, and a restart before the receipt is saved. Each test checks the provider’s final reservation count and what the user was told."
+        ]}
+        followUp={"What if the provider has neither lookup nor idempotent retries?"}
+        answer={"Stop automated retries and send the operation details to a human who can reconcile the booking. A local lock can prevent two workers from submitting at once, but it cannot tell whether the remote service committed the first request."}
+        practice={["/learn/durable-long-running-agents", "Trace a task across a pause and restart"]}
+      />
 
       <div className="rounded-2xl border border-amber-100 bg-amber-50 p-6">
         <h3 className="text-lg font-bold text-slate-900 mb-2">Practise with the Agentic AI interview lesson</h3>
