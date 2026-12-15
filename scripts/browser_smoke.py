@@ -238,6 +238,52 @@ def check_discovery(driver: webdriver.Chrome) -> None:
     print("Discovery navigation, canonical, structured data and module focus PASS")
 
 
+def check_deferred_plot(driver: webdriver.Chrome) -> None:
+    """Bring the plot into view after hydration and require a visible chart."""
+    wait = WebDriverWait(driver, 20)
+    wait.until(lambda d: d.execute_script("""
+        const slot = document.querySelector('[data-deferred-chart]');
+        if (!slot || document.activeElement?.id !== 'main-scroll') return false;
+        slot.scrollIntoView({block: 'center'});
+        return true;
+    """))
+    wait.until(lambda d: d.execute_script("""
+        const svg = document.querySelector('[data-deferred-chart] svg.recharts-surface');
+        const box = svg?.getBoundingClientRect();
+        return box && box.width > 0 && box.height > 0 &&
+            box.top < window.innerHeight && box.bottom > 0;
+    """), "Generative AI interactive chart did not render in the viewport")
+
+
+def check_lesson_loading(driver: webdriver.Chrome) -> None:
+    """Verify chart loading, quiz isolation and in-app lesson changes."""
+    wait = WebDriverWait(driver, 20)
+    driver.get(BASE + "/learn/generative-ai-intro")
+    wait.until(lambda d: d.execute_script("""
+        return document.querySelector('[data-deferred-chart]') &&
+          document.querySelector('#knowledge-check-generative-ai-intro') &&
+          performance.getEntriesByType('resource').some(entry =>
+          entry.name.includes('_virtual_quiz-generative-ai-intro-'))
+    """))
+    assert driver.execute_script(r"""
+        const files = performance.getEntriesByType('resource').map(entry => entry.name);
+        return files.filter(url => url.includes('_virtual_quiz-')).length === 1 &&
+          !files.some(url => /\/(chartParts|CartesianChart|agenticTutorialLabs|llmTutorialLabs)-/.test(url))
+    """), "Unrelated data or offscreen plots loaded on lesson entry"
+    check_deferred_plot(driver)
+    driver.execute_script("""
+        window.lessonTest = true;
+        document.querySelector('a[href="/learn/generative-vs-discriminative"]').click()
+    """)
+    wait.until(lambda d: d.find_elements(By.ID, "knowledge-check-generative-vs-discriminative"))
+    assert driver.execute_script("return !!window.lessonTest"), "Lesson navigation reloaded the document"
+    driver.execute_script("document.querySelector('[data-knowledge-check] input[type=radio]').click()")
+    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-knowledge-check] button[type=submit]:enabled'))
+    driver.execute_script("document.querySelector('[data-knowledge-check] button[type=submit]').click()")
+    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[id^=quiz-result-generative-vs-discriminative-]'))
+    print("Lesson-specific quizzes, deferred plot and interactive answer feedback PASS")
+
+
 def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
     url = BASE + "/learn/" + topic_id
     driver.get(url)
@@ -266,9 +312,7 @@ def check_lesson(driver: webdriver.Chrome, topic_id: str) -> None:
     ]
     assert not browser_errors, topic_id + ": JavaScript/hydration errors: " + " | ".join(browser_errors[:3])
     if topic_id == "generative-ai-intro":
-        WebDriverWait(driver, 20).until(
-            lambda d: d.find_elements(By.CSS_SELECTOR, "svg.recharts-surface")
-        )
+        check_deferred_plot(driver)
         assert driver.find_elements(By.CSS_SELECTOR, "svg.recharts-surface"), (
             "Generative AI interactive charts did not render after changing chunk strategy"
         )
@@ -511,6 +555,7 @@ def main() -> None:
                     check_view(driver, project, mobile=mobile)
                 check_beginner_journey(driver, mobile)
                 check_discovery(driver)
+                check_lesson_loading(driver)
                 if mobile:
                     lesson_ids = curriculum_topic_ids()
                     for index, topic_id in enumerate(lesson_ids, start=1):

@@ -1,26 +1,5 @@
 import React, { useState } from "react";
-import {
-  ResponsiveContainer,
-  ComposedChart,
-  LineChart,
-  BarChart,
-  AreaChart,
-  ScatterChart,
-  RadarChart,
-  Line,
-  Bar,
-  Area,
-  Scatter,
-  Radar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-} from "recharts";
+import { DeferredChart } from "./DeferredChart";
 import { Sliders, Sparkles, RefreshCw, Layers } from "lucide-react";
 
 // 1. Generative AI Market & Compute Growth
@@ -45,20 +24,24 @@ export function MarketComputeExplosionChart() {
         <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">Compute Frontier</span>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="year" stroke="#64748b" fontSize={12} />
-            <YAxis yAxisId="left" stroke="#6366f1" fontSize={12} label={{ value: "Compute (k PetaFLOPs)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#6366f1" }} />
-            <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={12} label={{ value: "Context Window (k tokens)", angle: 90, position: "insideRight", fontSize: 10, fill: "#10b981" }} />
-            <Tooltip
-              contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
-            />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Bar yAxisId="left" dataKey="computePetaflops" name="Training Compute (k PetaFLOPs)" fill="#818cf8" radius={[4, 4, 0, 0]} opacity={0.85} />
-            <Line yAxisId="right" type="monotone" dataKey="contextK" name="Context Window (k tokens)" stroke="#10b981" strokeWidth={3} dot={{ r: 4, fill: "#10b981" }} />
-          </ComposedChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, ComposedChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="year" stroke="#64748b" fontSize={12} />
+                <YAxis yAxisId="left" stroke="#6366f1" fontSize={12} label={{ value: "Compute (k PetaFLOPs)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#6366f1" }} />
+                <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={12} label={{ value: "Context Window (k tokens)", angle: 90, position: "insideRight", fontSize: 10, fill: "#10b981" }} />
+                <Tooltip
+                  contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
+                />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Bar yAxisId="left" dataKey="computePetaflops" name="Training Compute (k PetaFLOPs)" fill="#818cf8" radius={[4, 4, 0, 0]} opacity={0.85} />
+                <Line yAxisId="right" type="monotone" dataKey="contextK" name="Context Window (k tokens)" stroke="#10b981" strokeWidth={3} dot={{ r: 4, fill: "#10b981" }} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
       <p className="mt-3 text-center text-xs text-slate-500">Notice the exponential inflection: modern generative systems simultaneously scale parameter capacity, pretraining compute, and active context tokens.</p>
     </div>
@@ -111,16 +94,20 @@ export function GenerativeVsDiscriminativeBoundaryChart() {
       </div>
 
       <div className="relative h-64 w-full rounded-xl border border-slate-100 bg-slate-50/50 p-2">
-        <ResponsiveContainer width="100%" height="100%">
-          <ScatterChart margin={{ top: 15, right: 20, bottom: 15, left: 10 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-            <XAxis type="number" dataKey="x" name="Feature X1" domain={[0, 9]} stroke="#64748b" fontSize={11} />
-            <YAxis type="number" dataKey="y" name="Feature X2" domain={[0, 9]} stroke="#64748b" fontSize={11} />
-            <Tooltip cursor={{ strokeDasharray: "3 3" }} />
-            <Scatter name="Class A (Not Spam / Real)" data={classA} fill="#3b82f6" shape="circle" />
-            <Scatter name="Class B (Spam / Fake)" data={classB} fill="#f43f5e" shape="diamond" />
-          </ScatterChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <ScatterChart margin={{ top: 15, right: 20, bottom: 15, left: 10 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis type="number" dataKey="x" name="Feature X1" domain={[0, 9]} stroke="#64748b" fontSize={11} />
+                <YAxis type="number" dataKey="y" name="Feature X2" domain={[0, 9]} stroke="#64748b" fontSize={11} />
+                <Tooltip cursor={{ strokeDasharray: "3 3" }} />
+                <Scatter name="Class A (Not Spam / Real)" data={classA} fill="#3b82f6" shape="circle" />
+                <Scatter name="Class B (Spam / Fake)" data={classB} fill="#f43f5e" shape="diamond" />
+              </ScatterChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
 
         {/* Visual Overlay of Discriminative Boundary */}
         {(modelType === "discriminative" || modelType === "both") && (
@@ -319,18 +306,22 @@ export function VAELossAndLatentChart() {
         <p className="text-xs text-slate-600">Total Loss = Reconstruction Loss (negative log-likelihood) + KL Divergence (regularization to standard normal prior).</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={lossData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="epoch" stroke="#64748b" fontSize={12} label={{ value: "Epochs", position: "insideBottom", offset: -3, fontSize: 11 }} />
-            <YAxis stroke="#64748b" fontSize={12} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Area type="monotone" dataKey="reconLoss" name="Reconstruction Loss (Fidelity)" stroke="#3b82f6" fill="#93c5fd" fillOpacity={0.4} strokeWidth={2} />
-            <Area type="monotone" dataKey="klLoss" name="KL Divergence (Latent Regularity)" stroke="#ec4899" fill="#fbcfe8" fillOpacity={0.4} strokeWidth={2} />
-            <Line type="monotone" dataKey="totalLoss" name="Total ELBO Loss" stroke="#4f46e5" strokeWidth={3} dot={{ r: 4 }} />
-          </AreaChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, AreaChart, Line, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={lossData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="epoch" stroke="#64748b" fontSize={12} label={{ value: "Epochs", position: "insideBottom", offset: -3, fontSize: 11 }} />
+                <YAxis stroke="#64748b" fontSize={12} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Area type="monotone" dataKey="reconLoss" name="Reconstruction Loss (Fidelity)" stroke="#3b82f6" fill="#93c5fd" fillOpacity={0.4} strokeWidth={2} />
+                <Area type="monotone" dataKey="klLoss" name="KL Divergence (Latent Regularity)" stroke="#ec4899" fill="#fbcfe8" fillOpacity={0.4} strokeWidth={2} />
+                <Line type="monotone" dataKey="totalLoss" name="Total ELBO Loss" stroke="#4f46e5" strokeWidth={3} dot={{ r: 4 }} />
+              </AreaChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
       <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-700">
         <strong>The delicate balance:</strong> If KL loss is too low, latent points form disconnected islands (poor generation); if KL loss is too high, reconstructions become blurry because the latent space is overly smoothed.
@@ -358,17 +349,21 @@ export function GANTrainingDynamicsChart() {
         <p className="text-xs text-slate-600">Tracking minimax loss and discriminator accuracy toward theoretical Nash Equilibrium (log 2 ≈ 0.693).</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={ganData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="step" stroke="#64748b" fontSize={12} label={{ value: "Training Iterations", position: "insideBottom", offset: -3, fontSize: 11 }} />
-            <YAxis stroke="#64748b" fontSize={12} domain={[0, 2.5]} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Line type="monotone" dataKey="dLoss" name="Discriminator Loss" stroke="#ef4444" strokeWidth={2.5} dot={{ r: 3 }} />
-            <Line type="monotone" dataKey="gLoss" name="Generator Loss" stroke="#3b82f6" strokeWidth={2.5} dot={{ r: 3 }} />
-          </LineChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={ganData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="step" stroke="#64748b" fontSize={12} label={{ value: "Training Iterations", position: "insideBottom", offset: -3, fontSize: 11 }} />
+                <YAxis stroke="#64748b" fontSize={12} domain={[0, 2.5]} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Line type="monotone" dataKey="dLoss" name="Discriminator Loss" stroke="#ef4444" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="gLoss" name="Generator Loss" stroke="#3b82f6" strokeWidth={2.5} dot={{ r: 3 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
       <p className="mt-3 text-xs text-slate-500">Early in training, the Discriminator wins easily (low D loss, high G loss). As G improves, it learns to fool D until D can only guess with ~50% accuracy (equilibrium).</p>
     </div>
@@ -400,17 +395,21 @@ export function DiffusionNoiseScheduleChart() {
         <p className="text-xs text-slate-600">Cosine schedule prevents signal from vanishing too abruptly in early timesteps compared to linear schedule.</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={scheduleData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="t" stroke="#64748b" fontSize={12} label={{ value: "Timestep t (0 = Clean Image, 1000 = Pure Noise)", position: "insideBottom", offset: -3, fontSize: 11 }} />
-            <YAxis stroke="#64748b" fontSize={12} domain={[0, 1]} label={{ value: "Signal Fraction ᾱₜ", angle: -90, position: "insideLeft", fontSize: 11 }} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Line type="monotone" dataKey="linearAlphaBar" name="Linear Schedule (DDPM)" stroke="#94a3b8" strokeWidth={2} strokeDasharray="4 4" />
-            <Line type="monotone" dataKey="cosineAlphaBar" name="Cosine Schedule (Improved DDPM)" stroke="#6366f1" strokeWidth={3} dot={{ r: 3 }} />
-          </LineChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={scheduleData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="t" stroke="#64748b" fontSize={12} label={{ value: "Timestep t (0 = Clean Image, 1000 = Pure Noise)", position: "insideBottom", offset: -3, fontSize: 11 }} />
+                <YAxis stroke="#64748b" fontSize={12} domain={[0, 1]} label={{ value: "Signal Fraction ᾱₜ", angle: -90, position: "insideLeft", fontSize: 11 }} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Line type="monotone" dataKey="linearAlphaBar" name="Linear Schedule (DDPM)" stroke="#94a3b8" strokeWidth={2} strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="cosineAlphaBar" name="Cosine Schedule (Improved DDPM)" stroke="#6366f1" strokeWidth={3} dot={{ r: 3 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
       <p className="mt-3 text-xs text-slate-500">At t=0, ᾱ₀ ≈ 1 (100% clean image). By t=1000, ᾱ₁₀₀₀ ≈ 0 (image is completely submerged in Gaussian noise N(0, I)).</p>
     </div>
@@ -433,17 +432,21 @@ export function LatentVsPixelSpaceChart() {
         <p className="text-xs text-slate-600">Compressing spatial dimensions 8× reduces active tensor values by 48×, dropping inference latency by 10×!</p>
       </div>
       <div className="h-60 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={comparisonData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="metric" stroke="#64748b" fontSize={11} />
-            <YAxis stroke="#64748b" fontSize={12} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Bar dataKey="pixel" name="Pixel Space Diffusion (512x512x3)" fill="#f43f5e" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="latent" name="Latent Diffusion (64x64x4)" fill="#10b981" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={comparisonData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="metric" stroke="#64748b" fontSize={11} />
+                <YAxis stroke="#64748b" fontSize={12} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Bar dataKey="pixel" name="Pixel Space Diffusion (512x512x3)" fill="#f43f5e" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="latent" name="Latent Diffusion (64x64x4)" fill="#10b981" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
       <div className="mt-3 flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
         <span>✅ Latent space saves 86% VRAM and enables consumer GPU inference</span>
@@ -473,19 +476,23 @@ export function CFGScaleTradeoffChart() {
       </div>
 
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={cfgData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="scale" stroke="#64748b" fontSize={12} label={{ value: "CFG Scale w", position: "insideBottom", offset: -3, fontSize: 11 }} />
-            <YAxis stroke="#64748b" fontSize={12} domain={[0, 100]} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Line type="monotone" dataKey="visualQuality" name="Overall Quality (Sweet Spot Peak)" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} />
-            <Line type="monotone" dataKey="promptAlignment" name="Prompt Adherence (%)" stroke="#3b82f6" strokeWidth={2} />
-            <Line type="monotone" dataKey="diversity" name="Sample Variety / Diversity (%)" stroke="#8b5cf6" strokeWidth={2} strokeDasharray="4 4" />
-            <Line type="monotone" dataKey="artifactRisk" name="Oversaturation / Artifact Risk (%)" stroke="#ef4444" strokeWidth={2} />
-          </LineChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={cfgData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="scale" stroke="#64748b" fontSize={12} label={{ value: "CFG Scale w", position: "insideBottom", offset: -3, fontSize: 11 }} />
+                <YAxis stroke="#64748b" fontSize={12} domain={[0, 100]} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Line type="monotone" dataKey="visualQuality" name="Overall Quality (Sweet Spot Peak)" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="promptAlignment" name="Prompt Adherence (%)" stroke="#3b82f6" strokeWidth={2} />
+                <Line type="monotone" dataKey="diversity" name="Sample Variety / Diversity (%)" stroke="#8b5cf6" strokeWidth={2} strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="artifactRisk" name="Oversaturation / Artifact Risk (%)" stroke="#ef4444" strokeWidth={2} />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
       <p className="mt-3 text-xs text-slate-500">Notice that while higher CFG scales force tighter adherence to the prompt, values above 12 induce extreme contrast, oversaturation, and burned artifact edges.</p>
     </div>
@@ -509,18 +516,22 @@ export function FineTuningTradeoffChart() {
         <p className="text-xs text-slate-600">LoRA delivers over 85% of full fine-tuning flexibility with less than 0.5% of the checkpoint storage size!</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={methodsData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="method" stroke="#64748b" fontSize={11} />
-            <YAxis yAxisId="left" stroke="#6366f1" fontSize={11} label={{ value: "VRAM Required (GB)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#6366f1" }} />
-            <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={11} label={{ value: "Checkpoint Size (MB)", angle: 90, position: "insideRight", fontSize: 10, fill: "#10b981" }} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Bar yAxisId="left" dataKey="vramGB" name="VRAM Required (GB)" fill="#818cf8" radius={[4, 4, 0, 0]} />
-            <Bar yAxisId="right" dataKey="checkpointMB" name="Checkpoint File Size (MB)" fill="#34d399" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={methodsData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="method" stroke="#64748b" fontSize={11} />
+                <YAxis yAxisId="left" stroke="#6366f1" fontSize={11} label={{ value: "VRAM Required (GB)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#6366f1" }} />
+                <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={11} label={{ value: "Checkpoint Size (MB)", angle: 90, position: "insideRight", fontSize: 10, fill: "#10b981" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Bar yAxisId="left" dataKey="vramGB" name="VRAM Required (GB)" fill="#818cf8" radius={[4, 4, 0, 0]} />
+                <Bar yAxisId="right" dataKey="checkpointMB" name="Checkpoint File Size (MB)" fill="#34d399" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
     </div>
   );
@@ -544,19 +555,23 @@ export function GenerativeModelFamilyRadarChart() {
         <p className="text-xs text-slate-600">Each family represents a distinct mathematical trade-off across quality, speed, diversity, and stability.</p>
       </div>
       <div className="h-72 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <RadarChart outerRadius={90} data={radarData}>
-            <PolarGrid stroke="#e2e8f0" />
-            <PolarAngleAxis dataKey="attribute" stroke="#475569" fontSize={11} />
-            <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#cbd5e1" fontSize={9} />
-            <Radar name="Diffusion Models" dataKey="diffusion" stroke="#6366f1" fill="#6366f1" fillOpacity={0.25} />
-            <Radar name="GANs" dataKey="gan" stroke="#f43f5e" fill="#f43f5e" fillOpacity={0.2} />
-            <Radar name="VAEs" dataKey="vae" stroke="#10b981" fill="#10b981" fillOpacity={0.2} />
-            <Radar name="Autoregressive" dataKey="autoregressive" stroke="#f59e0b" fill="#f59e0b" fillOpacity={0.15} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-          </RadarChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, RadarChart, Radar, Tooltip, Legend, PolarGrid, PolarAngleAxis, PolarRadiusAxis }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <RadarChart outerRadius={90} data={radarData}>
+                <PolarGrid stroke="#e2e8f0" />
+                <PolarAngleAxis dataKey="attribute" stroke="#475569" fontSize={11} />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#cbd5e1" fontSize={9} />
+                <Radar name="Diffusion Models" dataKey="diffusion" stroke="#6366f1" fill="#6366f1" fillOpacity={0.25} />
+                <Radar name="GANs" dataKey="gan" stroke="#f43f5e" fill="#f43f5e" fillOpacity={0.2} />
+                <Radar name="VAEs" dataKey="vae" stroke="#10b981" fill="#10b981" fillOpacity={0.2} />
+                <Radar name="Autoregressive" dataKey="autoregressive" stroke="#f59e0b" fill="#f59e0b" fillOpacity={0.15} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+              </RadarChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
     </div>
   );
@@ -580,18 +595,22 @@ export function FIDConvergenceChart() {
         <p className="text-xs text-slate-600">FID measures distance between generated and real feature distributions; Inception Score measures class certainty and diversity.</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={evalData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="step" stroke="#64748b" fontSize={11} label={{ value: "Training Steps (k)", position: "insideBottom", offset: -3, fontSize: 11 }} />
-            <YAxis yAxisId="left" stroke="#ef4444" fontSize={11} label={{ value: "FID Score (Lower = Better)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#ef4444" }} />
-            <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={11} label={{ value: "Inception Score (Higher = Better)", angle: 90, position: "insideRight", fontSize: 10, fill: "#10b981" }} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
-            <Line yAxisId="left" type="monotone" dataKey="fid" name="FID (Fréchet Inception Distance)" stroke="#ef4444" strokeWidth={3} dot={{ r: 4 }} />
-            <Line yAxisId="right" type="monotone" dataKey="isScore" name="Inception Score (IS)" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} />
-          </LineChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={evalData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="step" stroke="#64748b" fontSize={11} label={{ value: "Training Steps (k)", position: "insideBottom", offset: -3, fontSize: 11 }} />
+                <YAxis yAxisId="left" stroke="#ef4444" fontSize={11} label={{ value: "FID Score (Lower = Better)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#ef4444" }} />
+                <YAxis yAxisId="right" orientation="right" stroke="#10b981" fontSize={11} label={{ value: "Inception Score (Higher = Better)", angle: 90, position: "insideRight", fontSize: 10, fill: "#10b981" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+                <Line yAxisId="left" type="monotone" dataKey="fid" name="FID (Fréchet Inception Distance)" stroke="#ef4444" strokeWidth={3} dot={{ r: 4 }} />
+                <Line yAxisId="right" type="monotone" dataKey="isScore" name="Inception Score (IS)" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
     </div>
   );
@@ -613,20 +632,24 @@ export function EndToEndLatencyChart() {
         <p className="text-xs text-slate-600">Comparing total request lifecycles across remote providers, semantic caching, self-hosted vLLM, and local inference.</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={latencyData} layout="vertical" margin={{ top: 10, right: 30, left: 80, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis type="number" stroke="#64748b" fontSize={11} label={{ value: "Total Duration (ms)", position: "insideBottom", offset: -3, fontSize: 10 }} />
-            <YAxis type="category" dataKey="architecture" stroke="#64748b" fontSize={10} width={130} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
-            <Bar dataKey="network" name="Network & TLS" stackId="a" fill="#94a3b8" />
-            <Bar dataKey="guardrailsIn" name="Input Guardrails" stackId="a" fill="#f59e0b" />
-            <Bar dataKey="modelTTFT" name="Time-To-First-Token (TTFT)" stackId="a" fill="#6366f1" />
-            <Bar dataKey="streamingDecode" name="Decode Generation" stackId="a" fill="#3b82f6" />
-            <Bar dataKey="guardrailsOut" name="Output Policy Filter" stackId="a" fill="#10b981" />
-          </BarChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={latencyData} layout="vertical" margin={{ top: 10, right: 30, left: 80, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis type="number" stroke="#64748b" fontSize={11} label={{ value: "Total Duration (ms)", position: "insideBottom", offset: -3, fontSize: 10 }} />
+                <YAxis type="category" dataKey="architecture" stroke="#64748b" fontSize={10} width={130} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
+                <Bar dataKey="network" name="Network & TLS" stackId="a" fill="#94a3b8" />
+                <Bar dataKey="guardrailsIn" name="Input Guardrails" stackId="a" fill="#f59e0b" />
+                <Bar dataKey="modelTTFT" name="Time-To-First-Token (TTFT)" stackId="a" fill="#6366f1" />
+                <Bar dataKey="streamingDecode" name="Decode Generation" stackId="a" fill="#3b82f6" />
+                <Bar dataKey="guardrailsOut" name="Output Policy Filter" stackId="a" fill="#10b981" />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
     </div>
   );
@@ -648,18 +671,22 @@ export function TSTRBenchmarkChart() {
         <p className="text-xs text-slate-600">All models are evaluated on the identical untouched Real test set to verify downstream statistical utility.</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={tstrData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="model" stroke="#64748b" fontSize={11} />
-            <YAxis stroke="#64748b" fontSize={11} domain={[70, 95]} label={{ value: "Real Test Accuracy (%)", angle: -90, position: "insideLeft", fontSize: 10 }} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
-            <Bar dataKey="realOnly" name="Train on Real (Baseline)" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="synthOnly" name="Train on Synthetic (TSTR)" fill="#6366f1" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="augmented" name="Train on Real + Synthetic" fill="#10b981" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={tstrData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="model" stroke="#64748b" fontSize={11} />
+                <YAxis stroke="#64748b" fontSize={11} domain={[70, 95]} label={{ value: "Real Test Accuracy (%)", angle: -90, position: "insideLeft", fontSize: 10 }} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
+                <Bar dataKey="realOnly" name="Train on Real (Baseline)" fill="#94a3b8" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="synthOnly" name="Train on Synthetic (TSTR)" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="augmented" name="Train on Real + Synthetic" fill="#10b981" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
       <p className="mt-3 text-xs text-slate-500">Synthetic data preserves nearly 97% of real-data utility standalone, and combining real with synthetic minority-boosted samples achieves highest performance!</p>
     </div>
@@ -683,17 +710,21 @@ export function AudioVideoComputeScalingChart() {
         <p className="text-xs text-slate-600">Full 3D attention scales quadratically with frames $O(F^2 \cdot H^2 W^2)$; factorized spatial-temporal attention reduces memory by &gt;90%!</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={scalingData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="frames" stroke="#64748b" fontSize={11} label={{ value: "Video Frame Count (F)", position: "insideBottom", offset: -3, fontSize: 10 }} />
-            <YAxis stroke="#64748b" fontSize={11} label={{ value: "Relative Attention Compute (GFLOPs)", angle: -90, position: "insideLeft", fontSize: 10 }} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
-            <Line type="monotone" dataKey="full3D" name="Full 3D Joint Attention" stroke="#ef4444" strokeWidth={2.5} strokeDasharray="4 4" />
-            <Line type="monotone" dataKey="factorized" name="Factorized Spatial + Temporal Attention" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} />
-          </LineChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={scalingData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="frames" stroke="#64748b" fontSize={11} label={{ value: "Video Frame Count (F)", position: "insideBottom", offset: -3, fontSize: 10 }} />
+                <YAxis stroke="#64748b" fontSize={11} label={{ value: "Relative Attention Compute (GFLOPs)", angle: -90, position: "insideLeft", fontSize: 10 }} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
+                <Line type="monotone" dataKey="full3D" name="Full 3D Joint Attention" stroke="#ef4444" strokeWidth={2.5} strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="factorized" name="Factorized Spatial + Temporal Attention" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
     </div>
   );
@@ -716,17 +747,21 @@ export function LayeredSafetyFunnelChart() {
         <p className="text-xs text-slate-600">Residual jailbreak and policy vulnerability rate drops from 48% down to &lt;0.3% across defense tiers.</p>
       </div>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={safetyData} layout="vertical" margin={{ top: 10, right: 30, left: 100, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis type="number" domain={[0, 100]} stroke="#64748b" fontSize={11} label={{ value: "Percentage (%)", position: "insideBottom", offset: -3, fontSize: 10 }} />
-            <YAxis type="category" dataKey="layer" stroke="#64748b" fontSize={10} width={150} />
-            <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
-            <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
-            <Bar dataKey="safeRate" name="Safe Compliant Outputs (%)" stackId="s" fill="#10b981" />
-            <Bar dataKey="vulnerabilityRate" name="Residual Risk / Leakage (%)" stackId="s" fill="#f43f5e" />
-          </BarChart>
-        </ResponsiveContainer>
+        <DeferredChart>
+          {({ ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend }) => (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={safetyData} layout="vertical" margin={{ top: 10, right: 30, left: 100, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis type="number" domain={[0, 100]} stroke="#64748b" fontSize={11} label={{ value: "Percentage (%)", position: "insideBottom", offset: -3, fontSize: 10 }} />
+                <YAxis type="category" dataKey="layer" stroke="#64748b" fontSize={10} width={150} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
+                <Bar dataKey="safeRate" name="Safe Compliant Outputs (%)" stackId="s" fill="#10b981" />
+                <Bar dataKey="vulnerabilityRate" name="Residual Risk / Leakage (%)" stackId="s" fill="#f43f5e" />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </DeferredChart>
       </div>
     </div>
   );

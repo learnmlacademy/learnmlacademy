@@ -1,11 +1,21 @@
-import { useState } from 'react';
-import { getQuizzesForTopicId } from '../data/quizzes';
+import { use, useState } from 'react';
+import type { QuizQuestion } from '../data/quizzes';
+import loaders from 'virtual:lesson-quizzes';
 import { AlertCircle, CheckCircle2, Target, XCircle, RotateCcw, Trophy, Award, Sparkles, Check } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 
+// React retries suspended renders, so reuse the same promise for each lesson.
+const questions = new Map<string, Promise<QuizQuestion[]>>();
+function loadQuestions(id: string) {
+  if (!questions.has(id)) {
+    questions.set(id, Object.hasOwn(loaders, id) ? loaders[id]() : Promise.resolve([]));
+  }
+  return questions.get(id)!;
+}
+
 export function QuizSection({ topicTitle, topicId }: { topicTitle?: string; topicId?: string }) {
   const id = topicId || topicTitle || '';
-  const quizzes = getQuizzesForTopicId(id);
+  const quizzes = use(loadQuestions(id));
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number | null>>({});
   const [showResults, setShowResults] = useState<Record<number, boolean>>({});
   const { isCompleted, markCompleted } = useProgress();
