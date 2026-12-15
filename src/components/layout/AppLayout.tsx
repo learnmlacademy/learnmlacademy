@@ -26,6 +26,7 @@ export function AppLayout() {
     // A linked curriculum module manages focus when its lazy page mounts.
     if (location.pathname === '/curriculum' && location.hash.startsWith('#module-')) return;
     const focusFrame = window.requestAnimationFrame(() => {
+      if (activeTopicId && location.hash && document.activeElement?.id === location.hash.slice(1)) return;
       mainRef.current?.focus({ preventScroll: true });
     });
 

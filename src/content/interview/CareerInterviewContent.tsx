@@ -264,7 +264,7 @@ export function CareerInterviewContent() {
 
       {lesson.sections.map(section => (
         <section key={section.title} className="mt-12">
-          <h2>{section.title}</h2>
+          <h2 id={section.id} tabIndex={section.id ? -1 : undefined}>{section.title}</h2>
           {section.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           {section.bullets && <ul>{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}
           {section.table && <LessonTable table={section.table}/>}

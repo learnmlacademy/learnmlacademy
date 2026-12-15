@@ -160,7 +160,28 @@ def check_returning_learner_hydration(driver: webdriver.Chrome) -> None:
         "localStorage.setItem('learnml_last_visited_topic', 'train-test-split'); "
         "localStorage.setItem('learnml_analytics_consent_v1', 'denied');"
     )
-    driver.get(BASE + "/learn/train-test-split")
+    # Detect even a short replacement of the HTML during progress restoration.
+    probe = driver.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": """
+        window.sawRouteFallback = false;
+        const observer = new MutationObserver(() => {
+            if (document.querySelector('[aria-label="Loading page"]')) {
+                window.sawRouteFallback = true;
+            }
+        });
+        observer.observe(document, {childList: true, subtree: true});
+    """})
+    try:
+        driver.get(BASE + "/learn/train-test-split")
+    finally:
+        driver.execute_cdp_cmd("Page.removeScriptToEvaluateOnNewDocument", {"identifier": probe["identifier"]})
+    WebDriverWait(driver, 20).until(lambda d: d.execute_script("""
+        return [...document.querySelectorAll('main header button')].some(
+            button => button.textContent.trim() === 'Completed'
+        )
+    """), "Saved lesson completion did not return")
+    assert driver.execute_script("return window.sawRouteFallback === false"), (
+        "Restoring progress replaced prerendered content with a route fallback"
+    )
     WebDriverWait(driver, 25).until(
         lambda d: d.find_elements(By.CSS_SELECTOR, "[data-lesson-body='true']")
     )
@@ -236,6 +257,33 @@ def check_discovery(driver: webdriver.Chrome) -> None:
       return main.scrollWidth <= main.clientWidth + 1
     """), "Curriculum overflows on small screens"
     print("Discovery navigation, canonical, structured data and module focus PASS")
+
+
+def check_lesson_shortcuts(driver: webdriver.Chrome) -> None:
+    """A shared shortcut must still focus its section after a full reload."""
+    wait = WebDriverWait(driver, 20)
+    for topic in ("scikit-learn-essentials", "apriori", "interview-preparation-strategy"):
+        path = "/learn/" + topic
+        driver.get(BASE + path)
+        wait.until(lambda d: d.execute_script("return document.activeElement?.id === 'main-scroll'"))
+        links = driver.find_elements(By.CSS_SELECTOR, "a[data-lesson-shortcut]")
+        assert len(links) == 3 and len({link.get_attribute("href") for link in links}) == 3
+        fragment = links[-1].get_attribute("href").split("#")[1]
+
+        def at_section(d):
+            return d.execute_script("""
+                const heading = document.getElementById(arguments[0]);
+                const box = heading?.getBoundingClientRect();
+                return heading?.tagName === 'H2' && heading === document.activeElement &&
+                    location.hash === '#' + heading.id && box.top >= 0 && box.top < innerHeight &&
+                    document.querySelector('link[rel=canonical]').href === arguments[1];
+            """, fragment, "https://www.learnmlacademy.com" + path)
+
+        driver.execute_script("arguments[0].click()", links[-1])
+        wait.until(at_section, topic + " shortcut failed")
+        driver.refresh()
+        wait.until(at_section, topic + " shared section failed on reload")
+    print("Lesson section links, keyboard focus and canonicals PASS")
 
 
 def check_deferred_plot(driver: webdriver.Chrome) -> None:
@@ -555,6 +603,7 @@ def main() -> None:
                     check_view(driver, project, mobile=mobile)
                 check_beginner_journey(driver, mobile)
                 check_discovery(driver)
+                check_lesson_shortcuts(driver)
                 check_lesson_loading(driver)
                 if mobile:
                     lesson_ids = curriculum_topic_ids()

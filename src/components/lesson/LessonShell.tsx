@@ -391,6 +391,7 @@ export function LessonShell({
   children,
 }: LessonShellProps) {
   const contentRootRef = useRef<HTMLDivElement>(null);
+  const initialFragment = useRef('');
   const [tocItems, setTocItems] = useState<TocItem[]>([]);
   const [activeSectionId, setActiveSectionId] = useState<string>('');
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -422,6 +423,7 @@ export function LessonShell({
     const root = contentRootRef.current;
     if (!root) return;
 
+    initialFragment.current = window.location.hash.slice(1);
     let lastSignature = '';
     const collectHeadings = () => {
       const headings = Array.from(
@@ -457,6 +459,23 @@ export function LessonShell({
       observer.disconnect();
     };
   }, [topicId]);
+
+  // Wait for the table of contents to replace its mobile placeholder before
+  // restoring a shared section. A scroll during heading discovery can be lost
+  // when the browser adjusts the scroll position after that layout change.
+  useEffect(() => {
+    const id = initialFragment.current;
+    if (!id || !tocItems.some(item => item.id === id)) return;
+    const frame = window.requestAnimationFrame(() => {
+      const heading = document.getElementById(id);
+      if (!heading || !contentRootRef.current?.contains(heading) || window.location.hash.slice(1) !== id) return;
+      initialFragment.current = '';
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [tocItems]);
 
   // Reading progress and Scrollspy for active heading (supporting both main-scroll and window)
   useEffect(() => {

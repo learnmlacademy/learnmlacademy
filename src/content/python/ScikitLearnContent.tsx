@@ -17,11 +17,11 @@ const CodeBlock = ({ code, output }: { code: string; output?: string }) => (
   </div>
 );
 
-const SectionHeader = ({ icon, title, subtitle }: { icon: string; title: string; subtitle: string }) => (
+const SectionHeader = ({ id, icon, title, subtitle }: { id?: string; icon: string; title: string; subtitle: string }) => (
   <div className="not-prose flex items-start gap-4 my-8 p-5 bg-violet-50 border border-violet-100 rounded-2xl">
     <span className="text-3xl">{icon}</span>
     <div>
-      <h2 className="font-extrabold text-violet-900 text-xl">{title}</h2>
+      <h2 id={id} tabIndex={id ? -1 : undefined} className="font-extrabold text-violet-900 text-xl">{title}</h2>
       <p className="text-violet-700 text-sm mt-0.5">{subtitle}</p>
     </div>
   </div>
@@ -138,7 +138,7 @@ import sklearn
 print(sklearn.__version__)   # shows your installed version`} output={`1.x.x  # exact version depends on your environment`} />
 
       {/* ── 1. Your first model ── */}
-      <SectionHeader icon="🚀" title="1. Your First Complete ML Workflow" subtitle="Start with one tiny example, then see a real built-in dataset" />
+      <SectionHeader id="lesson-section-3-1-your-first-complete-ml-workflow" icon="🚀" title="1. Your First Complete ML Workflow" subtitle="Start with one tiny example, then see a real built-in dataset" />
 
       <div className="not-prose rounded-2xl border border-emerald-200 bg-emerald-50 p-5 my-5">
         <h3 className="font-bold text-emerald-900 text-base mb-2">Start small: predict marks from study hours</h3>
@@ -524,7 +524,7 @@ preprocessor = ColumnTransformer([
 X_ready = preprocessor.fit_transform(df)`} />
 
       {/* ── 8. Pipeline ── */}
-      <SectionHeader icon="🔗" title="8. Pipeline — Chain Preprocessing + Model Together" subtitle="Pipelines keep preprocessing and modelling together and help prevent data leakage" />
+      <SectionHeader id="lesson-section-10-8-pipeline-chain-preprocessing-model-together" icon="🔗" title="8. Pipeline — Chain Preprocessing + Model Together" subtitle="Pipelines keep preprocessing and modelling together and help prevent data leakage" />
 
       <div className="not-prose flex flex-col md:flex-row items-center gap-2 my-4 text-center text-sm">
         <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 flex-1"><strong>Raw Data</strong></div>
@@ -622,7 +622,7 @@ CV accuracy: 0.9561 ± 0.0228
         <strong>Continue learning:</strong> Review <a href="/learn/train-test-split" className="font-semibold text-indigo-700 hover:underline">Train/Test Split</a>, <a href="/learn/feature-scaling" className="font-semibold text-indigo-700 hover:underline">Feature Scaling</a>, <a href="/learn/cross-validation" className="font-semibold text-indigo-700 hover:underline">Cross-Validation</a>, and <a href="/learn/hyperparameter-tuning" className="font-semibold text-indigo-700 hover:underline">Hyperparameter Tuning</a> when you reach those topics in the curriculum.
       </div>
       <section className="not-prose space-y-5 mb-10">
-        <h2 className="text-2xl font-bold text-indigo-800">Run the practical examples in Python</h2>
+        <h2 id="lesson-section-12-run-the-practical-examples-in-python" tabIndex={-1} className="text-2xl font-bold text-indigo-800">Run the practical examples in Python</h2>
         <PythonCodeRunner title={"Train and evaluate a real KNN classifier"} description={"Use the built-in Iris data. Split before fitting, train on the training set and calculate actual accuracy on the held-out set."} code={"from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score\nX,y = load_iris(return_X_y=True)\nX_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42)\nmodel = KNeighborsClassifier(n_neighbors=5).fit(X_train,y_train)\nprint(\"Training rows:\",len(X_train))\nprint(\"Test rows:\",len(X_test))\nprint(f\"Test accuracy: {accuracy_score(y_test,model.predict(X_test)):.2%}\")"} packages={["scikit-learn"]} />
         <PythonCodeRunner title={"Fit scaling rules on training data only"} description={"Use the lesson's four feature rows as training data. Transform a separate held-out row with the learned statistics; do not fit the scaler again on that row."} code={"import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nX_train = np.array([[1,200],[2,150],[3,300],[4,250]])\nscaler = StandardScaler().fit(X_train)\nscaled = scaler.transform(X_train)\nheld_out = scaler.transform([[5,350]])\nprint(\"Training means:\", scaler.mean_.tolist())\nprint(\"Training scaled means:\", np.round(scaled.mean(axis=0),8).tolist())\nprint(\"Held-out transformed:\", held_out.round(2).tolist())"} packages={["numpy","scikit-learn"]} />
         <PythonCodeRunner title={"Build a leakage-safe classification pipeline"} description={"Combine standardization and logistic regression inside one pipeline. Use cross-validation only on the training portion and evaluate the held-out set once afterward."} code={"from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX,y = load_iris(return_X_y=True)\nX_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42,stratify=y)\npipeline = make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000))\ncv = cross_val_score(pipeline,X_train,y_train,cv=3)\npipeline.fit(X_train,y_train)\nprint(\"CV folds:\",len(cv))\nprint(\"Held-out rows:\",len(X_test))\nprint(f\"Mean CV accuracy: {cv.mean():.3f}\")\nprint(f\"Final test accuracy: {pipeline.score(X_test,y_test):.3f}\")"} packages={["scikit-learn"]} />
