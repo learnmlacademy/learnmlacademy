@@ -452,6 +452,24 @@ try {
   const datedSitemapEntries = sitemapEntries.filter(entry => entry.lastmod);
   assert.equal(datedSitemapEntries.length, 49, 'Only 49 explicitly verified lesson modification dates should appear in the sitemap');
   const lessons = pages.filter(page => page.kind === 'lesson');
+  // Compare the actual client payloads, including answers and explanations,
+  // with the same reviewed bank used by the preservation checks.
+  const { getQuizzesForTopicId } = await vite.ssrLoadModule('/src/data/quizzes.ts');
+  const assets = await fs.readdir('dist/assets');
+  const quizFiles = new Map();
+  for (const file of assets) {
+    const match = file.match(/^_virtual_quiz-(.+)-[\w-]{8}\.js$/);
+    if (match) quizFiles.set(match[1], file);
+  }
+  assert.equal(quizFiles.size, lessons.length, 'Each lesson needs its own quiz chunk');
+  assert(!assets.some(name => /^(data-quizzes|modernai-labs-data)-/.test(name)), 'Shared question or lab bank bundled');
+  for (const lesson of lessons) {
+    const id = lesson.route.split('/').pop();
+    const file = quizFiles.get(id);
+    assert(file, 'Missing client quiz for ' + id);
+    const { default: questions } = await import('../dist/assets/' + file);
+    assert.deepEqual(questions, getQuizzesForTopicId(id), 'Client quiz differs from reviewed questions for ' + id);
+  }
   const lessonFiles = (await fs.readdir('dist/learn')).filter(name => name.endsWith('.html'));
   assert.equal(lessonFiles.length, 167, 'Expected exactly 167 generated canonical lesson files');
   assert.equal(new Set(lessons.map(page => page.title)).size, 167, 'Lesson SEO titles must be unique');

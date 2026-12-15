@@ -15,13 +15,13 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 7
 - Lessons:
-  - [What is Machine Learning?](https://www.learnmlacademy.com/learn/what-is-ml): Understand machine learning definitions, core workflow, and paradigms, with worked examples, practical Python tasks, and concept-check questions.
+  - [What is Machine Learning?](https://www.learnmlacademy.com/learn/what-is-ml): See how a model learns from student results to predict a new outcome. Compare machine learning with fixed rules and recognize when each approach fits.
   - [Types of Machine Learning](https://www.learnmlacademy.com/learn/types-of-ml): Compare supervised, unsupervised and reinforcement learning. See how labels, rewards and available data guide your choice of learning method.
-  - [Supervised Learning](https://www.learnmlacademy.com/learn/supervised-learning-intro): Learn supervised learning algorithms, labelled datasets, and metrics, with worked examples, practical Python tasks, and concept-check questions.
-  - [Unsupervised Learning](https://www.learnmlacademy.com/learn/unsupervised-learning-intro): Explore unsupervised learning techniques, clustering, and latent patterns, with worked examples, practical Python tasks, and concept-check questions.
+  - [Supervised Learning](https://www.learnmlacademy.com/learn/supervised-learning-intro): How does a model learn from labeled examples? Compare classification with regression, follow model training and explore the limits of supervised learning.
+  - [Unsupervised Learning](https://www.learnmlacademy.com/learn/unsupervised-learning-intro): Explore how algorithms find patterns without labels. Compare clustering, association rules and dimensionality reduction for different kinds of data.
   - [Reinforcement Learning](https://www.learnmlacademy.com/learn/reinforcement-learning-intro): Follow an agent as it takes actions and receives rewards. Explore the tradeoff between trying new actions and using what the agent has learned.
-  - [Batch vs Online Learning](https://www.learnmlacademy.com/learn/batch-vs-online): Compare batch training versus streaming online incremental ML updates, with worked examples, practical Python tasks, and concept-check questions.
-  - [ML Life Cycle](https://www.learnmlacademy.com/learn/ml-lifecycle): Follow the complete machine learning lifecycle from data to deployment, with worked examples, practical Python tasks, and concept-check questions.
+  - [Batch vs Online Learning](https://www.learnmlacademy.com/learn/batch-vs-online): Compare periodic retraining with updates from incoming data. Decide which approach suits your model based on cost, latency and changing patterns.
+  - [ML Life Cycle](https://www.learnmlacademy.com/learn/ml-lifecycle): Follow a house price prediction project through seven stages, from defining the problem and preparing data to deploying and monitoring the model.
 
 
 ### Module 2: 2. Python & ML Libraries
@@ -29,9 +29,9 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 4
 - Lessons:
-  - [Python for Machine Learning](https://www.learnmlacademy.com/learn/python-for-ml): Master essential Python programming for machine learning and data science, with Python exercises, array tasks, and practical library walkthroughs.
+  - [Python for Machine Learning](https://www.learnmlacademy.com/learn/python-for-ml): Set up Python for machine learning, review the language features used in data analysis and see where Python libraries fit into a model training workflow.
   - [NumPy Essentials for ML](https://www.learnmlacademy.com/learn/numpy-essentials): Create and slice NumPy arrays, compare them with Python lists and use vectorized operations and summary statistics to work with machine learning data.
-  - [Pandas Essentials for ML](https://www.learnmlacademy.com/learn/pandas-essentials): Manipulate DataFrames, clean tabular data, and compute aggregations, with Python exercises, array tasks, and practical library walkthroughs.
+  - [Pandas Essentials for ML](https://www.learnmlacademy.com/learn/pandas-essentials): Load data into a pandas DataFrame, inspect rows and column types, handle missing values and select the features you need for a machine learning model.
   - [Scikit-learn Essentials](https://www.learnmlacademy.com/learn/scikit-learn-essentials): Train and evaluate a model in Python with scikit-learn. Follow the steps from splitting data and preprocessing to fitting a pipeline and tuning it.
 
 
@@ -40,14 +40,14 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 8
 - Lessons:
-  - [Exploratory Data Analysis (EDA)](https://www.learnmlacademy.com/learn/eda): Perform exploratory data analysis with statistical summaries and plots, with cleaning recipes, feature workflows, and before-and-after examples.
+  - [Exploratory Data Analysis (EDA)](https://www.learnmlacademy.com/learn/eda): Use summary statistics and charts to explore a dataset before modeling. See how to spot unusual values and investigate relationships between variables.
   - [Handling Missing Data](https://www.learnmlacademy.com/learn/handling-missing-data): Detect missing values, investigate why data is absent and compare dropping rows with imputation. Practice preparing incomplete data for a model in Python.
-  - [Encoding Categorical Data](https://www.learnmlacademy.com/learn/encoding-categorical): Encode categorical features with one-hot, target, and ordinal methods, with cleaning recipes, feature workflows, and before-and-after examples.
-  - [Bias-Variance Tradeoff](https://www.learnmlacademy.com/learn/bias-variance): Diagnose bias-variance tradeoff, generalization error, and tradeoffs, with cleaning recipes, feature workflows, and before-and-after examples.
-  - [Feature Scaling](https://www.learnmlacademy.com/learn/feature-scaling): Apply feature scaling with StandardScaler, MinMaxScaler, and RobustScaler, with cleaning recipes, feature workflows, and before-and-after examples.
-  - [Feature Engineering](https://www.learnmlacademy.com/learn/feature-engineering): Engineer predictive features, interaction terms, and temporal signals, with cleaning recipes, feature workflows, and before-and-after examples.
-  - [Feature Selection & Extraction](https://www.learnmlacademy.com/learn/feature-selection): Learn feature selection and extraction with filter, wrapper and embedded methods, PCA, leakage prevention, and practical Python examples.
-  - [Data Visualization for ML](https://www.learnmlacademy.com/learn/data-visualization): Create informative data visualizations with Matplotlib, Seaborn, and plots, with cleaning recipes, feature workflows, and before-and-after examples.
+  - [Encoding Categorical Data](https://www.learnmlacademy.com/learn/encoding-categorical): Decide how to encode categories with or without a natural order. Compare one-hot, ordinal and label encoding and see how each changes the input data.
+  - [Bias-Variance Tradeoff](https://www.learnmlacademy.com/learn/bias-variance): Learn how bias and variance affect prediction errors. Use training and validation performance to recognize underfitting, overfitting and a good fit.
+  - [Feature Scaling](https://www.learnmlacademy.com/learn/feature-scaling): Calculate min-max scaling and standardization, compare their effects on feature values and identify which machine learning algorithms need scaling.
+  - [Feature Engineering](https://www.learnmlacademy.com/learn/feature-engineering): Turn raw data into features a model can use. Explore transformations and combinations of existing inputs and see how to avoid leaking the target.
+  - [Feature Selection & Extraction](https://www.learnmlacademy.com/learn/feature-selection): Compare feature selection and feature extraction in machine learning. Try filter, wrapper and embedded methods, then see how PCA creates new features.
+  - [Data Visualization for ML](https://www.learnmlacademy.com/learn/data-visualization): Choose charts for one, two or several variables. Use plots to explore distributions, compare groups and check relationships before training a model.
 
 
 ### Module 4: 4. Supervised Learning
@@ -55,17 +55,17 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 12
 - Lessons:
-  - [Regression Algorithms Overview](https://www.learnmlacademy.com/learn/regression-intro): Understand continuous target estimation, baseline models, and metrics, with equations, fitted examples, residual analysis, and Python practice.
-  - [Linear Regression](https://www.learnmlacademy.com/learn/linear-regression): Learn ordinary least squares, gradient descent updates, linear regression assumptions, worked numerical examples, and practical Python implementation.
+  - [Regression Algorithms Overview](https://www.learnmlacademy.com/learn/regression-intro): See how regression predicts a numeric value, how it differs from classification and when to use linear, polynomial or regularized regression.
+  - [Linear Regression](https://www.learnmlacademy.com/learn/linear-regression): Fit a line to data, interpret the slope and intercept and measure prediction errors. Connect the linear regression equation to a Python example.
   - [Gradient Descent](https://www.learnmlacademy.com/learn/gradient-descent): Follow the steps of a gradient descent update, from calculating the cost and gradient to choosing a learning rate and checking whether the loss falls.
-  - [Polynomial Regression](https://www.learnmlacademy.com/learn/polynomial-regression): Fit polynomial regression curves while preventing high-variance overfitting, with equations, fitted examples, residual analysis, and Python practice.
-  - [Ridge Regression](https://www.learnmlacademy.com/learn/ridge-regression): Learn Ridge L2 regularization, coefficient shrinkage, correlated predictors, cross-validated penalty tuning, equations, and practical Python examples.
+  - [Polynomial Regression](https://www.learnmlacademy.com/learn/polynomial-regression): See how adding powers of a feature lets a linear model fit curves. Compare different polynomial degrees and learn to spot signs of overfitting.
+  - [Ridge Regression](https://www.learnmlacademy.com/learn/ridge-regression): Explore how the L2 penalty shrinks coefficients in ridge regression. See how changing the regularization strength affects model fit and variance.
   - [Lasso Regression](https://www.learnmlacademy.com/learn/lasso-regression): Learn how Lasso regression uses an L1 penalty to shrink coefficients to zero, select features and control overfitting. Compare its behavior with Ridge.
-  - [Classification Algorithms Overview](https://www.learnmlacademy.com/learn/classification-intro): Categorize discrete target classes with decision boundaries and probabilities, with decision-boundary visuals, prediction cases, and metric calculations.
+  - [Classification Algorithms Overview](https://www.learnmlacademy.com/learn/classification-intro): Distinguish binary, multiclass and multilabel tasks, compare common classification algorithms and see how a model turns features into a class prediction.
   - [Logistic Regression](https://www.learnmlacademy.com/learn/logistic-regression): See how logistic regression turns a weighted sum into a probability. Explore the sigmoid function and how a threshold converts a score into a class.
-  - [Decision Trees](https://www.learnmlacademy.com/learn/decision-trees): Construct decision tree classifiers with Gini impurity and cost pruning, with decision-boundary visuals, prediction cases, and metric calculations.
+  - [Decision Trees](https://www.learnmlacademy.com/learn/decision-trees): Trace a decision tree from root to leaf. Compare Gini impurity with entropy, see how splits are chosen and learn how to control tree depth.
   - [Naive Bayes](https://www.learnmlacademy.com/learn/naive-bayes): Work through a prediction using Bayes’ theorem. Explore the independence assumption, compare Naive Bayes variants and handle zero probabilities.
-  - [K-Nearest Neighbors (KNN)](https://www.learnmlacademy.com/learn/knn): Implement K-Nearest Neighbors classification and Euclidean distance, with decision-boundary visuals, prediction cases, and metric calculations.
+  - [K-Nearest Neighbors (KNN)](https://www.learnmlacademy.com/learn/knn): Follow a KNN prediction from distance calculations to a vote or average. See how choosing k and scaling features affect classification and regression.
   - [Support Vector Machines (SVM)](https://www.learnmlacademy.com/learn/svm): See how an SVM chooses a decision boundary using support vectors. Compare hard and soft margins and explore how kernels handle nonlinear data.
 
 
@@ -74,11 +74,11 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 6
 - Lessons:
-  - [Random Forest](https://www.learnmlacademy.com/learn/random-forest): Train Random Forest ensembles with bootstrap aggregation and tree bagging, with model comparisons, tuning walkthroughs, and result interpretation.
+  - [Random Forest](https://www.learnmlacademy.com/learn/random-forest): See how random forests combine trees trained on bootstrap samples. Learn why random feature selection helps and how trees vote or average predictions.
   - [Bagging](https://www.learnmlacademy.com/learn/bagging): See how bootstrap samples create different training sets, why combining predictions reduces variance and how bagging differs from a random forest.
-  - [Boosting Overview](https://www.learnmlacademy.com/learn/boosting): Train sequential boosting ensembles that correct earlier errors iteratively, with model comparisons, tuning walkthroughs, and result interpretation.
+  - [Boosting Overview](https://www.learnmlacademy.com/learn/boosting): Compare how boosting and bagging combine weak learners. Follow successive models as they focus on earlier errors and explore common boosting algorithms.
   - [AdaBoost](https://www.learnmlacademy.com/learn/adaboost): Follow a loan example to see how AdaBoost changes sample weights after each error, combines weak learners and makes a final classification in Python.
-  - [Gradient Boosting](https://www.learnmlacademy.com/learn/gradient-boosting): Build Gradient Boosting models that fit successive pseudo-residuals, with model comparisons, tuning walkthroughs, and result interpretation.
+  - [Gradient Boosting](https://www.learnmlacademy.com/learn/gradient-boosting): Follow a gradient boosting model one tree at a time. Connect residuals to the negative gradient of the loss and see how the learning rate changes updates.
   - [XGBoost](https://www.learnmlacademy.com/learn/xgboost): Follow how XGBoost adds trees to improve earlier predictions. Explore its objective, regularization and efficiency, then try the algorithm in Python.
 
 
@@ -88,7 +88,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Total Lessons: 7
 - Lessons:
   - [K-Means Clustering](https://www.learnmlacademy.com/learn/kmeans): Learn how K-Means assigns points to the nearest centroid, updates cluster centers and measures distance. Follow the steps and try the method in Python.
-  - [Hierarchical Clustering](https://www.learnmlacademy.com/learn/hierarchical): Build agglomerative hierarchical tree dendrograms and compute linkages, with distance calculations, cluster visuals, and worked Python tasks.
+  - [Hierarchical Clustering](https://www.learnmlacademy.com/learn/hierarchical): Compare agglomerative and divisive clustering, explore how linkage affects which groups merge and read a dendrogram to choose a set of clusters.
   - [DBSCAN](https://www.learnmlacademy.com/learn/dbscan): Learn how DBSCAN groups nearby points by density. Identify core, border and noise points, choose eps and min_samples and try clustering in Python.
   - [Principal Component Analysis (PCA)](https://www.learnmlacademy.com/learn/pca): Use variance and covariance to understand how PCA creates new axes. Follow the steps to reduce dimensions and check how much variation is retained.
   - [t-SNE](https://www.learnmlacademy.com/learn/tsne): Explore how t-SNE maps high-dimensional data into two dimensions. Prepare inputs in Python and learn what nearby points in the plot can tell you.
@@ -103,10 +103,10 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Lessons:
   - [Train/Test Split](https://www.learnmlacademy.com/learn/train-test-split): Split data into training, validation and test sets with scikit-learn. Compare random, stratified, grouped and time-based splits to prevent data leakage.
   - [Cross-Validation](https://www.learnmlacademy.com/learn/cross-validation): See why a single train test split can mislead you. Compare validation strategies, count model fits in nested cross-validation and avoid data leakage.
-  - [Overfitting & Underfitting](https://www.learnmlacademy.com/learn/overfitting-underfitting): Diagnose model variance and bias issues using empirical learning curves, with metric calculations, threshold examples, and validation guidance.
-  - [Cost Functions](https://www.learnmlacademy.com/learn/cost-functions): Compare convex optimization landscapes and loss functions in machine learning, with equations, fitted examples, residual analysis, and Python practice.
-  - [Hyperparameter Tuning](https://www.learnmlacademy.com/learn/hyperparameter-tuning): Optimize machine learning hyperparameters using systematic tuning methods, with metric calculations, threshold examples, and validation guidance.
-  - [Grid & Random Search](https://www.learnmlacademy.com/learn/grid-random-search): Compare Grid Search exhaustive exploration against fast Random Search sweeps, with metric calculations, threshold examples, and validation guidance.
+  - [Overfitting & Underfitting](https://www.learnmlacademy.com/learn/overfitting-underfitting): Compare training and validation errors to diagnose overfitting and underfitting. See when to change model complexity or adjust regularization.
+  - [Cost Functions](https://www.learnmlacademy.com/learn/cost-functions): Turn prediction errors into a loss value. Compare absolute, squared and Huber losses and see how the choice affects sensitivity to outliers.
+  - [Hyperparameter Tuning](https://www.learnmlacademy.com/learn/hyperparameter-tuning): Distinguish parameters learned during training from settings you choose. Compare tuning strategies and use validation scores to select a model.
+  - [Grid & Random Search](https://www.learnmlacademy.com/learn/grid-random-search): Compare exhaustive and random sampling of hyperparameter combinations. See how search space size and the training budget affect which method to use.
   - [Confusion Matrix](https://www.learnmlacademy.com/learn/confusion-matrix): Read a confusion matrix, identify false positives and false negatives, then calculate accuracy, precision, recall and F1 from the same predictions.
   - [ROC-AUC](https://www.learnmlacademy.com/learn/roc-auc): Trace the true and false positive rates as a classification threshold changes. Calculate AUC from ranked pairs, including tied scores, and interpret it.
 
@@ -116,10 +116,10 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 4
 - Lessons:
-  - [ARIMA](https://www.learnmlacademy.com/learn/arima): Model non-stationary time series using ARIMA differencing and lag parameters, with forecast charts, lag calculations, and chronological test examples.
-  - [Moving Average](https://www.learnmlacademy.com/learn/moving-average): Smooth noisy temporal signals using Simple and Exponential Moving Averages, with forecast charts, lag calculations, and chronological test examples.
-  - [Exponential Smoothing](https://www.learnmlacademy.com/learn/exponential-smoothing): Forecast trends and seasonal cycles using Holt-Winters exponential smoothing, with forecast charts, lag calculations, and chronological test examples.
-  - [Forecasting Basics](https://www.learnmlacademy.com/learn/forecasting-basics): Understand time-series stationarity, autocorrelation, and lag features, with forecast charts, lag calculations, and chronological test examples.
+  - [ARIMA](https://www.learnmlacademy.com/learn/arima): Use a small time series to understand autoregression, differencing and moving averages. See why stationarity matters and what each ARIMA parameter does.
+  - [Moving Average](https://www.learnmlacademy.com/learn/moving-average): Choose a moving average window, compare simple, weighted and exponential smoothing and see how a rolling average differs from an MA(q) forecasting model.
+  - [Exponential Smoothing](https://www.learnmlacademy.com/learn/exponential-smoothing): See how recent observations affect a forecast. Compare simple exponential smoothing, Holt’s trend method and Holt-Winters seasonality in Python.
+  - [Forecasting Basics](https://www.learnmlacademy.com/learn/forecasting-basics): Identify trends and seasonal patterns, define the forecast origin and horizon and learn why testing a forecast requires keeping observations in time order.
 
 
 ### Module 9: 9. Advanced Learning Paradigms
@@ -127,9 +127,9 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 4
 - Lessons:
-  - [Semi-Supervised Learning](https://www.learnmlacademy.com/learn/semi-supervised): Leverage large unlabelled datasets with pseudo-labelling and label spreading, with reward calculations, policy examples, and agent-training exercises.
-  - [Online Learning](https://www.learnmlacademy.com/learn/online-learning): Stream machine learning updates continuously using incremental SGD algorithms, with reward calculations, policy examples, and agent-training exercises.
-  - [Reinforcement Learning (Advanced)](https://www.learnmlacademy.com/learn/reinforcement-learning-adv): Implement Deep Q-Networks and policy gradient algorithms for game agents, with reward calculations, policy examples, and agent-training exercises.
+  - [Semi-Supervised Learning](https://www.learnmlacademy.com/learn/semi-supervised): Follow an email classification example to see how a small labeled dataset and a larger unlabeled one can work together in semi-supervised learning.
+  - [Online Learning](https://www.learnmlacademy.com/learn/online-learning): Follow a fraud detection model as new transactions arrive. See how incremental updates work and why changes in the data can affect predictions.
+  - [Reinforcement Learning (Advanced)](https://www.learnmlacademy.com/learn/reinforcement-learning-adv): Trace one decision through the reinforcement learning loop. Learn how states, actions and rewards help an agent improve its policy over time.
   - [Multi-Armed Bandits](https://www.learnmlacademy.com/learn/multi-armed-bandits): Use a three-choice example to see how a bandit learns from rewards. Decide when to explore an uncertain option and when to exploit the best one so far.
 
 
@@ -139,29 +139,29 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Total Lessons: 24
 - Lessons:
   - [Deep Learning Basics and Model Types](https://www.learnmlacademy.com/learn/deep-learning-intro): Trace how a neural network turns pixels into a prediction. See how hidden layers learn features and why deep learning depends on data and computing power.
-  - [How Neural Networks Learn](https://www.learnmlacademy.com/learn/neural-networks): Follow how artificial neurons compute activations and update synaptic weights, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Essential Math for Neural Networks](https://www.learnmlacademy.com/learn/math-foundations-deep-learning): Master the linear algebra and multivariate calculus powering neural networks, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Activation Functions](https://www.learnmlacademy.com/learn/activation-functions): Compare non-linear activation functions including ReLU, LeakyReLU, and GeLU, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Tensors, Frameworks & GPUs](https://www.learnmlacademy.com/learn/tensors-frameworks-gpus): Manage multidimensional tensors and accelerate training on CUDA GPU hardware, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Loss Functions: MSE, MAE and Cross-Entropy](https://www.learnmlacademy.com/learn/loss-functions-deep-learning): Select optimal loss functions for deep regression, classification, and ranking, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Backpropagation and Automatic Differentiation](https://www.learnmlacademy.com/learn/backpropagation): Derive backpropagation step by step using the calculus chain rule in Python, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Training and Debugging a Neural Network](https://www.learnmlacademy.com/learn/neural-network-training-loop): Construct robust PyTorch training loops with validation and gradient tracking, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Optimizers and Learning-Rate Scheduling](https://www.learnmlacademy.com/learn/deep-learning-optimizers): Compare adaptive optimizers including AdamW, momentum, and cosine schedulers, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Initialization, Normalization and Stable Gradients](https://www.learnmlacademy.com/learn/weight-initialization): Prevent vanishing gradients with He initialization and Layer Normalization, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Regularization and Generalization](https://www.learnmlacademy.com/learn/deep-learning-regularization): Prevent deep neural network overfitting with dropout and weight decay penalties, with tensor walkthroughs, gradient calculations, and PyTorch practice.
-  - [Data Augmentation](https://www.learnmlacademy.com/learn/data-augmentation-deep-learning): Expand computer vision training datasets with affine transforms, with feature-map visuals, architecture comparisons, and image exercises.
-  - [CNNs and Image Classification](https://www.learnmlacademy.com/learn/cnn): Master convolutional kernels, feature maps, and pooling layers for vision, with feature-map visuals, architecture comparisons, and image exercises.
-  - [CNN Architectures: AlexNet to ResNet](https://www.learnmlacademy.com/learn/cnn-architectures-resnet): Understand deep residual connections and skip connections in ResNet networks, with feature-map visuals, architecture comparisons, and image exercises.
-  - [Object Detection, Segmentation and Grad-CAM](https://www.learnmlacademy.com/learn/object-detection): Detect bounding boxes and explain convolutional feature maps with Grad-CAM, with feature-map visuals, architecture comparisons, and image exercises.
-  - [Vision Transformers](https://www.learnmlacademy.com/learn/vision-transformers): Process image patches with Transformer self-attention using Vision Transformers, with feature-map visuals, architecture comparisons, and image exercises.
-  - [RNNs, LSTMs and GRUs](https://www.learnmlacademy.com/learn/rnn-lstm): Capture long-term temporal dependencies with LSTM and GRU gating mechanisms, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Sequence-to-Sequence Models and Attention](https://www.learnmlacademy.com/learn/attention-transformers-deep-learning): Understand encoder-decoder sequence modeling and Bahdanau attention alignments, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Transformers for Deep Learning](https://www.learnmlacademy.com/learn/transformers-deep-learning): Construct Transformer encoder and decoder stacks with positional encodings, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Autoencoders and Their Variants](https://www.learnmlacademy.com/learn/autoencoders): Compress high-dimensional data into bottleneck latent spaces with autoencoders, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Transfer Learning and Fine-Tuning](https://www.learnmlacademy.com/learn/transfer-learning): Adapt pretrained deep vision and language models to downstream tasks with LoRA, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Self-Supervised and Few-Shot Learning](https://www.learnmlacademy.com/learn/self-supervised-few-shot-learning): Train representations without labels using contrastive learning and few shots, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Graph Neural Networks](https://www.learnmlacademy.com/learn/graph-neural-networks): Process relational graph structures with message passing and node embeddings, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Saving, Loading & Deploying Deep Models](https://www.learnmlacademy.com/learn/saving-deploying-deep-models): Export PyTorch weights to ONNX runtimes and serve low-latency microservices, with sequence diagrams, attention calculations, and model-code exercises.
+  - [How Neural Networks Learn](https://www.learnmlacademy.com/learn/neural-networks): Follow an input through a neural network. See how weights, biases and activation functions produce a prediction and how training corrects errors.
+  - [Essential Math for Neural Networks](https://www.learnmlacademy.com/learn/math-foundations-deep-learning): Connect the shape of a neural network’s inputs to vectors, matrices and tensors. Learn how derivatives and gradients guide changes to the weights.
+  - [Activation Functions](https://www.learnmlacademy.com/learn/activation-functions): See why neural networks need nonlinear activation functions. Compare ReLU, sigmoid and tanh outputs and learn how each affects gradient flow.
+  - [Tensors, Frameworks & GPUs](https://www.learnmlacademy.com/learn/tensors-frameworks-gpus): Read tensor shapes and axes, compare elementwise operations with matrix multiplication and see how deep learning frameworks use GPUs for computation.
+  - [Loss Functions: MSE, MAE and Cross-Entropy](https://www.learnmlacademy.com/learn/loss-functions-deep-learning): Choose a loss for predicting a number or a class. See how mean squared error and cross-entropy measure different kinds of neural network mistakes.
+  - [Backpropagation and Automatic Differentiation](https://www.learnmlacademy.com/learn/backpropagation): Trace a prediction through the forward pass, calculate the loss and follow gradients backward to see how each weight contributed to the error.
+  - [Training and Debugging a Neural Network](https://www.learnmlacademy.com/learn/neural-network-training-loop): Follow a batch of data through prediction, loss calculation, backpropagation and a weight update. Learn how batches, iterations and epochs fit together.
+  - [Optimizers and Learning-Rate Scheduling](https://www.learnmlacademy.com/learn/deep-learning-optimizers): Start with a gradient descent update and see how momentum and adaptive learning rates change the path an optimizer takes toward lower loss.
+  - [Initialization, Normalization and Stable Gradients](https://www.learnmlacademy.com/learn/weight-initialization): See why zero weights cause problems in a neural network. Use fan-in, fan-out and variance to understand how Xavier and He initialization work.
+  - [Regularization and Generalization](https://www.learnmlacademy.com/learn/deep-learning-regularization): Compare training and validation behavior before choosing a regularizer. See how dropout, weight decay and early stopping can improve generalization.
+  - [Data Augmentation](https://www.learnmlacademy.com/learn/data-augmentation-deep-learning): Learn which transformations preserve a training label and which can change its meaning. See how useful variation helps a model handle new examples.
+  - [CNNs and Image Classification](https://www.learnmlacademy.com/learn/cnn): Follow an image through a CNN, from local filters and feature maps to a class prediction. See why convolution uses fewer weights than dense connections.
+  - [CNN Architectures: AlexNet to ResNet](https://www.learnmlacademy.com/learn/cnn-architectures-resnet): Trace the evolution of convolutional networks. Learn how successive designs changed the flow of features and why residual connections help deep networks.
+  - [Object Detection, Segmentation and Grad-CAM](https://www.learnmlacademy.com/learn/object-detection): Compare boxes and pixel masks, interpret a detector’s confidence score and calculate intersection over union to measure how well two regions overlap.
+  - [Vision Transformers](https://www.learnmlacademy.com/learn/vision-transformers): Split an image into patches, work out how patch size changes sequence length and follow the tokens through a vision transformer for classification.
+  - [RNNs, LSTMs and GRUs](https://www.learnmlacademy.com/learn/rnn-lstm): Follow the hidden state of a recurrent neural network over time. Compare how LSTM and GRU gates control which information to keep or forget.
+  - [Sequence-to-Sequence Models and Attention](https://www.learnmlacademy.com/learn/attention-transformers-deep-learning): See why a single context vector can limit an encoder-decoder model. Calculate attention weights and use them to combine information from input steps.
+  - [Transformers for Deep Learning](https://www.learnmlacademy.com/learn/transformers-deep-learning): Compare how tokens attend to their own sequence and to another sequence. Trace the flow of information through a transformer without recurrence.
+  - [Autoencoders and Their Variants](https://www.learnmlacademy.com/learn/autoencoders): Follow data through an encoder and decoder. See why an autoencoder can learn to copy its input and how denoising changes the training task.
+  - [Transfer Learning and Fine-Tuning](https://www.learnmlacademy.com/learn/transfer-learning): Decide when to freeze a pretrained model and when to update its weights. Plan training in stages and choose a learning rate for the backbone.
+  - [Self-Supervised and Few-Shot Learning](https://www.learnmlacademy.com/learn/self-supervised-few-shot-learning): See how models learn representations from unlabeled data, work through a contrastive loss calculation and explore learning from just a few labels.
+  - [Graph Neural Networks](https://www.learnmlacademy.com/learn/graph-neural-networks): Represent entities and relationships as nodes and edges. Trace how a graph neural network gathers messages from neighbors to update a node.
+  - [Saving, Loading & Deploying Deep Models](https://www.learnmlacademy.com/learn/saving-deploying-deep-models): Compare a training checkpoint with an inference artifact. Learn what to save alongside the weights and how to check predictions after loading a model.
 
 
 ### Module 11: 11. Advanced Deep Learning Topics
@@ -169,9 +169,9 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 3
 - Lessons:
-  - [State-Space Models](https://www.learnmlacademy.com/learn/state-space-models): Understand linear State-Space Models (SSMs) and selective Mamba scan layers, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Deep Learning for NLP](https://www.learnmlacademy.com/learn/deep-learning-nlp): Process natural language text using Word2Vec embeddings and subword tokenizers, with sequence diagrams, attention calculations, and model-code exercises.
-  - [Physics-Informed, KAN and Topological Networks](https://www.learnmlacademy.com/learn/pinn-kan-topological-networks): Solve differential equations with PINNs and learnable spline nets, with sequence diagrams, attention calculations, and model-code exercises.
+  - [State-Space Models](https://www.learnmlacademy.com/learn/state-space-models): Calculate a one-dimensional state update in Python. See how a state space model summarizes a sequence and what makes selective models like Mamba different.
+  - [Deep Learning for NLP](https://www.learnmlacademy.com/learn/deep-learning-nlp): Follow text from tokenization to numerical representations. See how neural networks use context to interpret words and handle language tasks.
+  - [Physics-Informed, KAN and Topological Networks](https://www.learnmlacademy.com/learn/pinn-kan-topological-networks): Explore how physics-informed networks use equations during training and compare their design with Kolmogorov–Arnold and topological neural networks.
 
 
 ### Module 12: 12. Generative AI
@@ -179,23 +179,23 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 17
 - Lessons:
-  - [What Is Generative AI?](https://www.learnmlacademy.com/learn/generative-ai-intro): Discover how Generative AI models synthesize novel text, images, and audio, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Generative vs Discriminative Models](https://www.learnmlacademy.com/learn/generative-vs-discriminative): Compare generative versus discriminative models with joint and conditional math, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [How Generative Models Learn and Generate New Data](https://www.learnmlacademy.com/learn/how-generative-models-learn): Understand how generative models estimate and sample distributions, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Variational Autoencoders for Generation](https://www.learnmlacademy.com/learn/vae): Implement Variational Autoencoders (VAEs) using the reparameterization trick, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Generative Adversarial Networks (GANs)](https://www.learnmlacademy.com/learn/gans): Train Generative Adversarial Networks (GANs) using minimax loss and DCGAN code, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Diffusion Models](https://www.learnmlacademy.com/learn/diffusion-models): Derive diffusion models from scratch using forward noise and reverse denoising, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Latent Diffusion and Stable Diffusion Architecture](https://www.learnmlacademy.com/learn/stable-latent-diffusion): Explore Latent Stable Diffusion architectures with UNet denoisers, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Controlling Diffusion Models](https://www.learnmlacademy.com/learn/controlling-diffusion-models): Control image generation with ControlNet and edge conditioning, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Fine-Tuning Image Generation Models](https://www.learnmlacademy.com/learn/finetuning-image-models): Fine-tune image diffusion models using LoRA weights and DreamBooth, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Multimodal Generative AI](https://www.learnmlacademy.com/learn/multimodal-ai): Connect text and visual modalities using CLIP contrastive encoders, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Audio, Speech, Music and Video Generation](https://www.learnmlacademy.com/learn/audio-music-video-generation): Synthesize realistic audio, speech, music, and video using modern diffusion, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Synthetic Data Generation](https://www.learnmlacademy.com/learn/synthetic-data): Generate privacy-preserving synthetic tabular and text datasets using CTGAN, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Evaluating Generative Models](https://www.learnmlacademy.com/learn/evaluating-generative-models): Evaluate generative image and text models using FID scores and perplexity, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Responsible Generative AI](https://www.learnmlacademy.com/learn/responsible-generative-ai): Implement responsible AI governance, synthetic watermarking, and bias detection, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Choosing the Right Generative Model](https://www.learnmlacademy.com/learn/choosing-generative-model): Select the optimal generative model architecture based on latency and fidelity, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Building Generative AI Applications](https://www.learnmlacademy.com/learn/building-genai-apps): Build production Generative AI applications with streaming APIs and caching, with diffusion diagrams, prompt experiments, and output-quality checks.
-  - [Deploying Generative AI Applications](https://www.learnmlacademy.com/learn/genai-deployment): Deploy generative AI models to production with auto-scaling systems, with diffusion diagrams, prompt experiments, and output-quality checks.
+  - [What Is Generative AI?](https://www.learnmlacademy.com/learn/generative-ai-intro): Explore how generative AI creates text, images and other outputs. Follow a prompt through a system and compare generation with prediction and retrieval.
+  - [Generative vs Discriminative Models](https://www.learnmlacademy.com/learn/generative-vs-discriminative): Use the word “offer” in 100 emails to compare generative and discriminative models. See how joint and conditional probabilities answer different questions.
+  - [How Generative Models Learn and Generate New Data](https://www.learnmlacademy.com/learn/how-generative-models-learn): Explore what a model learns from training examples, how a probability distribution describes patterns and how sampling can produce new examples.
+  - [Variational Autoencoders for Generation](https://www.learnmlacademy.com/learn/vae): Compare a VAE with a deterministic autoencoder. Work through the numbers behind reparameterization and see how a latent sample reaches the decoder.
+  - [Generative Adversarial Networks (GANs)](https://www.learnmlacademy.com/learn/gans): Follow the generator and discriminator through a training step. Calculate a loss from predictions and see how the two networks influence each other.
+  - [Diffusion Models](https://www.learnmlacademy.com/learn/diffusion-models): Calculate how a diffusion step adds noise to a single value. Follow the reverse process to see how a trained model turns noise into an image.
+  - [Latent Diffusion and Stable Diffusion Architecture](https://www.learnmlacademy.com/learn/stable-latent-diffusion): Follow an image into a smaller latent representation, see where text conditioning enters and compare diffusion training with text-to-image generation.
+  - [Controlling Diffusion Models](https://www.learnmlacademy.com/learn/controlling-diffusion-models): Calculate classifier-free guidance from two noise predictions. See how changing the guidance scale affects the influence of a prompt during generation.
+  - [Fine-Tuning Image Generation Models](https://www.learnmlacademy.com/learn/finetuning-image-models): Compare three ways to adapt an image model, choose suitable training examples and follow how a LoRA adapter changes the model during generation.
+  - [Multimodal Generative AI](https://www.learnmlacademy.com/learn/multimodal-ai): Work through a similarity calculation for text and image representations. See how alignment lets a model connect information across different media.
+  - [Audio, Speech, Music and Video Generation](https://www.learnmlacademy.com/learn/audio-music-video-generation): Compare how models represent speech, music and video. Explore why timing matters and how changes between frames affect the motion viewers see.
+  - [Synthetic Data Generation](https://www.learnmlacademy.com/learn/synthetic-data): Compare four ways to generate synthetic examples. Distinguish data augmentation from a synthetic dataset and learn how to check whether the data is useful.
+  - [Evaluating Generative Models](https://www.learnmlacademy.com/learn/evaluating-generative-models): Design a test set for tasks with several acceptable answers. Compare quality measures and identify failures that a single average score can hide.
+  - [Responsible Generative AI](https://www.learnmlacademy.com/learn/responsible-generative-ai): Define the intended uses of a generative AI application, calculate a risk priority and decide where to put controls throughout the workflow.
+  - [Choosing the Right Generative Model](https://www.learnmlacademy.com/learn/choosing-generative-model): Turn application requirements into selection criteria, shortlist model families and compare the tradeoffs that matter for the task you need to solve.
+  - [Building Generative AI Applications](https://www.learnmlacademy.com/learn/building-genai-apps): Define a successful outcome, choose what context to retrieve and combine instructions with checks on the generated response to complete a user task.
+  - [Deploying Generative AI Applications](https://www.learnmlacademy.com/learn/genai-deployment): Compare a hosted API with running an open model yourself. Learn where to keep provider settings and how to plan for reliability and cost in production.
 
 
 ### Module 13: 13. Large Language Models
@@ -203,22 +203,22 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 16
 - Lessons:
-  - [What Are Large Language Models? From N-Grams to Modern LLMs](https://www.learnmlacademy.com/learn/llm-intro): Understand modern Large Language Model architectures and pretraining, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Tokens, Embeddings & Context Windows](https://www.learnmlacademy.com/learn/tokenization-embeddings): Master Byte-Pair Encoding (BPE) tokenization, rotary embeddings, and context, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Transformer Architecture & LLM Model Families](https://www.learnmlacademy.com/learn/transformers-attention): Understand Transformer multi-head self-attention mechanics and QKV math, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [How LLMs Generate Text: Next-Token Prediction & Decoding](https://www.learnmlacademy.com/learn/text-generation-decoding): Control LLM text generation using temperature, top-k, top-p, and beam search, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Prompt Engineering, Structured Outputs & Function Calling](https://www.learnmlacademy.com/learn/prompt-engineering): Design production prompts with few-shot examples and output schemas, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [How LLMs Are Trained: Data, Pretraining, Scale & Compute](https://www.learnmlacademy.com/learn/pretraining-finetuning): Explore how modern foundation LLMs are pretrained at scale on massive compute, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Fine-Tuning & Alignment: SFT, RLHF and LoRA](https://www.learnmlacademy.com/learn/instruction-tuning-rlhf): Fine-tune LLMs efficiently using Supervised Fine-Tuning (SFT) and LoRA adapters, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Retrieval-Augmented Generation (RAG)](https://www.learnmlacademy.com/learn/rag): Understand Retrieval-Augmented Generation (RAG): indexing vs query phases, source attribution, failure boundaries, diagrams, and self-check quiz.
-  - [Semantic Search with Embeddings](https://www.learnmlacademy.com/learn/semantic-search-embeddings): Build semantic search engines using dense neural embeddings and cosine, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Vector Databases](https://www.learnmlacademy.com/learn/vector-databases): Select and query vector databases using HNSW indexing and metadata filtering, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Advanced RAG: Chunking, Retrieval, Reranking & Evaluation](https://www.learnmlacademy.com/learn/advanced-rag): Optimize RAG pipelines with chunking, rerankers, and hybrid search, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Evaluating LLMs, Benchmarks & Model Selection](https://www.learnmlacademy.com/learn/llm-evaluation): Evaluate LLM accuracy using MMLU benchmarks and automated judges, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Hallucinations, Guardrails & Responsible LLM Use](https://www.learnmlacademy.com/learn/llm-hallucinations-safety): Detect and eliminate LLM hallucinations using guardrails and filters, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Reasoning Models & Test-Time Compute](https://www.learnmlacademy.com/learn/reasoning-models): Understand reasoning models, chain-of-thought prompting, and test-time compute, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [Efficient LLM Inference & Serving](https://www.learnmlacademy.com/learn/efficient-llm-serving): Serve LLMs at scale with vLLM PagedAttention, KV cache reuse, and quantization, with token walkthroughs, prompt design tasks, and retrieval exercises.
-  - [LLMOps & Building Production LLM Applications](https://www.learnmlacademy.com/learn/llmops): Deploy and monitor enterprise LLM applications with tracing and latency budgets, with token walkthroughs, prompt design tasks, and retrieval exercises.
+  - [What Are Large Language Models? From N-Grams to Modern LLMs](https://www.learnmlacademy.com/learn/llm-intro): Start with autocomplete to understand tokens, training and next-token prediction. See how a large language model turns a sequence of words into a response.
+  - [Tokens, Embeddings & Context Windows](https://www.learnmlacademy.com/learn/tokenization-embeddings): Trace a sentence from text to token IDs and embedding vectors. See how token counts determine what fits into a language model’s context window.
+  - [Transformer Architecture & LLM Model Families](https://www.learnmlacademy.com/learn/transformers-attention): Follow one token through an attention calculation. See how queries and keys produce matching scores and how attention weights combine the values.
+  - [How LLMs Generate Text: Next-Token Prediction & Decoding](https://www.learnmlacademy.com/learn/text-generation-decoding): Compare greedy decoding and sampling. See how temperature, top-k and top-p change which tokens a language model can choose for the next word or word part.
+  - [Prompt Engineering, Structured Outputs & Function Calling](https://www.learnmlacademy.com/learn/prompt-engineering): Build a four-part prompt, compare zero-shot and few-shot examples and see how to request structured responses that an application can check.
+  - [How LLMs Are Trained: Data, Pretraining, Scale & Compute](https://www.learnmlacademy.com/learn/pretraining-finetuning): Follow text through dataset preparation and next-token training. Learn how loss guides parameter updates and why model scale affects the compute needed.
+  - [Fine-Tuning & Alignment: SFT, RLHF and LoRA](https://www.learnmlacademy.com/learn/instruction-tuning-rlhf): Compare learning from demonstrations with learning from preferences. See how LoRA adapts a language model by training a small set of parameters.
+  - [Retrieval-Augmented Generation (RAG)](https://www.learnmlacademy.com/learn/rag): Follow a document from indexing to an answer. See how retrieval gives a language model relevant evidence and how to trace a reply to its source.
+  - [Semantic Search with Embeddings](https://www.learnmlacademy.com/learn/semantic-search-embeddings): See why keyword matching can miss a relevant passage. Convert text to vectors and compare their direction with cosine similarity to rank search results.
+  - [Vector Databases](https://www.learnmlacademy.com/learn/vector-databases): Explore what a vector database stores for each passage. Compare exact and approximate nearest neighbor search and use metadata to narrow the results.
+  - [Advanced RAG: Chunking, Retrieval, Reranking & Evaluation](https://www.learnmlacademy.com/learn/advanced-rag): Diagnose why relevant evidence goes missing in a RAG pipeline. Compare chunk sizes, combine keyword and vector search and rerank retrieved passages.
+  - [Evaluating LLMs, Benchmarks & Model Selection](https://www.learnmlacademy.com/learn/llm-evaluation): Turn product requirements into measurable tests for a language model. Separate mandatory checks from quality scores and compare candidate responses.
+  - [Hallucinations, Guardrails & Responsible LLM Use](https://www.learnmlacademy.com/learn/llm-hallucinations-safety): Recognize four ways a language model response can fail. Check claims against source passages and choose guardrails for handling unreliable output.
+  - [Reasoning Models & Test-Time Compute](https://www.learnmlacademy.com/learn/reasoning-models): Work through a best-of-four example, compare candidate answers and see when extra computation and an external verifier can improve a model’s response.
+  - [Efficient LLM Inference & Serving](https://www.learnmlacademy.com/learn/efficient-llm-serving): Estimate KV cache memory and compare time to first token with later token delays. See how quantization and batching affect inference cost and speed.
+  - [LLMOps & Building Production LLM Applications](https://www.learnmlacademy.com/learn/llmops): Learn which parts of an LLM application to version. Connect offline tests with production monitoring to identify what changed when quality declines.
 
 
 ### Module 14: 14. Agentic AI
@@ -226,22 +226,22 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 16
 - Lessons:
-  - [What Is Agentic AI? Agents, Workflows & Types](https://www.learnmlacademy.com/learn/agentic-ai-intro): Learn autonomous AI agent architectures and deterministic workflows, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Tool Calling & Reliable Tool Design](https://www.learnmlacademy.com/learn/tool-calling): Master AI agent tool calling, schema validation, and safe error retries, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Build a Simple AI Agent End-to-End](https://www.learnmlacademy.com/learn/building-ai-agent): Build an autonomous AI agent from scratch with step-by-step reasoning, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Planning, ReAct & Reflection](https://www.learnmlacademy.com/learn/planning-reflection): Implement AI agent planning loops, ReAct reasoning, and self-reflection, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Context Engineering for Agents](https://www.learnmlacademy.com/learn/agent-context-engineering): Optimize AI agent context windows with token budgets and smart compaction, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Memory in AI Agents: Short-Term, Long-Term & Persistence](https://www.learnmlacademy.com/learn/agent-memory): Design AI agent memory using short-term state and long-term vector storage, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Agent Workflows, State Machines & Graphs](https://www.learnmlacademy.com/learn/agent-state-graphs): Build reliable agent workflows, cyclical state graphs, and checkpoints, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Durable & Long-Running Agents with Human-in-the-Loop](https://www.learnmlacademy.com/learn/durable-long-running-agents): Implement durable long-running AI agents with human-in-the-loop checkpoints, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Agentic RAG](https://www.learnmlacademy.com/learn/agentic-rag): Build agentic RAG systems with intelligent routing and verification, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Multi-Agent Systems, Handoffs & Agent Communication](https://www.learnmlacademy.com/learn/multi-agent-systems): Architect multi-agent systems with role delegation, handoffs, and consensus, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Model Context Protocol (MCP) & Agent Interoperability](https://www.learnmlacademy.com/learn/model-context-protocol): Implement Model Context Protocol (MCP) clients and servers for AI tools, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Agent Frameworks: LangGraph, CrewAI & AutoGen](https://www.learnmlacademy.com/learn/agent-frameworks): Compare top AI agent frameworks including LangGraph, CrewAI, and AutoGen, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Browser, Computer-Use & Code-Executing Agents](https://www.learnmlacademy.com/learn/browser-computer-use-agents): Build browser automation and computer-use AI agents with safe sandboxing, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Agent Security, Guardrails & Failure Recovery](https://www.learnmlacademy.com/learn/agent-security): Secure AI agents against prompt injection, privilege escalation, and loops, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Evaluating Agents: Task Success, Safety, Trajectories & Benchmarks](https://www.learnmlacademy.com/learn/agent-evaluation-safety): Evaluate AI agent performance with trajectory benchmarks and safety metrics, with workflow diagrams, tool-use traces, and safety-focused exercises.
-  - [Agent Observability, Cost, Latency & Deployment](https://www.learnmlacademy.com/learn/agent-observability-deployment): Monitor production AI agents with distributed tracing, latency, and cost alerts, with workflow diagrams, tool-use traces, and safety-focused exercises.
+  - [What Is Agentic AI? Agents, Workflows & Types](https://www.learnmlacademy.com/learn/agentic-ai-intro): Follow an agent from a user request to a tool call and a stopping point. See how goals, observations and limits shape each decision in the loop.
+  - [Tool Calling & Reliable Tool Design](https://www.learnmlacademy.com/learn/tool-calling): Trace a proposed tool call through input validation, permission checks and execution. See how the result informs the agent’s next decision.
+  - [Build a Simple AI Agent End-to-End](https://www.learnmlacademy.com/learn/building-ai-agent): Build a small agent that looks up documentation, checks the evidence and stops when it has an answer or reaches a limit on the work it can do.
+  - [Planning, ReAct & Reflection](https://www.learnmlacademy.com/learn/planning-reflection): Turn a goal into steps an agent can check. Compare planning, acting and reflecting on a result to decide when to revise the plan or finish.
+  - [Context Engineering for Agents](https://www.learnmlacademy.com/learn/agent-context-engineering): Choose which instructions, retrieved facts and previous results an agent needs for the next decision. Assemble them within a limited context window.
+  - [Memory in AI Agents: Short-Term, Long-Term & Persistence](https://www.learnmlacademy.com/learn/agent-memory): Decide what an agent should remember, when to retrieve it and when to forget it. Follow information through a memory write and a later lookup.
+  - [Agent Workflows, State Machines & Graphs](https://www.learnmlacademy.com/learn/agent-state-graphs): Map an agent’s possible actions to nodes and transitions. Use shared state, conditions and stopping rules to make the workflow easier to test.
+  - [Durable & Long-Running Agents with Human-in-the-Loop](https://www.learnmlacademy.com/learn/durable-long-running-agents): Learn how to save an agent’s progress with checkpoints, wait for human approval and resume a task after failure without duplicating completed work.
+  - [Agentic RAG](https://www.learnmlacademy.com/learn/agentic-rag): Follow an agent as it retrieves passages, judges the evidence and decides whether to search again, answer the question or stop with insufficient support.
+  - [Multi-Agent Systems, Handoffs & Agent Communication](https://www.learnmlacademy.com/learn/multi-agent-systems): Compare asking a specialist agent for help with transferring control of a task. Learn what information to pass along and how to check the result.
+  - [Model Context Protocol (MCP) & Agent Interoperability](https://www.learnmlacademy.com/learn/model-context-protocol): Trace how an application discovers and calls a tool through an MCP server. Learn where the client, server and underlying service each fit.
+  - [Agent Frameworks: LangGraph, CrewAI & AutoGen](https://www.learnmlacademy.com/learn/agent-frameworks): Compare agent frameworks by the control your application needs. Consider tool use, workflow state, recovery and human review before choosing one.
+  - [Browser, Computer-Use & Code-Executing Agents](https://www.learnmlacademy.com/learn/browser-computer-use-agents): Follow a browser agent as it observes a page, takes a limited action and checks the result. Learn when a direct tool is a better fit for the task.
+  - [Agent Security, Guardrails & Failure Recovery](https://www.learnmlacademy.com/learn/agent-security): Learn how to keep retrieved content separate from trusted instructions. Check permissions and require approval before an agent takes a sensitive action.
+  - [Evaluating Agents: Task Success, Safety, Trajectories & Benchmarks](https://www.learnmlacademy.com/learn/agent-evaluation-safety): Measure task success and inspect the actions an agent took along the way. Use test cases and benchmarks to catch unsafe steps even with a correct answer.
+  - [Agent Observability, Cost, Latency & Deployment](https://www.learnmlacademy.com/learn/agent-observability-deployment): Follow a request through model decisions, tool calls and outcomes. Use traces to diagnose failures and decide when an agent is ready to deploy.
 
 
 ### Module 15: 15. Projects
@@ -249,14 +249,14 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 8
 - Lessons:
-  - [Customer Churn Prediction — End-to-End ML Project](https://www.learnmlacademy.com/learn/project-customer-churn): Build an end-to-end customer churn prediction pipeline with scikit-learn, with reproducible setup, model evaluation, and an end-to-end project task.
-  - [Credit Risk Prediction with Explainable ML](https://www.learnmlacademy.com/learn/project-credit-risk): Predict loan defaults with gradient boosted trees and explainable SHAP values, with reproducible setup, model evaluation, and an end-to-end project task.
-  - [Sales Forecasting — End-to-End Time-Series Project](https://www.learnmlacademy.com/learn/project-sales-forecasting): Forecast multi-store retail sales using lag features and chronological splits, with reproducible setup, model evaluation, and an end-to-end project task.
+  - [Customer Churn Prediction — End-to-End ML Project](https://www.learnmlacademy.com/learn/project-customer-churn): Train a classifier to estimate whether a customer will leave. Use churn probabilities and retention costs to decide when an intervention makes sense.
+  - [Credit Risk Prediction with Explainable ML](https://www.learnmlacademy.com/learn/project-credit-risk): Build a model to estimate the probability of default over a defined period. Explore how to explain its output and use it in a responsible review process.
+  - [Sales Forecasting — End-to-End Time-Series Project](https://www.learnmlacademy.com/learn/project-sales-forecasting): Forecast six months of retail sales, compare a seasonal model with a simple baseline and check forecast errors before planning inventory.
   - [Image Classification with Transfer Learning](https://www.learnmlacademy.com/learn/project-image-classification): Plan an image classification project using transfer learning. Follow the workflow from preparing images and setup to evaluating predictions.
-  - [Build a Generative AI Application End-to-End](https://www.learnmlacademy.com/learn/project-genai-app): Develop an interactive Generative AI application with streaming responses, with reproducible setup, model evaluation, and an end-to-end project task.
-  - [Build a Document Q&A System with RAG](https://www.learnmlacademy.com/learn/project-rag-document-qa): Construct an enterprise PDF question-answering system using RAG retrieval, with reproducible setup, model evaluation, and an end-to-end project task.
-  - [Build an AI Agent with Tools & Memory](https://www.learnmlacademy.com/learn/project-ai-agent): Implement a fully autonomous AI agent with tool execution and memory state, with reproducible setup, model evaluation, and an end-to-end project task.
-  - [Build a Multi-Agent Research Assistant](https://www.learnmlacademy.com/learn/project-multi-agent-research): Coordinate multi-agent workflows for automated web research and fact synthesis, with reproducible setup, model evaluation, and an end-to-end project task.
+  - [Build a Generative AI Application End-to-End](https://www.learnmlacademy.com/learn/project-genai-app): Turn a user request into a structured response. Build checks for parsing, schema validation and retries so the application can handle unreliable output.
+  - [Build a Document Q&A System with RAG](https://www.learnmlacademy.com/learn/project-rag-document-qa): Retrieve evidence from local documents, show the sources behind an answer and handle questions the documents cannot support in this practical RAG project.
+  - [Build an AI Agent with Tools & Memory](https://www.learnmlacademy.com/learn/project-ai-agent): Create a local support agent that checks an order, uses short-term state and retrieves a saved preference. Set limits for when the agent must stop.
+  - [Build a Multi-Agent Research Assistant](https://www.learnmlacademy.com/learn/project-multi-agent-research): Coordinate two research tasks using local sources. Check the evidence for conflicts and combine verified findings into an answer with citations.
 
 
 ### Module 16: 16. AI Engineering & MLOps
@@ -264,14 +264,14 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 8
 - Lessons:
-  - [AI Engineering & MLOps: From Notebook to Production](https://www.learnmlacademy.com/learn/ai-engineering-mlops): Transition machine learning models from prototype notebooks to production APIs, with pipeline maps, deployment choices, and production reliability checks.
-  - [Production Data, Feature & ML Pipelines](https://www.learnmlacademy.com/learn/ml-data-feature-pipelines): Build scalable ML data and feature pipelines with automated schema validation, with pipeline maps, deployment choices, and production reliability checks.
-  - [Experiment Tracking, Reproducibility, Lineage & Model Registry](https://www.learnmlacademy.com/learn/experiment-tracking-model-registry): Track machine learning experiments and manage model versions using MLflow, with pipeline maps, deployment choices, and production reliability checks.
-  - [Batch, Online & Streaming Inference Architectures](https://www.learnmlacademy.com/learn/batch-online-inference): Design batch, real-time online, and event streaming inference architectures, with pipeline maps, deployment choices, and production reliability checks.
-  - [Testing, CI/CD & Continuous Training for ML](https://www.learnmlacademy.com/learn/ml-cicd-continuous-training): Implement automated CI/CD pipelines and continuous retraining, with pipeline maps, deployment choices, and production reliability checks.
-  - [ML Monitoring, Data Drift & Model Decay](https://www.learnmlacademy.com/learn/ml-monitoring-drift): Detect data drift, concept drift, and performance decay using Evidently metrics, with pipeline maps, deployment choices, and production reliability checks.
-  - [Production AI Reliability, Security, Cost & Governance](https://www.learnmlacademy.com/learn/production-ai-reliability): Ensure production AI system reliability, cost optimization, and API security, with pipeline maps, deployment choices, and production reliability checks.
-  - [End-to-End ML/AI System Design](https://www.learnmlacademy.com/learn/ml-system-design): Master end-to-end ML system design interviews with scalable architectures, with pipeline maps, deployment choices, and production reliability checks.
+  - [AI Engineering & MLOps: From Notebook to Production](https://www.learnmlacademy.com/learn/ai-engineering-mlops): Follow a prediction from a notebook to a running service. Explore the roles of model development, deployment and monitoring in a production ML system.
+  - [Production Data, Feature & ML Pipelines](https://www.learnmlacademy.com/learn/ml-data-feature-pipelines): Define a feature consistently for training and inference. See how event time, data availability and pipeline checks affect what a model can use.
+  - [Experiment Tracking, Reproducibility, Lineage & Model Registry](https://www.learnmlacademy.com/learn/experiment-tracking-model-registry): Trace a deployed model back to its training run. Learn how to record settings, artifacts and lineage and manage model versions in a registry.
+  - [Batch, Online & Streaming Inference Architectures](https://www.learnmlacademy.com/learn/batch-online-inference): Choose how to serve predictions based on when users need them. Compare batch and online inference by latency, throughput and serving architecture.
+  - [Testing, CI/CD & Continuous Training for ML](https://www.learnmlacademy.com/learn/ml-cicd-continuous-training): Distinguish testing code, deploying changes and retraining a model. Use release checks to decide whether a new model is ready for production.
+  - [ML Monitoring, Data Drift & Model Decay](https://www.learnmlacademy.com/learn/ml-monitoring-drift): Distinguish service health from changes in input data and prediction quality. Learn what to measure when a deployed model’s behavior changes.
+  - [Production AI Reliability, Security, Cost & Governance](https://www.learnmlacademy.com/learn/production-ai-reliability): Plan for dependency failures in an AI service. Learn how to measure reliability, manage access and control costs while keeping the application useful.
+  - [End-to-End ML/AI System Design](https://www.learnmlacademy.com/learn/ml-system-design): Design a fraud decision service around a response deadline. Calculate serving capacity, plan for failures and keep model training off the prediction path.
 
 
 ### Module 17: 17. Career & Interview Preparation
@@ -279,21 +279,21 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Canonical URL: https://www.learnmlacademy.com/curriculum
 - Total Lessons: 15
 - Lessons:
-  - [Choose Your AI & Data Career](https://www.learnmlacademy.com/learn/ai-data-career-paths): Navigate high-growth AI and data science career paths, salaries, and skills, with skill checklists, worked cases, and role-specific interview drills.
-  - [Machine Learning Engineer Roadmap](https://www.learnmlacademy.com/learn/ml-engineer-roadmap): Follow the comprehensive 2026 Machine Learning Engineer roadmap, with skill checklists, worked cases, and role-specific interview drills.
-  - [AI Engineer Roadmap](https://www.learnmlacademy.com/learn/ai-engineer-roadmap): Master the 2026 AI Engineer curriculum covering LLMs, RAG, and agent frameworks, with skill checklists, worked cases, and role-specific interview drills.
-  - [Generative AI / LLM Engineer Roadmap](https://www.learnmlacademy.com/learn/genai-llm-engineer-roadmap): Accelerate your career with the Generative AI and LLM Engineer roadmap, with skill checklists, worked cases, and role-specific interview drills.
-  - [Data Scientist Roadmap](https://www.learnmlacademy.com/learn/data-scientist-roadmap): Explore the modern Data Scientist roadmap covering statistics and ML, with skill checklists, worked cases, and role-specific interview drills.
+  - [Choose Your AI & Data Career](https://www.learnmlacademy.com/learn/ai-data-career-paths): Compare four roles by what practitioners build, the skills they use and the problems they solve. Use a self-assessment to choose a learning path.
+  - [Machine Learning Engineer Roadmap](https://www.learnmlacademy.com/learn/ml-engineer-roadmap): Follow a 15-stage path through machine learning engineering. See how deeply to study each skill and which portfolio examples demonstrate readiness.
+  - [AI Engineer Roadmap](https://www.learnmlacademy.com/learn/ai-engineer-roadmap): Compare AI engineering with related roles, identify which skills to prioritize and select portfolio work that demonstrates how you build AI applications.
+  - [Generative AI / LLM Engineer Roadmap](https://www.learnmlacademy.com/learn/genai-llm-engineer-roadmap): Plan what to learn for a generative AI engineering role. Use a sequence of four portfolio projects to develop your skills and check your readiness.
+  - [Data Scientist Roadmap](https://www.learnmlacademy.com/learn/data-scientist-roadmap): Compare data scientist and machine learning engineer responsibilities. Identify which skills to learn first and how to show them in a portfolio.
   - [How AI/ML Interviews Work & How to Prepare](https://www.learnmlacademy.com/learn/interview-preparation-strategy): Build a weekly practice plan for machine learning interviews. Identify gaps in your skills, rehearse technical answers and explain your project decisions.
-  - [ML, Statistics & Model Evaluation Interview Questions](https://www.learnmlacademy.com/learn/ml-interview-questions): Ace machine learning interviews with top 100 solved theory and math questions, with skill checklists, worked cases, and role-specific interview drills.
-  - [Deep Learning Interview Questions](https://www.learnmlacademy.com/learn/deep-learning-interview-questions): Master essential Deep Learning interview questions on CNNs and LLMs, with skill checklists, worked cases, and role-specific interview drills.
-  - [Generative AI, LLM & RAG Interview Questions](https://www.learnmlacademy.com/learn/genai-llm-rag-interview): Prepare for Generative AI, LLM, and RAG interview rounds with solved questions, with skill checklists, worked cases, and role-specific interview drills.
-  - [Agentic AI Interview Questions](https://www.learnmlacademy.com/learn/agentic-ai-interview): Prepare for Agentic AI interviews covering tool design and memory, with skill checklists, worked cases, and role-specific interview drills.
-  - [Python Coding for AI/ML Interviews](https://www.learnmlacademy.com/learn/python-ai-ml-interview): Practice essential Python coding problems asked in machine learning interviews, with skill checklists, worked cases, and role-specific interview drills.
-  - [SQL for AI/Data Interviews](https://www.learnmlacademy.com/learn/sql-ai-data-interview): Solve practical SQL interview questions using window functions and aggregations, with skill checklists, worked cases, and role-specific interview drills.
-  - [ML & AI System Design Interviews](https://www.learnmlacademy.com/learn/ml-ai-system-design-interview): Design scalable ML systems during interviews using proven structural frameworks, with skill checklists, worked cases, and role-specific interview drills.
-  - [MLOps, Production & Debugging Interview Scenarios](https://www.learnmlacademy.com/learn/mlops-production-interview): Prepare for MLOps technical interviews with real-world debugging scenarios, with skill checklists, worked cases, and role-specific interview drills.
-  - [Project Deep-Dive, Resume & Behavioral Interviews](https://www.learnmlacademy.com/learn/behavioral-project-interview): Master behavioral and project deep-dive interviews using the STAR method, with skill checklists, worked cases, and role-specific interview drills.
+  - [ML, Statistics & Model Evaluation Interview Questions](https://www.learnmlacademy.com/learn/ml-interview-questions): Practice explaining model choices, handling imbalanced data and selecting metrics based on the cost of errors with 23 detailed interview answers.
+  - [Deep Learning Interview Questions](https://www.learnmlacademy.com/learn/deep-learning-interview-questions): Practice explaining neural network behavior, the cost of self-attention and transformer design choices with 19 deep learning questions and answers.
+  - [Generative AI, LLM & RAG Interview Questions](https://www.learnmlacademy.com/learn/genai-llm-rag-interview): Prepare for questions on retrieval quality, hybrid search and prompt injection. Follow detailed answers that trace evidence through a RAG application.
+  - [Agentic AI Interview Questions](https://www.learnmlacademy.com/learn/agentic-ai-interview): Practice explaining safe tool calls, retries and human approval in agent workflows. Review 21 questions with detailed answers and examples.
+  - [Python Coding for AI/ML Interviews](https://www.learnmlacademy.com/learn/python-ai-ml-interview): Practice merging sorted lists, validating brackets and tracking a streaming median. Use 15 solved Python exercises to explain and test your approach.
+  - [SQL for AI/Data Interviews](https://www.learnmlacademy.com/learn/sql-ai-data-interview): Practice SQL for retention, rolling active users, experiments and sessions. Solve 16 exercises using a shared schema and check your result counts.
+  - [ML & AI System Design Interviews](https://www.learnmlacademy.com/learn/ml-ai-system-design-interview): Apply a 14-part design framework to 16 interview cases, including recommendation feeds and search autocomplete. Explain tradeoffs in the serving design.
+  - [MLOps, Production & Debugging Interview Scenarios](https://www.learnmlacademy.com/learn/mlops-production-interview): Practice diagnosing retrieval failures, silent model regressions and GPU memory problems. Review 17 scenarios and explain what evidence to check first.
+  - [Project Deep-Dive, Resume & Behavioral Interviews](https://www.learnmlacademy.com/learn/behavioral-project-interview): Prepare for 14 project and behavioral prompts. Use the STAR method to explain your decisions, show evidence of results and clarify your contribution.
 
 
 ---

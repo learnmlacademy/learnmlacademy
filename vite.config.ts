@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
+import { lessonQuizzes } from './scripts/lesson-quizzes';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -10,6 +11,7 @@ export default defineConfig({
   base: '/',
   plugins: [
     react(),
+    lessonQuizzes(),
     tailwindcss(),
     {
       name: 'python-worker-preview-policy',
@@ -42,17 +44,12 @@ export default defineConfig({
           if (id.includes('node_modules/lucide-react/')) {
             return 'vendor-lucide';
           }
-          if (id.includes('agenticTutorialLabs.json') || id.includes('genaiTutorialLabs.json') || id.includes('llmTutorialLabs.json')) {
-            return 'modernai-labs-data';
-          }
+          if (id.endsWith('TutorialLabs.json')) return path.basename(id, '.json');
           if (id.includes('agenticLessonDetails') || id.includes('agenticLessonEnhancements')) {
             return 'modernai-agentic-details';
           }
           // Keep the shared preload helper out of feature-specific diagram bundles.
           if (id.includes('vite/preload-helper')) return 'preload-helper';
-          if (id.includes('src/data/quizzes') || id.includes('Quizzes.ts')) {
-            return 'data-quizzes';
-          }
         },
       },
     },
