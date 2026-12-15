@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
+import React, { createContext, startTransition, useContext, useEffect, useState, useMemo, useCallback } from 'react';
 import { curriculum, Category, SubTopic } from '../data/curriculum';
 import { knownCompletedIds } from '../utils/progressBackup';
 
@@ -67,8 +67,12 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [lastVisitedTopicId, setLastVisitedState] = useState<string | null>(null);
 
   useEffect(() => {
-    setCompletedLessons(getInitialCompletedLessons());
-    setLastVisitedState(getInitialLastVisited());
+    // Restoring local progress should not replace a prerendered lesson with
+    // the route fallback while React is still hydrating its lazy components.
+    startTransition(() => {
+      setCompletedLessons(getInitialCompletedLessons());
+      setLastVisitedState(getInitialLastVisited());
+    });
   }, []);
 
   // Sync state changes to localStorage and dispatch custom event

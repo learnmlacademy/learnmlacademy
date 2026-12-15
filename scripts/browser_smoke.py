@@ -160,7 +160,28 @@ def check_returning_learner_hydration(driver: webdriver.Chrome) -> None:
         "localStorage.setItem('learnml_last_visited_topic', 'train-test-split'); "
         "localStorage.setItem('learnml_analytics_consent_v1', 'denied');"
     )
-    driver.get(BASE + "/learn/train-test-split")
+    # Detect even a short replacement of the HTML during progress restoration.
+    probe = driver.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": """
+        window.sawRouteFallback = false;
+        const observer = new MutationObserver(() => {
+            if (document.querySelector('[aria-label="Loading page"]')) {
+                window.sawRouteFallback = true;
+            }
+        });
+        observer.observe(document, {childList: true, subtree: true});
+    """})
+    try:
+        driver.get(BASE + "/learn/train-test-split")
+    finally:
+        driver.execute_cdp_cmd("Page.removeScriptToEvaluateOnNewDocument", {"identifier": probe["identifier"]})
+    WebDriverWait(driver, 20).until(lambda d: d.execute_script("""
+        return [...document.querySelectorAll('main header button')].some(
+            button => button.textContent.trim() === 'Completed'
+        )
+    """), "Saved lesson completion did not return")
+    assert driver.execute_script("return window.sawRouteFallback === false"), (
+        "Restoring progress replaced prerendered content with a route fallback"
+    )
     WebDriverWait(driver, 25).until(
         lambda d: d.find_elements(By.CSS_SELECTOR, "[data-lesson-body='true']")
     )
