@@ -52,7 +52,20 @@ Generative AI used 47% less JavaScript on entry. Its median LCP increased by 66 
 
 ### Release verification
 
-The [first CI browser run](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49487793716) reached the deferred plot and grading checks on desktop and mobile, then timed out in a separate lesson check waiting for an offscreen SVG. The [browser test correction](https://github.com/learnmlacademy/learnmlacademy/commit/677c34bb6ddf0e3aeba958ed885d0c80f3180984) scrolls into the chart and requires a visible SVG with positive width and height in both journeys. Both checks passed locally at 390 and 1,440 px. The release awaits CI and public production verification.
+The [first CI browser run](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49487793716) reached the deferred plot and grading checks on desktop and mobile, then timed out in a separate lesson check waiting for an offscreen SVG. The [browser test correction](https://github.com/learnmlacademy/learnmlacademy/commit/677c34bb6ddf0e3aeba958ed885d0c80f3180984) scrolls into the chart and requires a visible SVG with positive width and height in both journeys. Both checks passed locally at 390 and 1,440 px.
+
+[PR #180](https://github.com/learnmlacademy/learnmlacademy/pull/180) merged into main as [b203208](https://github.com/learnmlacademy/learnmlacademy/commit/b2032082b324eb32bb9bb4580948e601fb62d534) after all six workflows and the Vercel preview check passed on [28c91c2](https://github.com/learnmlacademy/learnmlacademy/commit/28c91c29301920ce9a66a06199220ea028334806). This includes the [full browser rerun](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49490494462), [content preservation](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49490494507), [Lighthouse](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49490494591) and [Modern AI browser Python](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49490494490).
+
+Vercel reported a successful [production deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/8nWxKzBRxAB2ZuGAcv1bzLyEM4K3). Public verification on www.learnmlacademy.com began on 15 December 2026 at 08:03 UTC.
+
+| Public check | Verified result |
+| --- | --- |
+| Compare title, description, canonical, H1, robots, structured data and study path labels to the release build | All 201 pages returned 200 and matched |
+| Sitemap and crawler directives | sitemap.xml and robots.txt returned 200 and matched |
+| Aliases and unknown URLs | All 60 returned 308 to the expected destination. A missing lesson returned 404 with noindex |
+| Generated text indexes | llms.txt and llms-full.txt matched byte for byte |
+| Production smoke test | 201 unique titles, 12 handbooks and 12 starter ZIPs passed |
+| Load a lesson, scroll to the plot, answer a quiz and check the explanation | All 14 chart lessons passed in Chromium at 375 and 1,366 px, for 28 live visits |
 
 ### Outstanding measurements
 
@@ -108,7 +121,7 @@ In total, 27 lesson descriptions, the home description and the blog index descri
 - Project schema now uses actual evidence images, portfolio levels when available and correct Titanic and house price directory names. Removed blanket time estimates, the duplicate site entity and the search action that treated search strings as lesson slugs. The site identifies the documented founder. Editorial responsibility is attributed to LearnMLAcademy without assuming individual authorship. Lessons link to corrections and About explains how to reproduce and report an issue.
 - Breadcrumbs link to focusable curriculum modules. Mobile improvements cover wrapping, 44 px completion targets, code grids and viewport height. The interview handbook fragment has a destination before the interactive drawer opens. The eager bundle no longer includes a large diagram dependency on unrelated routes.
 
-## Public benchmark
+### Public benchmark
 
 These observations come from the rendered source of each linked page on 14 December. This was a qualitative navigation and teaching comparison. No competitor text, designs or ranking estimates were imported.
 
@@ -121,7 +134,7 @@ These observations come from the rendered source of each linked page on 14 Decem
 | [Analytics Vidhya](https://www.analyticsvidhya.com/blog/2017/09/common-machine-learning-algorithms/) | Contents and algorithm comparisons tie categories to examples | Distinguish related methods in snippets and link comparisons |
 | [W3Schools](https://www.w3schools.com/python/python_ml_getting_started.asp) | Sequential Python examples and previous/next navigation | Preserve the existing lesson sequence and connect examples to runnable projects |
 
-## Verification
+### Initial verification
 
 - Clean npm install, TypeScript via `npm run lint`, Vite production build with the runner config loader, prerender and full `npm run build` passed. All 201 rendered outlines were clean. The project portfolio and 12 independent Python mini-labs passed.
 - `npm run verify:discovery` runs during the build. It checks crawler access, indexability, unique descriptions, H1 counts, internal links and files, 465 distinct fragment targets, page reachability, module links, reciprocal study paths, images, breadcrumb validity, project folders and redirect destinations.
@@ -156,7 +169,7 @@ The browser sweep measured the inner scrolling region, which can be clipped even
 
 Chromium checks at 320, 375, 390, 768, 1,024 and 1,440 px measured zero overflow on all three revised pages. A separate comparison of the text in each of the 167 rendered lesson articles against the original build found no differences. The responsive changes are [6028d51](https://github.com/learnmlacademy/learnmlacademy/commit/6028d5187b28b71003982a48d5c47498d9bfb5ad) and [3468f3c](https://github.com/learnmlacademy/learnmlacademy/commit/3468f3ca5e316193dc4fe395f4bab39cb5aecdbb).
 
-## Deployment evidence
+### Initial deployment evidence
 
 [PR #177](https://github.com/learnmlacademy/learnmlacademy/pull/177) merged into main as [232dcf4](https://github.com/learnmlacademy/learnmlacademy/commit/232dcf489022682bb44feb740a9241c90efc8525) after all 19 GitHub workflows and the Vercel check passed. This included [browser and mobile QA](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49340612750) and [Modern AI Python execution](https://github.com/learnmlacademy/learnmlacademy/actions/runs/49340612978).
 
