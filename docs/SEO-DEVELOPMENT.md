@@ -4,6 +4,17 @@
 
 [Page audit CSV](seo-page-audit.csv) records the final title, description, H1, H2 and H3 counts, canonical URL, robots directive and change flags for every sitemap entry. The heading tests separately check the rendered H1–H6 hierarchy. The inventory comes from the curriculum, portfolio, blog registry, routes and production HTML.
 
+## 16 December 2026 GitHub project distribution
+
+[Project files and changes](https://github.com/learnmlacademy/learnmlacademy/commit/6ff4d221be6079dbef35a340a07df4ef65023342) · [Associated pull request](https://github.com/learnmlacademy/learnmlacademy/pulls?q=is%3Apr+6ff4d221be6079dbef35a340a07df4ef65023342) · [Project downloads](../README.md#four-standalone-python-projects) · [Practice guides](../README.md#practice-guides)
+
+The distribution scope is the existing LearnMLAcademy GitHub repository. GitHub integration permissions prevented creating new hosted repositories, editing the repository description and setting topics. The release upload endpoint declined binary uploads, so the files live in a versioned directory under Git. Each project has an independent single-commit Git bundle and an equivalent ZIP. The main website history and private Search Console data are excluded from the downloads. No third-party posting or paid services are involved.
+
+- Added a root README with three browser experiments and links to the corresponding handbooks. Five guides under `docs/practice/` cover stale agent memory, MCP access checks, RAG diagnosis, model rollback and fraud thresholds under a review limit.
+- `scripts/package-project-release.py` prepares new exports in a fresh directory. `downloads/projects-2026-12-16/` contains eight downloads and their SHA-256 checksums. The ignore exception applies only to bundles in this directory.
+- Five checks in `tests/test_seo_tools.py` passed. Every ZIP and Git clone matched the tested project files. Fresh clones passed 82 Python tests across four projects. The FastAPI suite still emitted one Starlette test client deprecation warning.
+- Search Console had finalized data through 14 December when checked. A single private review is scheduled for 31 December to compare 21–27 December with 7–13 December. The review should separate ranking movements from changes in query mix. No ranking improvement or new referring domain is assumed.
+
 ## 16 December 2026 editorial and distribution follow-up
 
 [PR #184](https://github.com/learnmlacademy/learnmlacademy/pull/184) · [Implementation and changed files](https://github.com/learnmlacademy/learnmlacademy/commit/24b01e3dd02f5e724126799a39c7c70f3090423d) · [Merge ad76fc7](https://github.com/learnmlacademy/learnmlacademy/commit/ad76fc7bf978bebeb663ed71f8b3ffb160f960b1)

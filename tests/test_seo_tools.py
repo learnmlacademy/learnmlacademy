@@ -1,5 +1,8 @@
 """Offline checks for the weekly page comparison and project exports."""
 import csv
+import hashlib
+import re
+from zipfile import ZipFile
 from io import StringIO
 from pathlib import Path
 import runpy
@@ -9,6 +12,7 @@ import unittest
 scripts = Path(__file__).resolve().parents[1] / 'scripts'
 search = runpy.run_path(str(scripts / 'compare-search-weeks.py'))
 projects = runpy.run_path(str(scripts / 'export-standalone-projects.py'))
+release = runpy.run_path(str(scripts / 'package-project-release.py'))
 header = 'Top pages,Clicks,Impressions,CTR,Position\n'
 site = 'https://www.learnmlacademy.com/'
 
@@ -31,6 +35,41 @@ class SeoTools(unittest.TestCase):
                         header.replace('Top pages', 'Query') + row, header + row.replace(',5,', ',0,')):
             with self.assertRaises(ValueError):
                 search['collect'](StringIO(content))
+
+    def test_project_downloads(self):
+        root = scripts.parent
+        published = root / 'downloads' / 'projects-2026-12-16'
+        readme = (root / 'README.md').read_text(encoding='utf-8')
+        files = {line.split()[1]: line.split()[0] for line in (published / 'SHA256SUMS').read_text().splitlines()}
+        self.assertEqual(set(files), {f'{p}.{ext}' for p in projects['PROJECTS'] for ext in ('zip', 'bundle')})
+        for name, digest in files.items():
+            self.assertIn('/main/downloads/' + published.name + '/' + name + ')', readme)
+            self.assertEqual(hashlib.sha256((published / name).read_bytes()).hexdigest(), digest)
+        with TemporaryDirectory() as tmp:
+            for project in projects['PROJECTS']:
+                checkout = Path(tmp) / project
+                release['git'](tmp, 'clone', '-q', str(published / (project + '.bundle')), str(checkout))
+                self.assertEqual(release['git'](checkout, 'rev-list', '--count', '--all'), '1')
+                self.assertEqual(release['git'](checkout, 'branch', '--show-current'), 'main')
+                with ZipFile(published / (project + '.zip')) as archive:
+                    zipped = {name: hashlib.sha256(archive.read(name)).hexdigest() for name in archive.namelist()}
+                self.assertEqual(zipped, {project + '/' + k: v for k, v in release['files'](checkout).items()})
+
+    def test_public_guide_links(self):
+        root = scripts.parent
+        guides = list((root / 'docs' / 'practice').glob('*.md'))
+        self.assertGreaterEqual(len(guides), 5)
+        index = root / 'README.md'
+        readme = index.read_text(encoding='utf-8')
+        sitemap = (root / 'public' / 'sitemap.xml').read_text(encoding='utf-8')
+        for page in [index, *guides]:
+            if page != index:
+                self.assertIn(page.relative_to(root).as_posix(), readme)
+            for url in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
+                if url.startswith(site):
+                    self.assertIn('<loc>' + url + '</loc>', sitemap)
+                elif not url.startswith('https://'):
+                    self.assertTrue((page.parent / url.split('#')[0]).is_file(), url)
 
     def test_standalone_projects(self):
         with TemporaryDirectory() as tmp:

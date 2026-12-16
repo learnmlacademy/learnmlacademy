@@ -12,6 +12,8 @@ metadata.json
 __pycache__/
 *.pyc
 *.bundle
+# Only single-project exports verified by tests/test_seo_tools.py
+!/downloads/projects-2026-12-16/*.bundle
 
 bun.lock
 *.patch
