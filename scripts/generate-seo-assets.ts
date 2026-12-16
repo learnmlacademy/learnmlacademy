@@ -4,6 +4,8 @@ import { curriculum } from '../src/data/curriculum.ts';
 import { projectPortfolio } from '../src/data/projectPortfolio.ts';
 import { blogPosts } from '../src/data/blog.ts';
 import { interviewHandbooks, type InterviewHandbookId } from '../src/data/interviewHandbooks.ts';
+import { BLOG_MODIFICATION_DATES, PROJECT_MODIFICATION_DATES } from '../src/utils/revisionDates.ts';
+import { projectRepository } from '../src/utils/pageMetadata.ts';
 import { getSEOData, getTopicDateModified } from '../src/utils/seo.ts';
 
 const BASE_URL = 'https://www.learnmlacademy.com';
@@ -53,6 +55,7 @@ const sitemapEntries: SitemapEntry[] = [
   ...staticCorePages,
   ...projectRoutes.map(route => ({
     url: route,
+    lastmod: PROJECT_MODIFICATION_DATES[route],
     changefreq: 'weekly' as const,
     priority: '0.8',
   })),
@@ -64,6 +67,7 @@ const sitemapEntries: SitemapEntry[] = [
   })),
   ...blogPosts.map(p => ({
     url: `/blog/${p.slug}`,
+    lastmod: BLOG_MODIFICATION_DATES[p.slug],
     changefreq: 'weekly' as const,
     priority: '0.7',
   })),
@@ -236,14 +240,17 @@ ${cat.subtopics
 
 ${projectPortfolio
   .map(proj => {
+    const repository = projectRepository('/projects/' + proj.id);
+    const folder = new URL(repository).pathname.split('/').pop()!;
+    if (!fs.existsSync(path.join('projects', folder, 'README.md'))) throw new Error('Missing source for ' + proj.id);
     return `### ${proj.title}
 - Route: ${BASE_URL}/projects/${proj.id}
 - Summary: ${proj.description}
 - Build: ${proj.build}
 - Tools: ${proj.tools?.join(', ') || 'Python, Scikit-learn, Streamlit'}
-- Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/${proj.id}
+- Code Repository: ${repository}
 - Difficulty: ${proj.level}
-- Build Time: ${proj.buildTime}
+- ${proj.id === 'titanic-survival' ? 'Build Plan' : 'Build Time'}: ${proj.buildTime}
 `;
   })
   .join('\n')}

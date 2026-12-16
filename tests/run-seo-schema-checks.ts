@@ -2,15 +2,24 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getLearningResourceSchema, getTopicDateModified, seoData } from '../src/utils/seo.ts';
-import { TOPIC_MODIFICATION_DATES } from '../src/utils/seoData.ts';
+import { TOPIC_MODIFICATION_DATES as previousDates } from '../src/utils/seoData.ts';
+import { TOPIC_MODIFICATION_DATES, BLOG_MODIFICATION_DATES, PROJECT_MODIFICATION_DATES } from '../src/utils/revisionDates.ts';
 import { curriculum } from '../src/data/curriculum.ts';
 import { blogPosts } from '../src/data/blog.ts';
 
 const allTopics = curriculum.flatMap(category => category.subtopics);
 assert.equal(allTopics.length, 167, 'Must have 167 curriculum topics');
-assert.equal(Object.keys(TOPIC_MODIFICATION_DATES).length, 49, 'Only the 49 explicitly reviewed topic dates may be registered');
-assert.equal(getTopicDateModified('rag'), '2026-10-16');
-assert.equal(getTopicDateModified('linear-regression'), undefined, 'Topics without verified edit dates must not inherit a fallback');
+assert.equal(Object.keys(previousDates).length, 49);
+for (const [id, date] of Object.entries(previousDates)) {
+  assert(getTopicDateModified(id)! > date, 'Preserve the newer interactive lab revision for ' + id);
+}
+assert.equal(Object.keys(TOPIC_MODIFICATION_DATES).length, 145);
+assert.equal(getTopicDateModified('rag'), '2026-12-08');
+assert.equal(getTopicDateModified('linear-regression'), '2026-12-12');
+for (const id of ['apriori', 'interview-preparation-strategy', 'scikit-learn-essentials']) {
+  assert.equal(getTopicDateModified(id), '2026-12-15');
+}
+assert.equal(getTopicDateModified('project-sales-forecasting'), undefined, 'Topics without verified edit dates must not inherit a fallback');
 
 // 1. Lesson SEO titles remain within the existing search-result title limit.
 for (const [id, data] of Object.entries(seoData)) {
@@ -68,7 +77,7 @@ for (const topic of allTopics) {
   assert.equal(article.datePublished, undefined, `Unverified datePublished must be omitted for ${topic.id}`);
 }
 
-// 3. Sitemap retains every canonical URL and contains only the 49 verified lesson dates.
+// 3. Sitemap retains every canonical URL and contains only verified revision dates.
 const sitemapPath = path.resolve('public/sitemap.xml');
 assert(fs.existsSync(sitemapPath), 'public/sitemap.xml must exist');
 const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
@@ -93,10 +102,18 @@ for (const post of blogPosts) {
   const url = `https://www.learnmlacademy.com/blog/${post.slug}`;
   const entry = sitemapByUrl.get(url);
   assert(entry, `Missing blog sitemap URL: ${url}`);
-  assert.equal(entry.lastmod, undefined, `Blog publication date must not be emitted as sitemap lastmod: ${post.slug}`);
+  const revised = BLOG_MODIFICATION_DATES[post.slug];
+  assert.equal(entry.lastmod, revised);
+  if (revised) assert(revised === '2026-12-16' && revised > post.date);
+}
+assert.equal(Object.keys(BLOG_MODIFICATION_DATES).length, 7);
+assert.equal(Object.keys(PROJECT_MODIFICATION_DATES).length, 12);
+for (const [route, date] of Object.entries(PROJECT_MODIFICATION_DATES)) {
+  assert.equal(date, '2026-12-12');
+  assert.equal(sitemapByUrl.get('https://www.learnmlacademy.com' + route)?.lastmod, date);
 }
 const datedEntries = sitemapEntries.filter(entry => entry.lastmod);
-assert.equal(datedEntries.length, 49, 'Sitemap must contain exactly 49 verified lastmod values');
+assert.equal(datedEntries.length, 164, 'Sitemap must contain exactly 164 verified lastmod values');
 for (const entry of datedEntries) {
   assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.lastmod), `Invalid lastmod date: ${entry.lastmod}`);
   assert(!Number.isNaN(Date.parse(entry.lastmod)), `Unparseable lastmod date: ${entry.lastmod}`);

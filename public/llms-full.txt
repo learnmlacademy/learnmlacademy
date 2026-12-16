@@ -305,16 +305,16 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Summary: A classic hands-on classification project rebuilt as a complete beginner-friendly handbook from raw CSV to a working prediction app.
 - Build: A web app that takes passenger details and predicts survival probability while comparing multiple classification models.
 - Tools: Python, VS Code, JupyterLab, Pandas, NumPy, Matplotlib, Scikit-learn, Joblib, Streamlit, Git, GitHub, Kaggle
-- Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/titanic-survival
+- Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/titanic-survival-predictor
 - Difficulty: Beginner
-- Build Time: Self-paced • save checkpoints
+- Build Plan: 19 guided steps • save checkpoints
 
 ### What Is This House Really Worth? Build a House Price Predictor
 - Route: https://www.learnmlacademy.com/projects/house-price
 - Summary: Build a real-estate-style price estimator and compare linear, regularized and ensemble regression models.
 - Build: A house-price prediction application that turns raw property features into an estimated selling price.
 - Tools: Python, VS Code, OpenML, Pandas, NumPy, Matplotlib, Scikit-learn, XGBoost, Joblib, Streamlit, Pytest, Git, GitHub
-- Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/house-price
+- Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/house-price-predictor
 - Difficulty: Beginner
 - Build Time: 5-7 hours
 
@@ -377,7 +377,7 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 - Summary: Create, rewrite, summarize and review real business copy with a working Streamlit studio, optional LLM API generation and strict structured output checks.
 - Build: A beginner-friendly content studio with three formats, three tones, explicit offline versus AI modes, schema validation, draft history, downloads and reproducible tests.
 - Tools: Python 3.12, VS Code, Streamlit, Pydantic, JSON, OpenAI API (optional), Prompt Engineering, Pytest, Playwright, GitHub Actions
-- Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/ai-content-creator
+- Code Repository: https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/ai-content-studio
 - Difficulty: Intermediate
 - Build Time: 4-6 hours
 

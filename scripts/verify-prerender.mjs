@@ -353,6 +353,15 @@ function verifyPage(html, page) {
   if (page.heading) assert(headings.includes(normalize(escapeHtml(page.heading))), 'Missing expected lesson/blog H1');
   else assert(headings.some(heading => heading.length > 0), 'Missing static-page H1');
 
+  if (page.kind === 'lesson' || page.kind === 'blog') {
+    const byline = onlyMatch(html, /<a\b(?=[^>]*rel="author")(?=[^>]*href="\/about")[^>]*>([^]*?)<\/a>/gi, 'author profile');
+    assert(text(byline).includes('Prateek Sharan'));
+    assert(text(html).includes('Written by Prateek Sharan'), 'Missing visible author on ' + page.route);
+    const graph = JSON.parse(onlyMatch(head, /<script\b[^>]*id="schema-topic"[^>]*>([^]*?)<\/script>/gi, 'author schema'));
+    const article = graph['@graph'].find(item => item['@type']?.includes('TechArticle'));
+    assert.deepEqual(article.author, { '@type': 'Person', name: 'Prateek Sharan', url: 'https://www.learnmlacademy.com/about' });
+    assert.equal(article.publisher.name, 'LearnMLAcademy');
+  }
   if (page.kind === 'static' && page.route.startsWith('/projects/')) {
     const schema = JSON.parse(onlyMatch(head, /<script\b[^>]*id="schema-topic"[^>]*>([^]*?)<\/script>/gi, 'project schema'));
     const article = schema['@graph']?.find(node => node['@type']?.includes('TechArticle'));
@@ -366,7 +375,8 @@ function verifyPage(html, page) {
     assert(software?.codeRepository?.startsWith('https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/'), 'Project code repository');
     assert.equal(howto?.step?.length, 4, 'Project how-to steps');
     assert.equal(article.datePublished, undefined, 'Project publication date must not be asserted without verified evidence');
-    assert.equal(article.dateModified, undefined, 'Project modification date must not be asserted without verified evidence');
+    assert.equal(article.dateModified, page.dateModified, 'Project modification date must match the reviewed changes');
+    if (page.route === '/projects/pdf-rag/semantic') assert.equal(article.dateModified, undefined);
     assert(page.image?.startsWith('/project-handbooks/'), 'Project image required');
   }
   if (page.kind === 'blog') {
@@ -376,7 +386,11 @@ function verifyPage(html, page) {
     assert(article?.['@type']?.includes('LearningResource'), 'Blog missing LearningResource');
     assert.equal(article?.headline, page.title, 'Blog headline');
     assert.equal(article?.datePublished, page.publishedDate, 'Blog publication date must match the editorial publication field');
-    assert.equal(article?.dateModified, undefined, 'Blog publication date must not be reused as dateModified');
+    assert.equal(article?.dateModified, page.dateModified, 'Blog revision date mismatch');
+    if (page.dateModified) {
+      assert(page.dateModified > page.publishedDate);
+      assert(text(html).includes('Updated ' + page.dateModified));
+    }
     assert.equal(breadcrumb?.itemListElement?.at(-1)?.item, page.canonical, 'Blog breadcrumb canonical');
   }
   if (page.kind === 'lesson') {
@@ -393,13 +407,18 @@ function verifyPage(html, page) {
     assert.equal(article.headline, page.title);
     assert.equal(article.description, page.description);
     if (page.dateModified) {
+      assert(text(html).includes('Recorded revision: ' + page.dateModified), 'Missing revision in ' + page.route);
       assert.equal(article.dateModified, page.dateModified, `dateModified mismatch for ${page.route}: expected ${page.dateModified}, got ${article.dateModified}`);
     } else {
       assert.equal(article.dateModified, undefined, `Unverified dateModified must be omitted for ${page.route}`);
     }
     assert.equal(article.datePublished, undefined, `Unverified lesson datePublished must be omitted for ${page.route}`);
     if (page.route === '/learn/rag') {
-      assert.equal(article.dateModified, '2026-10-16', `RAG dateModified must be 2026-10-16, got ${article.dateModified}`);
+      assert.equal(article.dateModified, '2026-12-08', 'RAG must reflect its executable teaching lab');
+    }
+    if (['gradient-descent', 'linear-regression', 'logistic-regression', 'knn', 'decision-trees'].includes(page.route.slice(7))) {
+      assert(html.includes('data-parameterized-python="true"'), 'Missing real Python on ' + page.route);
+      assert(!html.includes('Run simulation'), 'Unexpected simulation fallback on ' + page.route);
     }
     const breadcrumb = schema['@graph'].find(item => item['@type'] === 'BreadcrumbList');
     assert.equal(breadcrumb?.itemListElement.at(-1).item, page.canonical);
@@ -438,7 +457,7 @@ try {
   for (const page of pages) {
     const entry = sitemapByUrl.get(page.canonical);
     assert(entry, `Missing sitemap entry for ${page.route}`);
-    const expectedLastmod = page.kind === 'lesson' ? page.dateModified : undefined;
+    const expectedLastmod = page.dateModified;
     assert.equal(
       entry.lastmod,
       expectedLastmod,
@@ -450,7 +469,7 @@ try {
     }
   }
   const datedSitemapEntries = sitemapEntries.filter(entry => entry.lastmod);
-  assert.equal(datedSitemapEntries.length, 49, 'Only 49 explicitly verified lesson modification dates should appear in the sitemap');
+  assert.equal(datedSitemapEntries.length, 164, 'Expect 145 lesson, 12 handbook and 7 blog revision dates');
   const lessons = pages.filter(page => page.kind === 'lesson');
   // Compare the actual client payloads, including answers and explanations,
   // with the same reviewed bank used by the preservation checks.

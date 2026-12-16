@@ -1,6 +1,7 @@
 import { projectPortfolio } from '../data/projectPortfolio';
 import { curriculum } from '../data/curriculum';
 import { blogPosts } from '../data/blog';
+import { BLOG_MODIFICATION_DATES, PROJECT_MODIFICATION_DATES } from './revisionDates';
 import * as seo from './seo';
 
 export const BASE_URL = 'https://www.learnmlacademy.com';
@@ -123,9 +124,15 @@ const projectEvidence = new Map<string, [string, string]>([
   ['/projects/model-to-production', ['model-to-production/api-swagger-docs.png', 'model-to-production']],
 ]);
 
-function projectSchema(route: string, meta: { title: string; description: string }, repositoryFolder: string, image: string) {
+export function projectRepository(route: string) {
+  const evidence = projectEvidence.get(route);
+  if (!evidence) throw new Error('Unknown project: ' + route);
+  return 'https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/' + evidence[1];
+}
+
+function projectSchema(route: string, meta: { title: string; description: string }, image: string) {
   const canonical = BASE_URL + route;
-  const repository = 'https://github.com/learnmlacademy/learnmlacademy/tree/main/projects/' + repositoryFolder;
+  const repository = projectRepository(route);
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -138,6 +145,7 @@ function projectSchema(route: string, meta: { title: string; description: string
         description: meta.description,
         educationalLevel: projectPortfolio.find(project => route === '/projects/' + project.id)?.level,
         learningResourceType: 'Project Handbook',
+        dateModified: PROJECT_MODIFICATION_DATES[route],
         inLanguage: 'en-US',
         isAccessibleForFree: true,
         image: BASE_URL + image,
@@ -225,7 +233,8 @@ export function getPages(path?: string) {
         ...(evidence ? {
           image: '/project-handbooks/' + evidence[0],
           category: 'Hands-on Projects',
-          schema: projectSchema(route, meta, evidence[1], '/project-handbooks/' + evidence[0]),
+          dateModified: PROJECT_MODIFICATION_DATES[route],
+          schema: projectSchema(route, meta, '/project-handbooks/' + evidence[0]),
         } : {}),
       };
     }),
@@ -242,6 +251,7 @@ export function getPages(path?: string) {
       const canonical = `${BASE_URL}/blog/${post.slug}`;
       const title = post.seoTitle ?? `${post.title} | LearnMLAcademy Blog`;
       const description = seo.fitMetaDescription(post.seoDescription ?? post.excerpt);
+      const dateModified = BLOG_MODIFICATION_DATES[post.slug];
       const blogSchema = JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
@@ -258,10 +268,9 @@ export function getPages(path?: string) {
             isAccessibleForFree: true,
             image: `${BASE_URL}/og-image.png`,
             datePublished: post.date,
+            dateModified,
             timeRequired: `PT${post.readTime}M`,
-            author: { "@type": "Organization", "name": "LearnMLAcademy",
-              url: `${BASE_URL}/about`,
-            },
+            author: seo.founder,
             publisher: {
               '@type': 'Organization',
               founder: seo.founder,
@@ -305,6 +314,7 @@ export function getPages(path?: string) {
         description,
         heading: post.title,
         publishedDate: post.date,
+        dateModified,
         category: post.category,
         schema: blogSchema,
         kind: 'blog',

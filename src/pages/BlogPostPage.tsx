@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
+import { BLOG_MODIFICATION_DATES } from '../utils/revisionDates';
 import { blogPosts } from '../data/blog';
 import { Calendar, Clock, Tag, ArrowLeft, ArrowRight, Download } from 'lucide-react';
 import { NewsletterSignup } from '../components/NewsletterSignup';
@@ -15,6 +16,7 @@ export function BlogPostPage() {
 
   if (!post || !slug) return <Navigate to="/blog" />;
 
+  const revised = BLOG_MODIFICATION_DATES[slug];
   const currentIdx = blogPosts.findIndex(p => p.slug === slug);
   const prevPost = currentIdx > 0 ? blogPosts[currentIdx - 1] : null;
   const nextPost = currentIdx < blogPosts.length - 1 ? blogPosts[currentIdx + 1] : null;
@@ -46,8 +48,9 @@ export function BlogPostPage() {
         <p className="text-lg text-slate-500 leading-relaxed mb-6">{post.excerpt}</p>
         <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 pb-6 border-b border-slate-100">
           <Link to="/about" className="font-semibold text-indigo-700 underline">Published by LearnMLAcademy</Link>
-          <Link to="/about" className="underline underline-offset-2">Founder Prateek Sharan</Link>
-          <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4"/>{new Date(post.date).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</span>
+          <Link to="/about" rel="author" className="underline underline-offset-2">Written by Prateek Sharan</Link>
+          <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4"/><time dateTime={post.date}>Published {new Date(post.date).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</time></span>
+          {revised && <time dateTime={revised}>Updated {revised}</time>}
           <span className="flex items-center gap-1.5"><Clock className="w-4 h-4"/>{post.readTime} min read</span>
           <div className="flex flex-wrap gap-1.5">
             {post.tags.map(tag => (

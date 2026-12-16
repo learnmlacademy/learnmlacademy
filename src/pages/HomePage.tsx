@@ -489,7 +489,7 @@ export function HomePage() {
                 <span aria-hidden="true" className="text-slate-600">·</span>
                 <span className="text-slate-700 font-mono tabular-nums">{projectCount} Project Handbooks</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
-                <span className="text-emerald-700">Zero Paywalls</span>
+                <span className="text-emerald-700">Interactive Python Labs</span>
               </div>
 
               {/* Main Headline */}

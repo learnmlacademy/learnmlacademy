@@ -1,7 +1,8 @@
 import { getTopicById } from '../data/curriculum';
-export { fitMetaDescription, getTopicDateModified } from './seoData';
+export { fitMetaDescription } from './seoData';
+export { getTopicDateModified } from './revisionDates';
 export { seoData, getSEOData } from './lessonMetadata';
-import { getTopicDateModified } from './seoData';
+import { getTopicDateModified } from './revisionDates';
 
 const BASE_URL = 'https://www.learnmlacademy.com';
 
@@ -61,9 +62,7 @@ export const getLearningResourceSchema = (
         "@type": "WebPage",
         "@id": pageUrl
       },
-      "author": { "@type": "Organization", "name": "LearnMLAcademy",
-        "url": `${BASE_URL}/about`
-      },
+      "author": founder,
       "publisher": {
         "@type": "Organization",
         founder,
