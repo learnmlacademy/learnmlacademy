@@ -460,56 +460,56 @@ Author: Prateek Sharan (https://www.learnmlacademy.com/about)
 
 ### Top 10 Machine Learning Algorithms Every Data Scientist Should Know
 - URL: https://www.learnmlacademy.com/blog/top-ml-algorithms-explained
-- Category: Algorithms | Read time: 12 min | Published: 2026-05-20
+- Category: Algorithms | Read time: 3 min | Published: 2026-05-20
 - Excerpt: A practical guide to the most important ML algorithms — what they do, when to use them, and how they compare. Includes Python code for each.
 
 ### Complete ML Interview Preparation Guide for FAANG Companies
 - URL: https://www.learnmlacademy.com/blog/ml-interview-prep-guide
-- Category: Career | Read time: 15 min | Published: 2026-05-15
+- Category: Career | Read time: 4 min | Published: 2026-05-15
 - Excerpt: Everything you need to ace ML engineer interviews at Google, Amazon, Meta and Microsoft — from theory questions to system design.
 
 ### Agentic AI Interview Preparation Guide
 - URL: https://www.learnmlacademy.com/blog/agentic-ai-interview-prep-guide
-- Category: Career | Read time: 14 min | Published: 2026-10-06
+- Category: Career | Read time: 4 min | Published: 2026-10-06
 - Excerpt: Prepare for Agentic AI interviews with a structured plan covering tool calling, planning, memory, MCP, multi-agent systems, safety, evaluation, and deployment.
 
 ### LLM & RAG Interview Preparation Guide
 - URL: https://www.learnmlacademy.com/blog/llm-rag-interview-prep-guide
-- Category: Career | Read time: 15 min | Published: 2026-10-06
+- Category: Career | Read time: 4 min | Published: 2026-10-06
 - Excerpt: Prepare for LLM and RAG interviews with a step-by-step plan covering Transformers, embeddings, retrieval, reranking, evaluation, safety, and production LLM systems.
 
 ### Generative AI Interview Preparation Guide
 - URL: https://www.learnmlacademy.com/blog/generative-ai-interview-prep-guide
-- Category: Career | Read time: 14 min | Published: 2026-10-06
+- Category: Career | Read time: 4 min | Published: 2026-10-06
 - Excerpt: Prepare for Generative AI interviews across generative modelling, VAEs, GANs, diffusion, multimodal AI, fine-tuning, evaluation, safety, and deployment.
 
 ### Deep Learning Interview Preparation Guide
 - URL: https://www.learnmlacademy.com/blog/deep-learning-interview-prep-guide
-- Category: Career | Read time: 14 min | Published: 2026-10-06
+- Category: Career | Read time: 4 min | Published: 2026-10-06
 - Excerpt: Prepare for Deep Learning interviews with a structured roadmap covering neural-network fundamentals, CNNs, RNNs, Transformers, training, debugging, and production.
 
 ### AI Engineering & MLOps Interview Preparation Guide
 - URL: https://www.learnmlacademy.com/blog/ai-engineering-mlops-interview-prep-guide
-- Category: Career | Read time: 14 min | Published: 2026-10-06
+- Category: Career | Read time: 4 min | Published: 2026-10-06
 - Excerpt: Prepare for AI Engineering and MLOps interviews across data pipelines, deployment, CI/CD, monitoring, drift, reliability, and end-to-end ML system design.
 
 ### Overfitting vs Underfitting: How to Diagnose and Fix Both
 - URL: https://www.learnmlacademy.com/blog/overfitting-underfitting-guide
-- Category: Fundamentals | Read time: 8 min | Published: 2026-05-10
+- Category: Fundamentals | Read time: 5 min | Published: 2026-05-10
 - Excerpt: Learn to diagnose overfitting and underfitting with learning curves, then fix them using regularisation, dropout, early stopping, and other techniques.
 
 ### 6 Feature Engineering Techniques That Improve Any ML Model
 - URL: https://www.learnmlacademy.com/blog/feature-engineering-tips
-- Category: Data Science | Read time: 10 min | Published: 2026-05-05
+- Category: Data Science | Read time: 5 min | Published: 2026-05-05
 - Excerpt: Learn six practical feature engineering techniques for stronger ML models, including missing-value indicators, date encoding, target encoding, and interactions.
 
 ### XGBoost vs Random Forest: Which Should You Choose?
 - URL: https://www.learnmlacademy.com/blog/xgboost-vs-random-forest
-- Category: Algorithms | Read time: 11 min | Published: 2026-04-28
+- Category: Algorithms | Read time: 4 min | Published: 2026-04-28
 - Excerpt: Compare XGBoost and Random Forest, understand how they differ, when to use each model, and how to tune them effectively with practical code examples.
 
 ### What is RAG (Retrieval-Augmented Generation) and How Does It Work?
 - URL: https://www.learnmlacademy.com/blog/what-is-rag
-- Category: Generative AI | Read time: 14 min | Published: 2026-07-03
+- Category: Generative AI | Read time: 16 min | Published: 2026-07-03
 - Excerpt: Learn how RAG combines LLMs with external knowledge, how its retrieval architecture works, how to build it in Python, and when to use it.
 

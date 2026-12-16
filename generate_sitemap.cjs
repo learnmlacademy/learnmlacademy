@@ -23,6 +23,7 @@ const path = require('path');
 
 const scriptPath = path.join(__dirname, 'scripts', 'generate-seo-assets.ts');
 try {
+  execSync('npx tsx scripts/blog-reading-time.tsx', { stdio: 'inherit', cwd: __dirname });
   execSync(`npx tsx "${scriptPath}"`, { stdio: 'inherit', cwd: __dirname });
 } catch (error) {
   console.error('[generate_sitemap.cjs] Failed to generate SEO assets:', error);

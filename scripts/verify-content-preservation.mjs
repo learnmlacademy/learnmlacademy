@@ -1,3 +1,4 @@
+import { migrateEditorialCopy } from './editorial-copy-revision.mjs';
 import { migrateParameterizedCodeRows } from './parameterized-code-row-corrections.mjs';
 import assert from 'node:assert/strict';
 import { migrateDigitEpochLoss } from './digit-epoch-loss-revision.mjs';
@@ -162,7 +163,12 @@ export async function verifyContentPreservation() {
 
       const current = extractEducationalContent(html, route);
       const isApprovedCorrection = approvedRoutes.has(route);
-      if (!isApprovedCorrection) failures.push(...comparePageContent(current, migrateParameterizedCodeRows(migrateHomepageCopy(migrateProjectParagraphs(baseline, route, projectParagraphCorrections), route), route), route));
+      if (!isApprovedCorrection) {
+        const revised = migrateEditorialCopy(baseline, route);
+        const projects = migrateProjectParagraphs(revised, route, projectParagraphCorrections);
+        const expected = migrateParameterizedCodeRows(migrateHomepageCopy(projects, route), route);
+        failures.push(...comparePageContent(current, expected, route));
+      }
 
       // Quiz verification for lessons
       if (isApprovedCorrection || (baseline.quizzes && baseline.quizzes.length > 0)) {

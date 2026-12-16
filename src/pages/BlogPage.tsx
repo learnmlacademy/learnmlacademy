@@ -59,13 +59,13 @@ export function BlogPage() {
       <div className="mb-12">
         <div className="flex items-center gap-2 text-indigo-600 font-semibold text-sm mb-3">
           <Rss className="w-4 h-4"/>
-          <span>ML Academy Blog</span>
+          <span>LearnMLAcademy Blog</span>
         </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">
           Tutorials, Tips &amp; Guides
         </h1>
         <p className="text-lg text-slate-500 max-w-2xl">
-          In-depth articles on machine learning, data science, Python and career advice. Published by practising ML engineers.
+          Compare algorithms, diagnose model failures and practice interview answers with worked examples from <Link className="underline" to="/about">LearnMLAcademy</Link>. Reading times include code.
         </p>
       </div>
 

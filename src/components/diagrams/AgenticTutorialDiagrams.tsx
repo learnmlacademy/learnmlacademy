@@ -277,5 +277,8 @@ export function AgenticTutorialDiagram({ topicId }: { topicId: string }) {
   const figure = figures[topicId];
   if (!figure) return null;
   const Diagram = figure.diagram;
-  return <FigureShell title={figure.title} caption={figure.caption} accessibleDescription={figure.caption} figureProps={{'data-agentic-lab-figure': topicId}}><Diagram/></FigureShell>;
+  return <FigureShell title={figure.title} caption={topicId === 'agent-memory' ? <p>{figure.caption}</p> : figure.caption}
+    accessibleDescription={topicId === 'agent-memory'
+      ? 'Follow the solid arrow from PDF to HTML for user U-17. The dashed arrow from the older writer ends in a conflict. The lower branch shows when even U-17 can no longer retrieve the preference.'
+      : figure.caption} figureProps={{'data-agentic-lab-figure': topicId}}><Diagram/></FigureShell>;
 }

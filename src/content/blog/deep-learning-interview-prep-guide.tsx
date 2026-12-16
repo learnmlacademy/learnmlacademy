@@ -1,3 +1,4 @@
+import { InterviewPractice } from './InterviewPractice';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -71,6 +72,20 @@ export function DeepLearningInterviewPrepContent() {
           </ul>
         </section>
       ))}
+
+      <InterviewPractice
+        title={"Why did validation loss rise while accuracy stayed flat?"}
+        question={"On the same two validation examples, the probabilities assigned to the true classes changed from 0.8 and 0.4 to 0.9 and 0.1. Both examples are binary predictions. Explain what happened without looking at the training code."}
+        reasoning={[
+          "At the usual 0.5 cutoff the first example was right both times and the second was wrong both times. Accuracy stayed at one out of two, or 50%. But the model became much more confident in the second mistake.",
+          "For each example I take the negative natural logarithm of the probability assigned to its true class. The first checkpoint gives losses of roughly 0.223 and 0.916. Their mean is 0.570. The second gives 0.105 and 2.303, averaging 1.204. The small improvement on the correct example cannot compensate for the much larger penalty on the error.",
+          "Before calling this overfitting I would verify that both runs used identical examples, labels and preprocessing. I would switch to evaluation mode so dropout and batch normalization behave consistently, then inspect individual high-loss examples for label errors or a pattern such as low light in images.",
+          "If this pattern persists across a representative validation set, I would select a checkpoint using the metric the product needs. A risk score used to estimate costs depends on probability quality. A fixed yes-or-no decision also needs a check on which mistakes cross its operating threshold."
+        ]}
+        followUp={"Would lowering the decision threshold fix this loss?"}
+        answer={"Changing a threshold changes decisions while leaving the underlying probabilities unchanged. Cross-entropy would still be 1.204. If a separate calibration set shows systematic overconfidence, test calibration on held-out data and check both reliability and loss."}
+        practice={["/learn/loss-functions-deep-learning", "Practice choosing a loss function"]}
+      />
 
       <div className="rounded-2xl border border-violet-100 bg-violet-50 p-6">
         <h3 className="text-lg font-bold text-slate-900 mb-2">Continue with the full Deep Learning interview lesson</h3>

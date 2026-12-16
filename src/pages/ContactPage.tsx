@@ -77,7 +77,7 @@ export function ContactPage() {
               <h2 className="font-semibold text-slate-900">Platform</h2>
             </div>
             <p className="mt-2 text-sm text-slate-600">
-              Learn ML Academy is an independent educational publication dedicated to open-access machine learning, deep learning, and AI tutorials.
+              LearnMLAcademy is an independent educational publication dedicated to open-access machine learning, deep learning, and AI tutorials with practice exercises.
             </p>
           </div>
         </div>

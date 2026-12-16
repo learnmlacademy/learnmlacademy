@@ -6,7 +6,7 @@ Adding a new blog post takes 3 simple steps. No coding expertise needed.
 
 ## Step 1 — Add post metadata to `src/data/blog.ts`
 
-Open `src/data/blog.ts` and add a new entry to the `blogPosts` array:
+Open `src/data/blog.ts` and add a new entry to the `posts` array:
 
 ```typescript
 {
@@ -14,7 +14,6 @@ Open `src/data/blog.ts` and add a new entry to the `blogPosts` array:
   title: "Your Post Title Here",
   excerpt: "A 1-2 sentence summary shown on the blog listing page.",
   category: "Algorithms",               // Choose: Algorithms, Career, Fundamentals, Data Science
-  readTime: 8,                          // Estimated reading time in minutes
   date: "2026-06-01",                   // Publication date YYYY-MM-DD
   tags: ["tag1", "tag2", "tag3"],       // 3-5 relevant tags
   featured: true,                       // Optional: shows in Featured section
@@ -25,7 +24,7 @@ Open `src/data/blog.ts` and add a new entry to the `blogPosts` array:
 
 ## Step 2 — Create the content file
 
-Create a new file: `src/content/blog/your-post-url-slug.tsx`
+Create a new file: `s./your-post-url-slug.tsx`
 
 Use this template:
 
@@ -65,13 +64,13 @@ import numpy as np
 
 ---
 
-## Step 3 — Register in `src/pages/BlogPostPage.tsx`
+## Step 3 — Register in `src/content/blog/registry.tsx`
 
-Open `src/pages/BlogPostPage.tsx` and:
+Open `src/content/blog/registry.tsx` and:
 
 **Add the import** at the top (with other imports):
 ```typescript
-import { YourPostNameContent } from '../content/blog/your-post-url-slug';
+import { YourPostNameContent } from './your-post-url-slug';
 ```
 
 **Add to the contentMap** (look for the comment `// Add new posts here:`):
@@ -80,6 +79,8 @@ import { YourPostNameContent } from '../content/blog/your-post-url-slug';
 ```
 
 ---
+
+Run `npm run build` to calculate reading times from the rendered articles at 200 words per minute, including code. Commit the generated `src/data/blogReadingMinutes.json` with the post.
 
 ## That's it!
 

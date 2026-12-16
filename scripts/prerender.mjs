@@ -85,7 +85,7 @@ function setPageMeta(html, { title, description, canonical, schema, category, im
     html = replaceHeadTag(html, /<meta\s+property="og:type"[^>]*>/i,
       '<meta property="og:type" content="article" />');
     html = replaceHeadTag(html, /<meta\s+property="og:site_name"[^>]*>/i,
-      '<meta property="og:site_name" content="Learn ML Academy" />');
+      '<meta property="og:site_name" content="LearnMLAcademy" />');
     html = replaceHeadTag(html, /<meta\s+property="article:section"[^>]*>/i,
       `<meta property="article:section" content="${escapeHtml(category.replace(/^\d+\.\s*/, ''))}" />`);
   }

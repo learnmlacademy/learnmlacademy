@@ -36,8 +36,8 @@ const staticMeta = new Map<string, { title: string; description: string }>([
     description: 'Compare algorithms, troubleshoot overfitting and explore RAG with practical guides. Prepare for ML, deep learning and AI engineering interviews.',
   }],
   ['/cheatsheet', {
-    title: 'Free ML Interview Cheatsheet | ML Academy',
-    description: 'Get the free ML Academy interview cheatsheet with practical questions and answers covering core ML, evaluation, deep learning and system design.',
+    title: 'Free ML Interview Cheatsheet | LearnMLAcademy',
+    description: 'Get the free LearnMLAcademy interview cheatsheet with practical questions and answers covering core ML, evaluation, deep learning and system design.',
   }],
   ['/projects', {
     title: '12 Machine Learning Projects with Code | LearnMLAcademy',
@@ -87,20 +87,20 @@ const staticMeta = new Map<string, { title: string; description: string }>([
     description: 'Take a trained ML model from laptop to production using a tested FastAPI service with validation, Docker, CI, model versioning, drift checks, and rollback.',
   }],
   ['/contact', {
-    title: 'Contact Us | Learn ML Academy',
-    description: 'Get in touch with the Learn ML Academy team for feedback, lesson suggestions, corrections, or partnerships.',
+    title: 'Contact Us | LearnMLAcademy',
+    description: 'Get in touch with the LearnMLAcademy team for feedback, lesson suggestions, corrections, or partnerships.',
   }],
   ['/privacy', {
-    title: 'Privacy Policy | ML Academy',
-    description: 'Read the ML Academy privacy policy to learn how site information is collected, used, stored, and handled when you visit or use our services.',
+    title: 'Privacy Policy | LearnMLAcademy',
+    description: 'Read the LearnMLAcademy privacy policy to learn how site information is collected, used, stored, and handled when you visit or use our services.',
   }],
   ['/terms', {
-    title: 'Terms of Service | ML Academy',
-    description: 'Read the ML Academy terms of service for details about website use, educational content, user responsibilities, and important service conditions.',
+    title: 'Terms of Service | LearnMLAcademy',
+    description: 'Read the LearnMLAcademy terms of service for details about website use, educational content, user responsibilities, and important service conditions.',
   }],
   ['/disclaimer', {
-    title: 'Disclaimer | ML Academy',
-    description: 'Read the ML Academy disclaimer for important information about educational content, accuracy, external links, and limits of website information.',
+    title: 'Disclaimer | LearnMLAcademy',
+    description: 'Read the LearnMLAcademy disclaimer for important information about educational content, accuracy, external links, and limits of website information.',
   }],
 ]);
 
@@ -240,8 +240,8 @@ export function getPages(path?: string) {
     }),
     ...blogPosts.filter(post => !path || path === `/blog/${post.slug}`).map((post) => {
       const canonical = `${BASE_URL}/blog/${post.slug}`;
-      const title = post.seoTitle ?? `${post.title} | ML Academy Blog`;
-      const description = seo.fitMetaDescription(post.excerpt);
+      const title = post.seoTitle ?? `${post.title} | LearnMLAcademy Blog`;
+      const description = seo.fitMetaDescription(post.seoDescription ?? post.excerpt);
       const blogSchema = JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
@@ -264,6 +264,7 @@ export function getPages(path?: string) {
             },
             publisher: {
               '@type': 'Organization',
+              founder: seo.founder,
               name: 'LearnMLAcademy',
               url: BASE_URL,
               logo: {
