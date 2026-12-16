@@ -6,7 +6,11 @@
 
 ## 16 December 2026 GitHub project distribution
 
-[Project files and changes](https://github.com/learnmlacademy/learnmlacademy/commit/6ff4d221be6079dbef35a340a07df4ef65023342) · [Associated pull request](https://github.com/learnmlacademy/learnmlacademy/pulls?q=is%3Apr+6ff4d221be6079dbef35a340a07df4ef65023342) · [Project downloads](../README.md#four-standalone-python-projects) · [Practice guides](../README.md#practice-guides)
+[Project files and changes](https://github.com/learnmlacademy/learnmlacademy/commit/6ff4d221be6079dbef35a340a07df4ef65023342) · [PR #186](https://github.com/learnmlacademy/learnmlacademy/pull/186) · [Project downloads](../README.md#four-standalone-python-projects) · [Practice guides](../README.md#practice-guides)
+
+[Release projects-2026-12-16](https://github.com/learnmlacademy/learnmlacademy/releases/tag/projects-2026-12-16) points to the validated [merge bb24e7c](https://github.com/learnmlacademy/learnmlacademy/commit/bb24e7c9e51708d88ce9c1b3a6c5fbf3974fe69b). The PR passed preservation, dependency audit, Lighthouse and Vercel preview checks. Public checks verified all 29 linked resources and source files on main, including byte comparisons for all eight packages and the checksum list. The GitHub release, repository landing page and all five rendered guides returned HTTP 200 without authentication.
+
+The [Vercel deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/DbJhJpHYT4JPoGmgNdugyEGKuXhi) passed all eight follow-up checks covering the homepage, project index, four handbooks, sitemap and an unknown lesson. No application routes changed.
 
 The distribution scope is the existing LearnMLAcademy GitHub repository. GitHub integration permissions prevented creating new hosted repositories, editing the repository description and setting topics. The release upload endpoint declined binary uploads, so the files live in a versioned directory under Git. Each project has an independent single-commit Git bundle and an equivalent ZIP. The main website history and private Search Console data are excluded from the downloads. No third-party posting or paid services are involved.
 
@@ -46,7 +50,7 @@ Vercel [deployed the merge](https://vercel.com/machinelearningacademy83-3506s-pr
 
 ### Weekly comparison and project exports
 
-[Tool changes 14ff53e](https://github.com/learnmlacademy/learnmlacademy/commit/14ff53e4a451d29081d4edffaff78a5ecff43f6c) · [Associated pull request](https://github.com/learnmlacademy/learnmlacademy/pulls?q=is%3Apr+14ff53e4a451d29081d4edffaff78a5ecff43f6c) · `scripts/compare-search-weeks.py`, `scripts/export-standalone-projects.py`, `tests/test_seo_tools.py`
+[Tool changes 14ff53e](https://github.com/learnmlacademy/learnmlacademy/commit/14ff53e4a451d29081d4edffaff78a5ecff43f6c) · [PR #185](https://github.com/learnmlacademy/learnmlacademy/pull/185) · `scripts/compare-search-weeks.py`, `scripts/export-standalone-projects.py`, `tests/test_seo_tools.py`
 
 The latest finalized Search Console date at review was 14 December, before this release. The two complete weeks ending 6 and 13 December show that project impressions fell while average position improved. Query mix can change both numbers. Check repeated page and query pairs during the first full week of 21–27 December once finalized, then compare longer windows. Track CTR for positions 4–20 and visibility for positions 15–35 separately. Keep site data and keyword exports private.
 
@@ -60,7 +64,7 @@ python3 tests/test_seo_tools.py
 
 Three offline tool tests passed. The comparison reproduced the seven weekly group totals from 194 and 178 page rows. Each starter ran in a separate environment. PDF RAG passed 10 tests, research passed 12, content creation passed 14 and model serving passed 46. A Starlette test client dependency emitted a deprecation warning. The three Streamlit demos produced results in mobile Chromium. FastAPI served valid predictions and rejected invalid input over local HTTP after version switching. Docker was outside this verification.
 
-No new public repositories, paid placements, external posts or submissions were made. Distribution drafts were prepared privately. YouTube mapping remains deferred. No recurring background job was created.
+At the end of [the tooling merge](https://github.com/learnmlacademy/learnmlacademy/commit/fd4dcb97c587da3a43c8ce39a22e9da79566a1d4) the drafts were private. The GitHub distribution update above records their subsequent publication. YouTube mapping remains deferred. No recurring background job was created.
 
 ## 15 December 2026 search follow-up
 
