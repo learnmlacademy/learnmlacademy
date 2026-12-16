@@ -4,6 +4,53 @@
 
 [Page audit CSV](seo-page-audit.csv) records the final title, description, H1, H2 and H3 counts, canonical URL, robots directive and change flags for every sitemap entry. The heading tests separately check the rendered H1–H6 hierarchy. The inventory comes from the curriculum, portfolio, blog registry, routes and production HTML.
 
+## 16 December 2026 editorial and distribution follow-up
+
+[PR #184](https://github.com/learnmlacademy/learnmlacademy/pull/184) · [Implementation and changed files](https://github.com/learnmlacademy/learnmlacademy/commit/24b01e3dd02f5e724126799a39c7c70f3090423d) · [Merge ad76fc7](https://github.com/learnmlacademy/learnmlacademy/commit/ad76fc7bf978bebeb663ed71f8b3ffb160f960b1)
+
+### Findings and decisions
+
+- The sales forecasting and interview preparation strategy URLs both had complete, self-canonical lessons in production. Redirecting them would remove valid pages. An invented path served HTTP 404 and noindex.
+- The Python RAG article and curriculum lesson had different uses. No overlapping queries were found in the available Search Console sample. Some queries are withheld, so the evidence cannot exclude overlap in the future. Preserve both URLs and link between them. The lesson teaches concepts and the article now emphasizes implementation and testing.
+- Corrected five older title and description pairs and the Open Graph site name that prerendering had restored on 191 pages. Updated consent, disclosure, contact and privacy copy. Removed an unsupported collective byline. The linked publisher is LearnMLAcademy. The verified founder is identified separately in visible links and publisher schema. No personal authorship or publication date was inferred for a lesson.
+- Six interview guides now include a new decision scenario, a worked answer, an expandable follow-up and a related practice link. Examples cover fraud review capacity, loss versus accuracy, image fine-tuning, retrieval failures, booking timeouts and model rollback. Their titles and descriptions identify the exercise. All 11 reading estimates now come from rendered articles at 200 words per minute including code. The six guides changed from 14–15 minutes to four minutes each. Practice takes additional time.
+- Replaced obsolete RAG imports and the sample contact address. A day-60 cutoff answers a day-90 question. The unsupported parking question demonstrates abstention. The three printed outputs were reproduced from the prerendered Python cells using Python 3.12, LangChain components and FAISS. The optional generation path was tested with a simulated chat model. No paid service was called.
+- The Agent Memory caption had been repeated in a screen-reader description. The description now explains the diagram separately. The visible caption remains intact.
+
+### Verification
+
+All 14 PR workflows and the Vercel preview passed. The local TypeScript check, production build, 201-page discovery scan, quality suite, preservation checks and 48 preservation test cases passed. The manifest stayed unchanged. The editorial migration pins six exact text replacements and seven example hashes. Deleting each replacement in a separate local test caused 13 of 13 failures as expected.
+
+The refreshed [page audit](seo-page-audit.csv) retains 201 canonical URLs, 167 lessons, 17 modules and 12 handbooks. The link check reached every URL and verified 475 fragment targets. A 375 px Chromium pass found no title, description or canonical mismatch and no horizontal page overflow. A separate 360 px pass checked all 11 articles and keyboard interaction on the six exercises.
+
+| Local mobile Lighthouse sample | Performance | Accessibility | Best practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| Agentic AI interview guide | 93 | 100 | 100 | 100 |
+| RAG Python article | 97 | 100 | 100 | 100 |
+| Agent Memory | 91 | 100 | 100 | 100 |
+
+These are lab samples. Field Core Web Vitals, backlink totals and ranking gains remain unverified.
+
+Vercel [deployed the merge](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/42R6d9bJPRoxRxt1dvszf1CXnDch). All 266 production checks passed. The 201 HTML pages matched the release build for titles, descriptions, canonicals, H1s, robots tags, article schema, Open Graph site names and study path labels. All 60 redirects reached their declared targets. The sitemap, robots.txt and both llms files matched. An unknown lesson returned 404 and noindex. The independent production smoke test found 201 unique titles and verified 12 project handbooks and 12 ZIP downloads. All 11 articles passed the 360 px interaction checks again on the public site.
+
+### Weekly comparison and project exports
+
+[Tool changes 14ff53e](https://github.com/learnmlacademy/learnmlacademy/commit/14ff53e4a451d29081d4edffaff78a5ecff43f6c) · [Associated pull request](https://github.com/learnmlacademy/learnmlacademy/pulls?q=is%3Apr+14ff53e4a451d29081d4edffaff78a5ecff43f6c) · `scripts/compare-search-weeks.py`, `scripts/export-standalone-projects.py`, `tests/test_seo_tools.py`
+
+The latest finalized Search Console date at review was 14 December, before this release. The two complete weeks ending 6 and 13 December show that project impressions fell while average position improved. Query mix can change both numbers. Check repeated page and query pairs during the first full week of 21–27 December once finalized, then compare longer windows. Track CTR for positions 4–20 and visibility for positions 15–35 separately. Keep site data and keyword exports private.
+
+The comparison script accepts two English Search Console page CSVs covering the same filters and duration. It computes CTR from totals and weights position by impressions. Missing groups stay blank. The export script checks the source ZIP hashes and writes independent project folders with diagrams and links to the matching handbook. It requires a new output directory. These commands run from the repository root.
+
+```sh
+python3 scripts/compare-search-weeks.py ../previous/Pages.csv ../latest/Pages.csv
+python3 scripts/export-standalone-projects.py ../standalone-projects
+python3 tests/test_seo_tools.py
+```
+
+Three offline tool tests passed. The comparison reproduced the seven weekly group totals from 194 and 178 page rows. Each starter ran in a separate environment. PDF RAG passed 10 tests, research passed 12, content creation passed 14 and model serving passed 46. A Starlette test client dependency emitted a deprecation warning. The three Streamlit demos produced results in mobile Chromium. FastAPI served valid predictions and rejected invalid input over local HTTP after version switching. Docker was outside this verification.
+
+No new public repositories, paid placements, external posts or submissions were made. Distribution drafts were prepared privately. YouTube mapping remains deferred. No recurring background job was created.
+
 ## 15 December 2026 search follow-up
 
 [PR #182](https://github.com/learnmlacademy/learnmlacademy/pull/182) · [Section navigation 7a52506](https://github.com/learnmlacademy/learnmlacademy/commit/7a52506240662dedc23c6c775044cc4ef3c70f1e) · [Scroll timing d7d23a0](https://github.com/learnmlacademy/learnmlacademy/commit/d7d23a0b77e07e78f473c04d8521022513813071) · [Progress restoration 5145102](https://github.com/learnmlacademy/learnmlacademy/commit/51451025a1c5c5992b401900812a146171fd7aa2)
