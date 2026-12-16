@@ -4,6 +4,51 @@
 
 [Page audit CSV](seo-page-audit.csv) records the final title, description, H1, H2 and H3 counts, canonical URL, robots directive and change flags for every sitemap entry. The heading tests separately check the rendered H1–H6 hierarchy. The inventory comes from the curriculum, portfolio, blog registry, routes and production HTML.
 
+## 16 December 2026 · Lesson videos
+
+[PR #190](https://github.com/learnmlacademy/learnmlacademy/pull/190) · [Video mapping and player](https://github.com/learnmlacademy/learnmlacademy/commit/865a56f03fe966eb04daed2ec34a9cd359bab0dc) · [Accessibility fixes](https://github.com/learnmlacademy/learnmlacademy/commit/ccc783001b84ba37aa7589497ba68d9c5e3c6284) · [Merge 4146e16](https://github.com/learnmlacademy/learnmlacademy/commit/4146e169f1baab368b36c1ba22a96cc5b9875265) · [Deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/9dGgqyiHExxdPEspk2mFSnZHny2u)
+
+| Coverage | Before | After |
+| --- | ---: | ---: |
+| Lessons with a YouTube player | 0 | 23 |
+| Unique video links | 0 | 34 |
+| Multipart lessons | 0 | 7 |
+| Indexable routes | 201 | 201 |
+
+The author supplied a workbook and a matching list of links. All 34 public oEmbed records matched the LearnMLAcademy channel, the video ID and the lesson topic. All 34 privacy-enhanced embed documents responded. EDA's third video omits the part number in its YouTube title. The workbook and the author's list both place it third.
+
+- [Reinforcement learning](https://www.learnmlacademy.com/learn/reinforcement-learning-intro), [EDA](https://www.learnmlacademy.com/learn/eda), encoding categorical data and feature engineering each have three parts.
+- Bias–variance, data visualization and linear regression each have two parts.
+- Sixteen lessons have one video. The 144 other lessons have no player.
+
+Prerendered HTML contains a YouTube watch link for every part. Selecting a part loads one privacy-enhanced player. Switching parts replaces it, and closing it or leaving the lesson removes it. The site allows frames only from www.youtube-nocookie.com. The privacy notice describes the connection. The 23 changed lessons received revision dates in the sitemap, visible byline area and lesson schema. No video publication dates were inferred.
+
+**Verification**
+
+- TypeScript, the full build, 201 prerendered routes, 192 exact preservation checks, nine source-pinned lesson corrections and all 48 preservation guardrails passed. The six GitHub workflows and Vercel preview passed on the final PR commit.
+- At 360 and 1440 px, Chromium tested every mapped control against the workbook order using isolated frames. It verified one player at a time, removal on keyboard close and reset on lesson navigation. Selenium also checked EDA at two widths. The real player loaded the expected EDA title and duration. The test network blocked streaming from Google’s media hosts, so continuous playback remains unverified.
+- Lighthouse identified a video button name mismatch and existing unlabeled slope and intercept controls on Linear Regression. The corrected pages scored 100 for accessibility, best practices and SEO. Mobile lab performance was 79 for What is Machine Learning, 92 for EDA and 75 for Linear Regression. None requested YouTube resources on initial load.
+- The production sitemap matched the build. All 167 live lesson documents were checked against the supplied mapping, including 34 ordered video links across 23 lessons and 144 lessons without videos. These results do not establish indexing or ranking changes.
+
+**Maintenance**
+
+Use the lesson URL slug as the key in `src/data/lessonVideos.json`. Keep each part in viewing order, with one YouTube ID and a short label that describes the topic. Verify the owner, title and order against the supplied URLs. Update only the affected revision dates. No workbook or sharing parameters belong in the published mapping.
+
+**Files changed**
+
+- `public/sitemap.xml`
+- `scripts/browser_smoke.py`
+- `scripts/verify-discovery.mjs`
+- `src/components/interactive/EquationExplorer.tsx`
+- `src/components/lesson/LessonHeader.tsx`
+- `src/components/lesson/LessonVideos.tsx`
+- `src/data/lessonVideos.json`
+- `src/pages/legal/PrivacyPolicyPage.tsx`
+- `src/utils/revisionDates.ts`
+- `tests/run-seo-schema-checks.ts`
+- `vercel.json`
+- `docs/SEO-DEVELOPMENT.md`
+
 ## 16 December 2026 · Authorship, revisions and browser security
 
 [PR #188](https://github.com/learnmlacademy/learnmlacademy/pull/188) · [Implementation f7f8b6f](https://github.com/learnmlacademy/learnmlacademy/commit/f7f8b6fa07d48984b24e862a16bb49b18b37068a) · [Merge 7437a99](https://github.com/learnmlacademy/learnmlacademy/commit/7437a994024d8daf6defee8e5d7e15fd007bfb3d) · [Vercel deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/Gf78cvFUXXBtyJvhYyqYJnDVPA6Q)
@@ -40,7 +85,7 @@ Local mobile Lighthouse 13.8.0 measured one run per URL. Each scored 100 for acc
 
 ### Scope and open items
 
-Ten PDF handbooks remain tracked in the public repository. The newsletter function depends on them. A private storage migration requires a configured private destination, a tested download path and a separate decision about historical copies. Removing current files would break downloads and leave earlier copies accessible. YouTube work remains deferred by request.
+Ten PDF handbooks remain tracked in the public repository. The newsletter function depends on them. A private storage migration requires a configured private destination, a tested download path and a separate decision about historical copies. Removing current files would break downloads and leave earlier copies accessible. YouTube work was deferred at this stage and resumed in PR #190.
 
 The connected Vercel account could not access the deployment configuration, so production Redis configuration is unverified. The public site checks establish current delivery. They cannot establish Google's crawl date, index verdict, ranking gains or field Core Web Vitals. The last available Search Console comparison predates this release.
 
