@@ -41,6 +41,11 @@ export function PrivacyPolicyPage() {
             Users may opt out of personalized advertising by visiting Google's <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">Ads Settings</a>. Alternatively, users may opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">aboutads.info</a>.
           </p>
           <p className="mt-4">
+            <strong>Video update, December 16, 2026.</strong> Lesson videos use YouTube’s privacy-enhanced player. We load the player only when you select a video.
+            At that point your browser connects to YouTube, which receives your IP address and playback information.
+            You can read the lesson without loading the player.
+          </p>
+          <p className="mt-4">
             To learn more about how Google uses information from sites or apps that use its services, please visit <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">How Google uses data when you use our partners' sites or apps</a>.
           </p>
         </section>

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 
 export const EquationExplorer: React.FC = () => {
+  const id = useId();
   const [slope, setSlope] = useState<number>(1);
   const [intercept, setIntercept] = useState<number>(20);
 
@@ -30,13 +31,14 @@ export const EquationExplorer: React.FC = () => {
         <div className="md:col-span-4 flex flex-col justify-center gap-8">
           <div>
              <div className="flex justify-between mb-2">
-               <label className="font-bold text-slate-700 flex items-center">
+               <label htmlFor={id + "-slope"} className="font-bold text-slate-700 flex items-center">
                  <span className="w-4 h-4 rounded-full bg-rose-600 mr-2"></span> Slope (m)
                </label>
                <span className="font-mono font-bold text-rose-600">{slope.toFixed(1)}</span>
              </div>
-             <input 
-               type="range" 
+             <input
+               id={id + "-slope"}
+               type="range"
                min="-2" 
                max="3" 
                step="0.1" 
@@ -49,13 +51,14 @@ export const EquationExplorer: React.FC = () => {
 
           <div>
              <div className="flex justify-between mb-2">
-               <label className="font-bold text-slate-700 flex items-center">
+               <label htmlFor={id + "-intercept"} className="font-bold text-slate-700 flex items-center">
                  <span className="w-4 h-4 rounded-full bg-emerald-600 mr-2"></span> Intercept (b)
                </label>
                <span className="font-mono font-bold text-emerald-600">{intercept}</span>
              </div>
-             <input 
-               type="range" 
+             <input
+               id={id + "-intercept"}
+               type="range"
                min="-20" 
                max="80" 
                step="1" 

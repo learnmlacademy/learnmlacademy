@@ -15,7 +15,7 @@ for (const [id, date] of Object.entries(previousDates)) {
 }
 assert.equal(Object.keys(TOPIC_MODIFICATION_DATES).length, 145);
 assert.equal(getTopicDateModified('rag'), '2026-12-08');
-assert.equal(getTopicDateModified('linear-regression'), '2026-12-12');
+assert.equal(getTopicDateModified('linear-regression'), '2026-12-16');
 for (const id of ['apriori', 'interview-preparation-strategy', 'scikit-learn-essentials']) {
   assert.equal(getTopicDateModified(id), '2026-12-15');
 }

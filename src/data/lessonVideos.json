@@ -1,0 +1,82 @@
+{
+  "what-is-ml": [
+    {"id": "2vCO70P1PTg", "label": "What is machine learning?"}
+  ],
+  "types-of-ml": [
+    {"id": "XB1yJxOefHs", "label": "Supervised, unsupervised and reinforcement learning"}
+  ],
+  "supervised-learning-intro": [
+    {"id": "XqaULPjPd4w", "label": "Features, targets, classification and regression"}
+  ],
+  "unsupervised-learning-intro": [
+    {"id": "0lsBxfkrGFs", "label": "Clustering and customer segmentation"}
+  ],
+  "reinforcement-learning-intro": [
+    {"id": "3pX50dYkIQA", "label": "Agents, states, actions and rewards"},
+    {"id": "AlIJrbti3tM", "label": "Cumulative return, discounting and Bellman optimality"},
+    {"id": "t3YRzpFmSkI", "label": "Epsilon-greedy choices and Q-table updates"}
+  ],
+  "batch-vs-online": [
+    {"id": "OqAFc_gFDTY", "label": "Batch and online learning in practice"}
+  ],
+  "ml-lifecycle": [
+    {"id": "omaXCsQl1XI", "label": "Evaluation, deployment and drift monitoring"}
+  ],
+  "eda": [
+    {"id": "HQL5b7hrgos", "label": "Univariate, bivariate and multivariate analysis"},
+    {"id": "IsONalBVT2s", "label": "Missing data, box plots and correlation in Python"},
+    {"id": "YHARVoLYP48", "label": "Binary, frequency and target encoding"}
+  ],
+  "handling-missing-data": [
+    {"id": "Gy2-tKjmim8", "label": "Missing data, imputation and leakage"}
+  ],
+  "encoding-categorical": [
+    {"id": "yyIgn8Mi4Z8", "label": "One-hot and ordinal encoding"},
+    {"id": "vRhfv19xaeA", "label": "High cardinality, binary encoding and leakage"},
+    {"id": "6QmwNWrUjoc", "label": "Pipelines and ColumnTransformer"}
+  ],
+  "bias-variance": [
+    {"id": "Bteiggo9pu4", "label": "Underfitting, overfitting and irreducible error"},
+    {"id": "Gor6JGHx5KM", "label": "Learning curves and regularization in Python"}
+  ],
+  "feature-scaling": [
+    {"id": "zjGjGegDVRw", "label": "Choosing a feature scaler"}
+  ],
+  "feature-engineering": [
+    {"id": "KiBHIFQEd_Q", "label": "Imputation, one-hot encoding and scaling"},
+    {"id": "62IQpVoxbtM", "label": "Ratios, binning, logarithms and date features"},
+    {"id": "9iTg_9Wfvwc", "label": "TF-IDF, feature selection and leakage"}
+  ],
+  "feature-selection": [
+    {"id": "S1hY-wwr7nc", "label": "Variance thresholds, RFE, Lasso and PCA"}
+  ],
+  "data-visualization": [
+    {"id": "A3kwwjhletw", "label": "Anscombe’s quartet and correlation heatmaps"},
+    {"id": "iH22uGpnduM", "label": "Matplotlib, Seaborn and Q-Q plots"}
+  ],
+  "regression-intro": [
+    {"id": "-gzDoB9vZ_0", "label": "Regression, regularization and ensembles"}
+  ],
+  "linear-regression": [
+    {"id": "rj0dryQ6z78", "label": "Least squares, residuals and multiple regression"},
+    {"id": "Y7vWs2lWFV8", "label": "Assumptions, gradient descent and error metrics"}
+  ],
+  "gradient-descent": [
+    {"id": "qwOQi-RgAcg", "label": "Cost, learning rate and convergence"}
+  ],
+  "polynomial-regression": [
+    {"id": "AYEO_H_bhVY", "label": "Feature expansion, overfitting and extrapolation"}
+  ],
+  "ridge-regression": [
+    {"id": "0J17DJIb63s", "label": "L2 penalties, scaling and Ridge vs. Lasso"}
+  ],
+  "lasso-regression": [
+    {"id": "DL8FgDBRUXU", "label": "L1 regularization, feature selection and LassoCV"}
+  ],
+  "classification-intro": [
+    {"id": "p2XsKABc3PQ", "label": "Classifiers and the confusion matrix"}
+  ],
+  "logistic-regression": [
+    {"id": "i_EIBuGujgY", "label": "Sigmoid, log loss and gradient descent"}
+  ]
+}

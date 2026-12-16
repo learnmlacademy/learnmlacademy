@@ -11,6 +11,7 @@ import {
   Compass,
   Sparkles,
 } from 'lucide-react';
+import { LessonVideos } from './LessonVideos';
 import { useProgress } from '../../context/ProgressContext';
 import { getTopicDateModified } from '../../utils/revisionDates';
 
@@ -253,6 +254,8 @@ export function LessonHeader({
       <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base max-w-3xl">
         {description}
       </p>
+
+      {topicId && <LessonVideos key={topicId} topicId={topicId} title={title} />}
 
       {/* Key Takeaways / What You'll Learn Banner (Modern Doc Standard) */}
       <div data-nosnippet="" className="mt-5 rounded-xl border border-indigo-100 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/50 p-4">

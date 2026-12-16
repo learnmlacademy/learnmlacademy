@@ -32,6 +32,7 @@ for (const route of [...routes, '/404.html', '/python-worker.js']) {
     assert(directives.includes("script-src 'self' https://www.googletagmanager.com"));
     assert(directives.includes("script-src-attr 'none'"));
     assert(directives.includes("worker-src 'self'"));
+    assert(directives.includes('frame-src https://www.youtube-nocookie.com'));
     assert(directives.includes("style-src 'self'"));
     // React and the interactive diagrams set element dimensions and positions.
     assert(directives.every(d => !d.includes('unsafe-') || d === "style-src-attr 'unsafe-inline'"));
@@ -55,6 +56,17 @@ const links = new Map();
 const ids = new Map();
 const fragments = new Map();
 const paths = new Map();
+const videos = JSON.parse(read('src/data/lessonVideos.json'));
+const videoIds = new Set();
+for (const [slug, parts] of Object.entries(videos)) {
+  assert(routes.has('/learn/' + slug) && parts.length, 'Missing video lesson ' + slug);
+  for (const { id, label } of parts) {
+    assert(/^[A-Za-z0-9_-]{11}$/.test(id) && label.trim(), 'Invalid video on ' + slug);
+    assert(!videoIds.has(id), 'Duplicate video ' + id);
+    videoIds.add(id);
+  }
+}
+assert(videoIds.size >= 34 && Object.keys(videos).length >= 23, 'Missing lesson videos');
 const external = new Set();
 let count = 0;
 let faq = 0;
@@ -62,6 +74,14 @@ let moduleCount = 0;
 for (const route of routes) {
   const html = read(outputPathForRoute(route));
   const head = html.split('</head>')[0];
+  if (route.startsWith('/learn/')) {
+    const slug = route.slice(7);
+    const expected = videos[slug] ?? [];
+    const links = [...html.matchAll(/href="https:\/\/www\.youtube\.com\/watch\?v=([^"]+)"/g)];
+    assert.deepEqual(links.map(m => m[1]), expected.map(v => v.id), 'Incorrect video order on ' + route);
+    assert.equal(html.includes('data-lesson-videos="'), expected.length > 0, 'Unexpected video section on ' + route);
+    assert(!/<iframe\b[^>]*youtube/i.test(html), 'YouTube must wait for a user action on ' + route);
+  }
   check(!/\b(?:Learn )?ML Academy\b/i.test(head), 'Legacy publisher name in metadata ' + route);
   if (route.startsWith('/blog/')) {
     const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
