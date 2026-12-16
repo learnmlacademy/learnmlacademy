@@ -4,6 +4,69 @@
 
 [Page audit CSV](seo-page-audit.csv) records the final title, description, H1, H2 and H3 counts, canonical URL, robots directive and change flags for every sitemap entry. The heading tests separately check the rendered H1–H6 hierarchy. The inventory comes from the curriculum, portfolio, blog registry, routes and production HTML.
 
+## 16 December 2026 · Authorship, revisions and browser security
+
+[PR #188](https://github.com/learnmlacademy/learnmlacademy/pull/188) · [Implementation f7f8b6f](https://github.com/learnmlacademy/learnmlacademy/commit/f7f8b6fa07d48984b24e862a16bb49b18b37068a) · [Merge 7437a99](https://github.com/learnmlacademy/learnmlacademy/commit/7437a994024d8daf6defee8e5d7e15fd007bfb3d) · [Vercel deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/Gf78cvFUXXBtyJvhYyqYJnDVPA6Q)
+
+| Check | Baseline 5407aaa | Release |
+| --- | --- | --- |
+| Visible personal byline and matching Person author | 0 | 167 lessons and 11 posts |
+| Sitemap entries with verified lastmod | 49 of 201 | 164 of 201 |
+| Latest verified revision | 16 October | 16 December |
+| Main document policy | Report only, inline scripts allowed | Enforced, inline scripts and event handlers blocked |
+| Incorrect project source folders in llms-full.txt | 3 | 0 |
+| Real parameterized Python lessons | 5 | 5, now checked during prerender verification |
+
+The owner confirmed that Prateek Sharan wrote the lessons and blog posts. Each byline links to his About profile. LearnMLAcademy remains the publisher. The project handbooks retain organization credit. The original biography is intact. The homepage now describes interactive Python labs. Titanic shows 19 guided steps with saved checkpoints, based on its numbered sections. No completion time was estimated.
+
+Revision evidence comes from first-parent merges into main. The registry cites lesson commits, including the 49 browser lab additions on 8 December, subsequent worked examples and corrections, and section links added to Apriori, scikit-learn and interview strategy in #182. The 12 handbook walkthroughs changed in #163–165. Seven posts gained worked examples or a revised RAG pipeline in #184. The generator uses those 145 lesson, 12 handbook and seven post dates in the sitemap and article schema. It leaves 37 URLs without a revision date, including the separate semantic RAG extension. Blog publication dates are preserved. A sitewide byline or build alone does not change a revision date.
+
+The site policy allows element-level style attributes for React diagrams and charts. The 404 stylesheet is external. The Python worker retains its separate jsDelivr and WebAssembly policy. Five lessons use the legacy wrapper with real execution enabled. Chromium ran both local and production versions of gradient descent, linear regression, logistic regression, decision trees and KNN and returned actual Python output for each. No simulated exercise required migration.
+
+### Release verification
+
+- TypeScript, production build, 201 prerendered routes, 17 modules, 80 quizzes, heading hierarchy, all 12 project mini-labs and the full quality suite passed. The preservation suite passed 192 exact comparisons, nine approved source-pinned corrections and all 48 guardrail tests. The first run flagged a rewritten About paragraph. The original was restored and the confirmed attribution was added separately.
+- Local Chromium checked 201 URLs at 375 px with one H1, correct bylines, no main-content overflow, no page exceptions and no CSP violations. The Google Analytics script loaded after consent. The test intercepted the measurement request locally.
+- All 16 GitHub workflows and the Vercel preview passed before merge. On production, 201 raw HTML pages matched the built metadata, author links, revision labels, schema and CSP. All 60 redirects, six supporting files including the sitemap and worker, and one missing-page 404 passed. Both formerly disputed lesson URLs still serve their own content.
+
+Local mobile Lighthouse 13.8.0 measured one run per URL. Each scored 100 for accessibility, best practices and SEO with zero measured layout shift. Gradient descent had the highest total blocking time. These lab results vary by machine and load.
+
+| Route | Performance | Largest contentful paint | Total blocking time |
+| --- | ---: | ---: | ---: |
+| / | 85 | 0.92 s | 590 ms |
+| /learn/gradient-descent | 78 | 0.93 s | 970 ms |
+| /blog/what-is-rag | 98 | 1.03 s | 160 ms |
+| /projects/titanic-survival | 95 | 1.07 s | 250 ms |
+
+### Scope and open items
+
+Ten PDF handbooks remain tracked in the public repository. The newsletter function depends on them. A private storage migration requires a configured private destination, a tested download path and a separate decision about historical copies. Removing current files would break downloads and leave earlier copies accessible. YouTube work remains deferred by request.
+
+The connected Vercel account could not access the deployment configuration, so production Redis configuration is unverified. The public site checks establish current delivery. They cannot establish Google's crawl date, index verdict, ranking gains or field Core Web Vitals. The last available Search Console comparison predates this release.
+
+### Changed files
+
+- `public/404.css`
+- `public/404.html`
+- `public/llms-full.txt`
+- `public/sitemap.xml`
+- `scripts/browser_smoke.py`
+- `scripts/generate-seo-assets.ts`
+- `scripts/verify-discovery.mjs`
+- `scripts/verify-prerender.mjs`
+- `src/components/lesson/LessonHeader.tsx`
+- `src/data/projectPortfolio.ts`
+- `src/pages/AboutPage.tsx`
+- `src/pages/BlogPostPage.tsx`
+- `src/pages/HomePage.tsx`
+- `src/utils/pageMetadata.ts`
+- `src/utils/revisionDates.ts`
+- `src/utils/seo.ts`
+- `tests/run-seo-schema-checks.ts`
+- `vercel.json`
+- `vite.config.ts`
+- `docs/SEO-DEVELOPMENT.md`
+
 ## 16 December 2026 GitHub project distribution
 
 [Project files and changes](https://github.com/learnmlacademy/learnmlacademy/commit/6ff4d221be6079dbef35a340a07df4ef65023342) · [PR #186](https://github.com/learnmlacademy/learnmlacademy/pull/186) · [Project downloads](../README.md#four-standalone-python-projects) · [Practice guides](../README.md#practice-guides)
