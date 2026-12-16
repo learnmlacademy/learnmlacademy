@@ -49,25 +49,17 @@ export const TOPIC_MODIFICATION_DATES: Readonly<Record<string, string>> = {
   'confusion-matrix': '2026-12-08', // cfc35a9
   'roc-auc': '2026-12-08', // cfc35a9
   'train-test-split': '2026-12-08', // cfc35a9
-  'lasso-regression': '2026-12-08', // d789020
-  'polynomial-regression': '2026-12-08', // d789020
   'svm': '2026-12-08', // d789020
-  'what-is-ml': '2026-12-08', // f6cad18
   'activation-functions': '2026-12-09', // 051a07f
   'backpropagation': '2026-12-09', // 051a07f
-  'bias-variance': '2026-12-09', // 0d34844
   'cross-validation': '2026-12-09', // 0d34844
   'overfitting-underfitting': '2026-12-09', // 0d34844
   'multi-armed-bandits': '2026-12-09', // 151b568
-  'data-visualization': '2026-12-09', // 30ff039
-  'eda': '2026-12-09', // 30ff039
-  'feature-scaling': '2026-12-09', // 30ff039
   'exponential-smoothing': '2026-12-09', // 3c47f6e
   'autoencoders': '2026-12-09', // 3dd3c85
   'cnn-architectures-resnet': '2026-12-09', // 78724b2
   'boosting': '2026-12-09', // 8ca4df3
   'gradient-boosting': '2026-12-09', // 8ca4df3
-  'handling-missing-data': '2026-12-09', // 910082a
   'hyperparameter-tuning': '2026-12-09', // 910082a
   'deep-learning-optimizers': '2026-12-09', // 98df71a
   'forecasting-basics': '2026-12-09', // 9c39778
@@ -77,15 +69,9 @@ export const TOPIC_MODIFICATION_DATES: Readonly<Record<string, string>> = {
   'association-rules': '2026-12-09', // a356466
   'cost-functions': '2026-12-09', // a356466
   'grid-random-search': '2026-12-09', // a356466
-  'classification-intro': '2026-12-09', // a57c9f5
-  'regression-intro': '2026-12-09', // a57c9f5
-  'gradient-descent': '2026-12-09', // aee6d74
-  'encoding-categorical': '2026-12-09', // bc30171
-  'feature-engineering': '2026-12-09', // bc30171
   'attention-transformers-deep-learning': '2026-12-09', // c8e0c21
   'arima': '2026-12-09', // ca323ba
   'reinforcement-learning-adv': '2026-12-09', // f56dd87
-  'reinforcement-learning-intro': '2026-12-09', // f56dd87
   'deep-learning-intro': '2026-12-10', // 2bb74fd
   'math-foundations-deep-learning': '2026-12-10', // 2bb74fd
   'tensors-frameworks-gpus': '2026-12-10', // 2bb74fd
@@ -97,11 +83,6 @@ export const TOPIC_MODIFICATION_DATES: Readonly<Record<string, string>> = {
   'graph-neural-networks': '2026-12-10', // 8671b84
   'object-detection': '2026-12-10', // 89ed770
   'state-space-models': '2026-12-10', // ffd3b1e
-  'batch-vs-online': '2026-12-11', // 528a6be
-  'ml-lifecycle': '2026-12-11', // 528a6be
-  'supervised-learning-intro': '2026-12-11', // 528a6be
-  'types-of-ml': '2026-12-11', // 528a6be
-  'unsupervised-learning-intro': '2026-12-11', // 528a6be
   'ai-engineering-mlops': '2026-12-11', // 707fa96
   'batch-online-inference': '2026-12-11', // 707fa96
   'experiment-tracking-model-registry': '2026-12-11', // 707fa96
@@ -113,9 +94,6 @@ export const TOPIC_MODIFICATION_DATES: Readonly<Record<string, string>> = {
   'numpy-essentials': '2026-12-11', // 789f89a
   'pandas-essentials': '2026-12-11', // 789f89a
   'python-for-ml': '2026-12-11', // 789f89a
-  'feature-selection': '2026-12-12', // 1259c5e
-  'linear-regression': '2026-12-12', // 1259c5e
-  'ridge-regression': '2026-12-12', // 1259c5e
   'cnn': '2026-12-12', // 135948f
   'rnn-lstm': '2026-12-12', // 135948f
   'transfer-learning': '2026-12-12', // 135948f
@@ -138,7 +116,6 @@ export const TOPIC_MODIFICATION_DATES: Readonly<Record<string, string>> = {
   'tool-calling': '2026-12-12', // 43d21ea
   'decision-trees': '2026-12-12', // 6850231
   'knn': '2026-12-12', // 6850231
-  'logistic-regression': '2026-12-12', // 6850231
   'naive-bayes': '2026-12-12', // 6850231
   'adaboost': '2026-12-12', // 6f7d95a
   'bagging': '2026-12-12', // 6f7d95a
@@ -147,6 +124,30 @@ export const TOPIC_MODIFICATION_DATES: Readonly<Record<string, string>> = {
   'apriori': '2026-12-15', // 3b8b483
   'interview-preparation-strategy': '2026-12-15', // 3b8b483
   'scikit-learn-essentials': '2026-12-15', // 3b8b483
+  // LearnMLAcademy lesson videos, in the order supplied by the author.
+  'what-is-ml': '2026-12-16',
+  'types-of-ml': '2026-12-16',
+  'supervised-learning-intro': '2026-12-16',
+  'unsupervised-learning-intro': '2026-12-16',
+  'reinforcement-learning-intro': '2026-12-16',
+  'batch-vs-online': '2026-12-16',
+  'ml-lifecycle': '2026-12-16',
+  'eda': '2026-12-16',
+  'handling-missing-data': '2026-12-16',
+  'encoding-categorical': '2026-12-16',
+  'bias-variance': '2026-12-16',
+  'feature-scaling': '2026-12-16',
+  'feature-engineering': '2026-12-16',
+  'feature-selection': '2026-12-16',
+  'data-visualization': '2026-12-16',
+  'regression-intro': '2026-12-16',
+  'linear-regression': '2026-12-16',
+  'gradient-descent': '2026-12-16',
+  'polynomial-regression': '2026-12-16',
+  'ridge-regression': '2026-12-16',
+  'lasso-regression': '2026-12-16',
+  'classification-intro': '2026-12-16',
+  'logistic-regression': '2026-12-16',
 };
 
 export function getTopicDateModified(topicId: string): string | undefined {

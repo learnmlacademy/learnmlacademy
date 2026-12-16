@@ -303,6 +303,29 @@ def check_deferred_plot(driver: webdriver.Chrome) -> None:
     """), "Generative AI interactive chart did not render in the viewport")
 
 
+def check_lesson_videos(driver: webdriver.Chrome) -> None:
+    """Check part selection independently of YouTube network availability."""
+    wait = WebDriverWait(driver, 20)
+    driver.get(BASE + "/learn/eda")
+    wait.until(lambda d: d.execute_script("return document.activeElement?.id === 'main-scroll'"))
+    buttons = driver.find_elements(By.CSS_SELECTOR, "[data-lesson-videos] button")
+    frame = (By.CSS_SELECTOR, "#lesson-player iframe")
+    assert len(buttons) == 3 and not driver.find_elements(*frame)
+    for i, video in enumerate(["HQL5b7hrgos", "IsONalBVT2s", "YHARVoLYP48"]):
+        button = buttons[i]
+        assert f"Part {i + 1}" in button.get_attribute("aria-label")
+        driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
+        button.click()
+        wait.until(lambda d: button.get_attribute("aria-expanded") == "true")
+        players = driver.find_elements(*frame)
+        assert len(players) == 1
+        assert players[0].get_attribute("src").startswith("https://www.youtube-nocookie.com/embed/" + video + "?")
+        assert f"Part {i + 1}" in players[0].get_attribute("title")
+    buttons[-1].send_keys(Keys.ENTER)
+    wait.until(lambda d: not d.find_elements(*frame))
+    print("Lesson video selection, replacement and close PASS")
+
+
 def check_lesson_loading(driver: webdriver.Chrome) -> None:
     """Verify chart loading, quiz isolation and in-app lesson changes."""
     wait = WebDriverWait(driver, 20)
@@ -607,6 +630,7 @@ def main() -> None:
                 check_beginner_journey(driver, mobile)
                 check_discovery(driver)
                 check_lesson_shortcuts(driver)
+                check_lesson_videos(driver)
                 check_lesson_loading(driver)
                 if mobile:
                     lesson_ids = curriculum_topic_ids()
