@@ -581,6 +581,9 @@ def main() -> None:
         wait_for_server()
         with urllib.request.urlopen(BASE + "/projects", timeout=15) as response:
             assert response.status == 200
+            site_policy = response.headers.get("Content-Security-Policy", "")
+            assert "script-src 'self' https://www.googletagmanager.com;" in site_policy
+            assert "worker-src 'self'" in site_policy and "wasm-unsafe-eval" not in site_policy
         with urllib.request.urlopen(BASE + "/python-worker.js", timeout=15) as response:
             assert response.status == 200
             policy = response.headers.get("Content-Security-Policy", "")

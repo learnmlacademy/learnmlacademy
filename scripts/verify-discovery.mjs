@@ -18,6 +18,25 @@ const robots = read('dist/robots.txt');
 check(/^User-agent: \*\s+Allow: \/\s*$/m.test(robots) && !/^Disallow:\s*\//im.test(robots), 'Check crawler access');
 check(robots.includes('Sitemap: ' + origin + '/sitemap.xml'), 'Missing sitemap directive');
 const hosting = JSON.parse(read('vercel.json'));
+const policies = hosting.headers.flatMap(({ source, headers }) =>
+  headers.filter(h => h.key === 'Content-Security-Policy')
+    .map(h => ({ pattern: new RegExp('^' + source + '$'), value: h.value })));
+for (const route of [...routes, '/404.html', '/python-worker.js']) {
+  const applicable = policies.filter(rule => rule.pattern.test(route));
+  assert.equal(applicable.length, 1, 'Expected a single enforced policy for ' + route);
+  const directives = applicable[0].value.split(';').map(s => s.trim());
+  if (route === '/python-worker.js') {
+    assert(directives.includes("default-src 'none'"));
+    assert(directives.includes("script-src https://cdn.jsdelivr.net 'wasm-unsafe-eval'"));
+  } else {
+    assert(directives.includes("script-src 'self' https://www.googletagmanager.com"));
+    assert(directives.includes("script-src-attr 'none'"));
+    assert(directives.includes("worker-src 'self'"));
+    assert(directives.includes("style-src 'self'"));
+    // React and the interactive diagrams set element dimensions and positions.
+    assert(directives.every(d => !d.includes('unsafe-') || d === "style-src-attr 'unsafe-inline'"));
+  }
+}
 const redirects = hosting.redirects;
 check(hosting.cleanUrls && hosting.trailingSlash === false, 'Clean routes required');
 check(!hosting.rewrites?.some(rule => rule.destination === '/'), 'Homepage fallback masks 404 responses');

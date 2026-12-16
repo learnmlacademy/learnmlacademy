@@ -4,8 +4,16 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 
 const configDir = path.dirname(fileURLToPath(import.meta.url));
+
+// Use the deployed header rules during browser tests, including worker isolation.
+const hosting = JSON.parse(readFileSync(path.join(configDir, 'vercel.json'), 'utf8'));
+const policies = hosting.headers.flatMap(({ source, headers }) =>
+  headers.filter(({ key }) => key === 'Content-Security-Policy')
+    .map(({ value }) => ({ pattern: new RegExp('^' + source + '$'), value })),
+);
 
 export default defineConfig({
   base: '/',
@@ -14,12 +22,12 @@ export default defineConfig({
     lessonQuizzes(),
     tailwindcss(),
     {
-      name: 'python-worker-preview-policy',
+      name: 'preview-security-policy',
       configurePreviewServer(server) {
         server.middlewares.use((req, res, next) => {
-          if (req.url?.split('?')[0] === '/python-worker.js') {
-            res.setHeader('Content-Security-Policy', "default-src 'none'; script-src https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'");
-          }
+          const pathname = req.url?.split('?')[0] ?? '/';
+          const policy = policies.find(({ pattern }) => pattern.test(pathname));
+          if (policy) res.setHeader('Content-Security-Policy', policy.value);
           next();
         });
       },

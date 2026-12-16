@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
-import { getTopicDateModified } from '../../utils/seoData';
+import { getTopicDateModified } from '../../utils/revisionDates';
 
 type LessonHeaderProps = {
   title: string;
@@ -242,7 +242,7 @@ export function LessonHeader({
         </div>
       </div>
 
-      <p data-nosnippet="" className="mt-3 text-xs text-slate-600">Published by <Link to="/about" className="font-semibold text-indigo-700 underline underline-offset-2">LearnMLAcademy</Link> · Founder <Link to="/about" className="text-indigo-700 underline underline-offset-2">Prateek Sharan</Link> · <Link to="/contact" className="text-indigo-700 underline underline-offset-2">Suggest a correction</Link></p>
+      <p data-nosnippet="" className="mt-3 text-xs text-slate-600">Published by <Link to="/about" className="font-semibold text-indigo-700 underline underline-offset-2">LearnMLAcademy</Link> · Written by <Link rel="author" to="/about" className="text-indigo-700 underline underline-offset-2">Prateek Sharan</Link> · <Link to="/contact" className="text-indigo-700 underline underline-offset-2">Suggest a correction</Link></p>
 
       {/* Main Title */}
       <h1 className="mt-3.5 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl lg:text-4xl leading-[1.2]">

@@ -29,6 +29,10 @@ export function AboutPage() {
               This website is founded and managed by Prateek Sharan, a technology professional based in Bengaluru, India, with experience in Machine Learning concepts, Data Engineering, and cloud-based data pipeline development. He has worked on enterprise-level AWS data solutions involving services such as AWS Glue, Lambda, SNS, SQS, Redshift, Apache Airflow, Databricks, and Spark SQL, particularly in banking and data-driven environments.
             </p>
 
+            <p className="text-slate-700 leading-relaxed mb-4">
+              Prateek Sharan wrote all the lessons and blog posts on LearnMLAcademy.
+            </p>
+
             {/* Tech stack badges */}
             <div className="flex flex-wrap gap-2">
               {[
