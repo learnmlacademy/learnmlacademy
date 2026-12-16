@@ -313,7 +313,7 @@ def check_lesson_videos(driver: webdriver.Chrome) -> None:
     assert len(buttons) == 3 and not driver.find_elements(*frame)
     for i, video in enumerate(["HQL5b7hrgos", "IsONalBVT2s", "YHARVoLYP48"]):
         button = buttons[i]
-        assert f"Part {i + 1}" in button.get_attribute("aria-label")
+        assert button.accessible_name.startswith(f"Play Part {i + 1} "), repr(button.accessible_name)
         driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
         button.click()
         wait.until(lambda d: button.get_attribute("aria-expanded") == "true")

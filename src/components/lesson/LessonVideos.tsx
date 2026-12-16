@@ -25,19 +25,19 @@ export const LessonVideos: React.FC<{ topicId: string; title: string }> = ({ top
         {videos.map(({ id, label }, index) => {
           const isOpen = selected === index;
           const part = multipart ? `Part ${index + 1}` : 'Video';
+          const action = (isOpen ? 'Close' : 'Play') + (multipart ? ' ' + part : '');
           const name = `${part} — ${label}`;
           return (
             <li key={id} className={`flex items-center gap-1 px-2 ${isOpen ? 'bg-indigo-50/50' : ''}`}>
               <button type="button" aria-expanded={isOpen} aria-controls="lesson-player"
-                aria-label={`${isOpen ? 'Close' : 'Play'} ${name}`}
+                aria-label={`${action} ${label}`}
                 onClick={() => setSelected(isOpen ? null : index)}
                 className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg p-2 text-left text-sm text-slate-800 hover:bg-indigo-50 focus-visible:outline-indigo-700">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-indigo-700 text-white">
                   {isOpen ? <X size={17} aria-hidden="true" /> : <Play size={14} fill="currentColor" aria-hidden="true" />}
                 </span>
                 <span>
-                  <span className="mr-2 font-bold text-indigo-800">{isOpen ? 'Close' : multipart ? part : 'Play'}</span>
-                  {isOpen && multipart ? `${part} · ` : ''}{label}
+                  <span className="mr-1 font-bold text-indigo-800">{action}</span>{' '}{label}
                 </span>
               </button>
               <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer"
