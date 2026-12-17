@@ -308,22 +308,31 @@ def check_lesson_videos(driver: webdriver.Chrome) -> None:
     wait = WebDriverWait(driver, 20)
     driver.get(BASE + "/learn/eda")
     wait.until(lambda d: d.execute_script("return document.activeElement?.id === 'main-scroll'"))
-    buttons = driver.find_elements(By.CSS_SELECTOR, "[data-lesson-videos] button")
+    poster = (By.CSS_SELECTOR, '[data-video-poster="HQL5b7hrgos"] img')
+    preview = wait.until(lambda d: d.find_element(*poster))
+    wait.until(lambda d: d.execute_script("return arguments[0].naturalWidth > 0", preview))
+    assert preview.is_displayed() and preview.size["height"] >= 200
+    stage = driver.find_element(By.ID, "lesson-player")
+    height = stage.size["height"]
+    buttons = driver.find_elements(By.CSS_SELECTOR, "[data-video-part]")
     frame = (By.CSS_SELECTOR, "#lesson-player iframe")
     assert len(buttons) == 3 and not driver.find_elements(*frame)
     for i, video in enumerate(["HQL5b7hrgos", "IsONalBVT2s", "YHARVoLYP48"]):
         button = buttons[i]
         assert button.accessible_name.startswith(f"Play Part {i + 1} "), repr(button.accessible_name)
-        driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
-        button.click()
+        target = button if i else driver.find_element(By.CSS_SELECTOR, "[data-video-poster]")
+        driver.execute_script("arguments[0].scrollIntoView({block:'center'})", target)
+        target.click()
         wait.until(lambda d: button.get_attribute("aria-expanded") == "true")
+        assert stage.size["height"] == height
         players = driver.find_elements(*frame)
         assert len(players) == 1
         assert players[0].get_attribute("src").startswith("https://www.youtube-nocookie.com/embed/" + video + "?")
         assert f"Part {i + 1}" in players[0].get_attribute("title")
     buttons[-1].send_keys(Keys.ENTER)
     wait.until(lambda d: not d.find_elements(*frame))
-    print("Lesson video selection, replacement and close PASS")
+    assert driver.find_element(*poster).is_displayed()
+    print("Lesson video preview, selection, replacement and close PASS")
 
 
 def check_lesson_loading(driver: webdriver.Chrome) -> None:

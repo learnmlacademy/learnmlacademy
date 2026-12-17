@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
+import { videoPosters } from './scripts/video-posters';
 import { lessonQuizzes } from './scripts/lesson-quizzes';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -20,6 +21,7 @@ export default defineConfig({
   plugins: [
     react(),
     lessonQuizzes(),
+    videoPosters(),
     tailwindcss(),
     {
       name: 'preview-security-policy',
