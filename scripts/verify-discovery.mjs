@@ -80,6 +80,13 @@ for (const route of routes) {
     const links = [...html.matchAll(/href="https:\/\/www\.youtube\.com\/watch\?v=([^"]+)"/g)];
     assert.deepEqual(links.map(m => m[1]), expected.map(v => v.id), 'Incorrect video order on ' + route);
     assert.equal(html.includes('data-lesson-videos="'), expected.length > 0, 'Unexpected video section on ' + route);
+    const covers = [...html.matchAll(/data-video-poster="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(covers, expected.slice(0, 1).map(v => v.id), 'First video preview on ' + route);
+    if (expected.length) {
+      const poster = '/video-posters/' + expected[0].id + '.svg';
+      assert(html.includes('src="' + poster + '"') && read('dist' + poster).includes('viewBox="0 0 1280 720"'),
+        'Missing wide video cover on ' + route);
+    }
     assert(!/<iframe\b[^>]*youtube/i.test(html), 'YouTube must wait for a user action on ' + route);
   }
   check(!/\b(?:Learn )?ML Academy\b/i.test(head), 'Legacy publisher name in metadata ' + route);
