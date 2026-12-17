@@ -4,6 +4,26 @@
 
 [Page audit CSV](seo-page-audit.csv) records the final title, description, H1, H2 and H3 counts, canonical URL, robots directive and change flags for every sitemap entry. The heading tests separately check the rendered H1–H6 hierarchy. The inventory comes from the curriculum, portfolio, blog registry, routes and production HTML.
 
+## 17 December 2026 · Visible lesson video previews
+
+[PR #192](https://github.com/learnmlacademy/learnmlacademy/pull/192) · [Player update d45008a](https://github.com/learnmlacademy/learnmlacademy/commit/d45008a4a1bac6ab991092efc94ebcc7bdce71e2) · [Merge 8f4b5fb](https://github.com/learnmlacademy/learnmlacademy/commit/8f4b5fbfff1a95cc4a10c77ef0acf311f2fb0e62) · [Deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/7cd3AhT9jcG9DxX8RRL6MSUBeeVH)
+
+The earlier lesson layout displayed a list of controls until someone selected a video. All 23 mapped lessons now show a large inline poster and play button below the introduction on first render. Selecting any of the 34 videos loads the privacy-enhanced player in the same space. Closing it restores the preview. The seven multipart lessons keep their numbered controls. The other 144 lessons have no video element.
+
+The build requests each first video's original thumbnail from YouTube and serves it from the LearnMLAcademy site. If unavailable, it generates a cover with the lesson title. The development server uses those covers. The production check found 23 original thumbnails and 0 generated covers. All 167 live lesson documents matched the author's video mapping. The sitemap matched the local build.
+
+All six GitHub workflows and Vercel preview passed. TypeScript, build, discovery, 192 exact preservation comparisons, nine approved source-pinned corrections and 48 preservation guardrails passed. Local Chromium exercised all 34 selections at 360 and 1440 px with isolated frames. Selenium tested visible image loading, activating the preview, switching between three parts, stable height and closing with Enter at 390 and 1440 px. On production, Chromium decoded all 23 thumbnails and made no YouTube requests until selection. Selecting the EDA preview loaded the first video’s correct title and duration. The test network blocked the media stream, so continuous playback remains unverified.
+
+Mobile Lighthouse lab results with the generated covers are below. None of the three initial loads contacted YouTube. These measurements do not establish field performance or ranking changes.
+
+| Lesson | Performance | Accessibility | Best practices | SEO | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| /learn/what-is-ml | 94 | 100 | 100 | 100 | 0.001 |
+| /learn/eda | 88 | 100 | 100 | 100 | 0.000 |
+| /learn/linear-regression | 78 | 100 | 100 | 100 | 0.000 |
+
+Files changed were `src/components/lesson/LessonVideos.tsx`, `scripts/video-posters.ts`, `vite.config.ts`, `scripts/verify-discovery.mjs`, `scripts/browser_smoke.py` and this report. The order of the entries in `src/data/lessonVideos.json` controls the preview and part sequence.
+
 ## 16 December 2026 · Lesson videos
 
 [PR #190](https://github.com/learnmlacademy/learnmlacademy/pull/190) · [Video mapping and player](https://github.com/learnmlacademy/learnmlacademy/commit/865a56f03fe966eb04daed2ec34a9cd359bab0dc) · [Accessibility fixes](https://github.com/learnmlacademy/learnmlacademy/commit/ccc783001b84ba37aa7589497ba68d9c5e3c6284) · [Merge 4146e16](https://github.com/learnmlacademy/learnmlacademy/commit/4146e169f1baab368b36c1ba22a96cc5b9875265) · [Deployment](https://vercel.com/machinelearningacademy83-3506s-projects/learnmlacademy/9dGgqyiHExxdPEspk2mFSnZHny2u)
